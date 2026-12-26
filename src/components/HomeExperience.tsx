@@ -1,306 +1,379 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Cpu,
-  FlaskConical,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
-} from "lucide-react";
-import { ECOSYSTEM_PRODUCTS, type EcosystemProduct } from "@/data/ecosystem";
+import { ECOSYSTEM_PRODUCTS } from "@/data/ecosystem";
 import { CONTRAST_MATRIX, ENGINEERING_PRINCIPLES } from "@/data/manifesto";
+import { STACK_LAYERS } from "@/data/stack";
 import { EngineeringWorkbench } from "@/components/EngineeringWorkbench";
-import { SignalCanvas } from "@/components/SignalCanvas";
-import { SpotlightCard } from "@/components/SpotlightCard";
-import { StackExplorer } from "@/components/StackExplorer";
-import { SystemTopology } from "@/components/SystemTopology";
-
-const STATUS_STYLE: Record<EcosystemProduct["status"], string> = {
-  Production: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
-  "Active R&D": "border-cyan-400/30 bg-cyan-400/10 text-cyan-300",
-  "Core Infrastructure": "border-violet-400/30 bg-violet-400/10 text-violet-300",
-};
-
-const PROOF_STRIPS = [
-  {
-    code: "01",
-    metric: "7 Hệ thống lõi",
-    detail: "Từ driver GPU Rust, Edge WAF đến Fintech & Multi-Portal",
-  },
-  {
-    code: "02",
-    metric: "Full-Stack Ownership",
-    detail: "Tự làm chủ từ Silicon/Linux Kernel đến Next.js 16 & Native Mobile",
-  },
-  {
-    code: "03",
-    metric: "Zero-Plaintext & PoW",
-    detail: "WebCrypto E2EE, Dual-Layer SSO & Rust ALTCHA Shield",
-  },
-  {
-    code: "04",
-    metric: "Evidence-First",
-    detail: "Kiểm chứng vi sai SHA-256 & ULP, không tuyên bố suông",
-  },
-];
 
 export function HomeExperience() {
+  const [activeSlug, setActiveSlug] = useState(ECOSYSTEM_PRODUCTS[0].slug);
+  const activeProduct =
+    ECOSYSTEM_PRODUCTS.find((p) => p.slug === activeSlug) ?? ECOSYSTEM_PRODUCTS[0];
+
   return (
-    <div className="relative overflow-hidden">
+    <div>
       {/* ================================================================
-          SECTION 1: CINEMATIC OBSIDIAN HERO + LIVE SYSTEM TOPOLOGY
+          1. OPENING EDITORIAL HERO (GALLERY WHITE #FFFFFF)
+          No eyebrow pill, no gradient headline, no blurred neon orbs.
+          Pure typographic scale + real studio hardware & live product stage.
       ================================================================ */}
-      <section className="relative border-b border-white/[0.07] bg-arch-grid">
-        <SignalCanvas />
-
-        {/* Atmospheric KD Optical Ambient Blooms */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/4 h-[520px] w-[520px] rounded-full bg-cyan-500/[0.11] blur-[130px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-12 h-[480px] w-[480px] rounded-full bg-fuchsia-600/[0.09] blur-[140px]"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            {/* Left Command Headline */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
-            >
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.07] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.12em] text-cyan-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-                <span>SOVEREIGN ENGINEERING &amp; SYSTEMS R&amp;D</span>
-              </div>
-
-              <h1 className="mt-6 font-[family-name:var(--font-space-grotesk)] text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-[56px]">
-                Chúng tôi không làm web thuê.{" "}
-                <span className="text-kd-gradient">
-                  Chúng tôi kiến tạo hệ thống lõi.
-                </span>
+      <section className="bg-white pb-20 pt-14 sm:pt-20 lg:pb-28 lg:pt-24">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <h1 className="text-[40px] font-bold leading-[1.06] tracking-[-0.035em] text-[#0e1116] sm:text-[56px] lg:text-[68px]">
+                Kiến tạo hệ thống lõi.
+                <br />
+                Vận hành ở quy mô thật.
               </h1>
+            </div>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                <strong className="font-semibold text-white">KIYODEV</strong> là khối kỹ thuật
-                phần mềm và phòng R&amp;D đứng sau hệ sinh thái{" "}
-                <strong className="font-semibold text-white">KIYO</strong> — trực tiếp thiết kế,
-                viết mã và vận hành từ driver GPU <code className="font-mono text-cyan-300">Rust</code>,
-                WAF tầng biên đến nền tảng Fintech, Thương mại số và Cloud.
+            <div className="lg:col-span-4 lg:pb-2">
+              <p className="text-base leading-relaxed text-[#4b5563]">
+                KIYODEV là khối kỹ thuật phần mềm và phòng R&amp;D đứng sau hệ sinh thái KIYO.
+                Chúng tôi tự thiết kế kiến trúc, tự viết mã nguồn và trực tiếp vận hành từ tầng
+                phần cứng Rust đến các nền tảng tài chính, thương mại và đám mây.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/ecosystem"
-                  className="btn-kd-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white transition"
+                  className="rounded-md bg-[#0e1116] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#1d4ed8]"
                 >
-                  <span>Khám phá Hệ sinh thái</span>
-                  <ArrowRight className="h-4 w-4" />
+                  Xem hệ sinh thái
                 </Link>
-
                 <a
                   href="#workbench"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-cyan-400/40 hover:bg-white/[0.08] hover:text-white"
+                  className="rounded-md border border-[#d6d5ce] px-5 py-2.5 text-sm font-medium text-[#0e1116] transition hover:border-[#0e1116]"
                 >
-                  <Terminal className="h-4 w-4 text-cyan-400" />
-                  <span>Trải nghiệm Workbench thật</span>
+                  Thử nghiệm trực tiếp
                 </a>
               </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 font-mono text-xs text-slate-400">
-                <span className="inline-flex items-center gap-2">
-                  <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-                  Tận tâm trong từng dòng code
-                </span>
-                <span className="text-slate-600">·</span>
-                <span>Nhấn ⌘K để điều hướng nhanh</span>
-              </div>
-            </motion.div>
-
-            {/* Right Interactive System Topology */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
-            >
-              <SystemTopology />
-            </motion.div>
+            </div>
           </div>
 
-          {/* Bottom Proof Strip */}
-          <div className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {PROOF_STRIPS.map((item) => (
-              <div
-                key={item.code}
-                className="rounded-xl border border-white/[0.07] bg-[#070b15]/80 p-4 backdrop-blur-md"
-              >
-                <div className="font-mono text-[10px] text-cyan-400/80">
-                  SPEC // {item.code}
-                </div>
-                <div className="mt-1.5 font-[family-name:var(--font-space-grotesk)] text-base font-bold text-white">
-                  {item.metric}
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                  {item.detail}
-                </p>
+          {/* Asymmetric Real Visual Triptych: Hardware Studio + Live Production Systems */}
+          <div className="mt-14 grid gap-5 lg:mt-16 lg:grid-cols-12">
+            <Link
+              href="/ecosystem/amdrive"
+              className="group block overflow-hidden lg:col-span-7"
+            >
+              <div className="aspect-[16/10] overflow-hidden bg-[#f4f3ee]">
+                <img
+                  src="/showcase/amdrive-silicon.jpg"
+                  alt="Bảng mạch GPU AMD Polaris cho dự án driver Rust amdrive"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.015]"
+                />
               </div>
-            ))}
+              <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2.5 text-sm">
+                <span className="font-semibold text-[#0e1116] group-hover:text-[#1d4ed8]">
+                  amdrive
+                </span>
+                <span className="text-[#6b7280]">
+                  Driver GPU AMD Polaris (gfx803) viết bằng #![no_std] Rust
+                </span>
+              </div>
+            </Link>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+              <Link href="/ecosystem/edgecloud" className="group block">
+                <div className="aspect-[16/9] overflow-hidden bg-[#f4f3ee] lg:aspect-[21/10]">
+                  <img
+                    src="/showcase/edgecloud-hardware.jpg"
+                    alt="Cụm máy chủ tầng biên EdgeCloud của hệ sinh thái KIYO"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.015]"
+                  />
+                </div>
+                <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2 text-sm">
+                  <span className="font-semibold text-[#0e1116] group-hover:text-[#1d4ed8]">
+                    EdgeCloud &amp; KiyoShield
+                  </span>
+                  <span className="text-xs text-[#6b7280]">Rust WAF &amp; ALTCHA PoW</span>
+                </div>
+              </Link>
+
+              <Link href="/ecosystem/kipay" className="group block">
+                <div className="aspect-[16/9] overflow-hidden border border-[#e4e4df] bg-white lg:aspect-[21/10]">
+                  <img
+                    src="/showcase/kipay.png"
+                    alt="Giao diện thực tế nền tảng thanh toán KiPay tại kipay.vn"
+                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]"
+                  />
+                </div>
+                <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2 text-sm">
+                  <span className="font-semibold text-[#0e1116] group-hover:text-[#1d4ed8]">
+                    KiPay
+                  </span>
+                  <span className="text-xs text-[#6b7280]">
+                    VietQR &amp; NAPAS 247 đang chạy tại kipay.vn
+                  </span>
+                </div>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ================================================================
-          SECTION 2: FLAGSHIP ECOSYSTEM BENTO (PROOF BY REAL SYSTEMS)
+          2. EDITORIAL THESIS & CONTRAST LEDGER (WARM STONE #F4F3EE)
+          Zero rounded cards: pure Swiss hairline broadsheet typography.
       ================================================================ */}
-      <section className="hairline-top relative py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-cyan-400">
-                <Cpu className="h-3.5 w-3.5" />
-                <span>HỆ SINH THÁI KIYO · PRODUCTION &amp; R&amp;D</span>
-              </div>
-              <h2 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Đẳng cấp được chứng minh bằng hệ thống đang chạy thật.
+      <section className="border-y border-[#e4e4df] bg-[#f4f3ee] py-20 lg:py-28">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h2 className="text-3xl font-bold leading-tight tracking-[-0.03em] text-[#0e1116] sm:text-4xl">
+                KIYODEV không làm web thuê.
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-400">
-                Không có dự án giả lập hay khách hàng tưởng tượng. Mọi nền tảng dưới đây đều do
-                KIYODEV kiến trúc, xây dựng từ lõi và trực tiếp vận hành.
+              <p className="mt-5 max-w-md text-base leading-relaxed text-[#4b5563]">
+                Chúng tôi không bán gói website đại trà hay cắt ghép giao diện sẵn. Mỗi nền tảng
+                trong hệ sinh thái KIYO đều được kiến trúc để sở hữu trọn vẹn công nghệ lõi và chịu
+                trách nhiệm vận hành thực tế lâu dài.
               </p>
+              <div className="mt-7">
+                <Link
+                  href="/manifesto"
+                  className="inline-block border-b border-[#0e1116] pb-1 text-sm font-medium text-[#0e1116] transition hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
+                >
+                  Đọc tuyên ngôn kỹ thuật
+                </Link>
+              </div>
             </div>
 
+            <div className="lg:col-span-7">
+              <div className="grid grid-cols-12 border-b border-[#cfcdc4] pb-3 text-xs font-semibold text-[#6b7280]">
+                <div className="col-span-12 sm:col-span-3">Khía cạnh</div>
+                <div className="hidden sm:col-span-4 sm:block">Mô hình gia công</div>
+                <div className="hidden text-[#0e1116] sm:col-span-5 sm:block">
+                  Chuẩn mực KIYODEV
+                </div>
+              </div>
+
+              <div className="divide-y divide-[#dcdad2]">
+                {CONTRAST_MATRIX.map((row) => (
+                  <div
+                    key={row.dimension}
+                    className="grid grid-cols-12 gap-y-2 py-5 text-sm sm:gap-x-6"
+                  >
+                    <div className="col-span-12 font-semibold text-[#0e1116] sm:col-span-3">
+                      {row.dimension}
+                    </div>
+                    <div className="col-span-12 text-[#6b7280] sm:col-span-4">
+                      {row.outsourcing}
+                    </div>
+                    <div className="col-span-12 font-medium text-[#0e1116] sm:col-span-5">
+                      {row.kiyodev}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          3. INTERACTIVE EDITORIAL INDEX + STICKY VISUAL STAGE (#FFFFFF)
+          Replaces repetitive AI Bento grid with an authentic studio index.
+      ================================================================ */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#e4e4df] pb-8 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0e1116] sm:text-4xl">
+                Hệ sinh thái sản phẩm đang vận hành
+              </h2>
+              <p className="mt-3 text-base text-[#4b5563]">
+                Chọn từng hệ thống bên trái để xem hình ảnh vận hành thực tế và thông số kiến trúc.
+              </p>
+            </div>
             <Link
               href="/ecosystem"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/12 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-cyan-400/40 hover:text-white"
+              className="shrink-0 border-b border-[#0e1116] pb-1 text-sm font-medium text-[#0e1116] transition hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
             >
-              <span>Xem toàn bộ 7 hệ thống</span>
-              <ArrowUpRight className="h-4 w-4 text-cyan-400" />
+              Xem toàn bộ 7 hệ thống
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {ECOSYSTEM_PRODUCTS.map((product) => (
-              <SpotlightCard
-                key={product.slug}
-                accent={product.accent}
-                crosshairs
-                className={
-                  product.bentoSpan === "wide" ? "md:col-span-2 lg:col-span-2" : ""
-                }
-              >
-                <div className="flex h-full flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5 font-mono text-[11px] text-slate-500">
-                        <span className="text-cyan-400">{product.index}</span>
-                        <span>/</span>
-                        <span>{product.category.toUpperCase()}</span>
-                      </div>
+          <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-start">
+            {/* Left Typographic Index */}
+            <div className="divide-y divide-[#e4e4df] border-b border-[#e4e4df] lg:col-span-5">
+              {ECOSYSTEM_PRODUCTS.map((product) => {
+                const isActive = product.slug === activeProduct.slug;
+                return (
+                  <button
+                    key={product.slug}
+                    type="button"
+                    onClick={() => setActiveSlug(product.slug)}
+                    onMouseEnter={() => setActiveSlug(product.slug)}
+                    className={`group relative block w-full py-5 text-left transition ${
+                      isActive ? "pl-4" : "pl-0 hover:pl-2"
+                    }`}
+                  >
+                    {isActive && (
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${STATUS_STYLE[product.status]}`}
+                        aria-hidden="true"
+                        className="absolute inset-y-4 left-0 w-[2px] bg-[#1d4ed8]"
+                      />
+                    )}
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span
+                        className={`text-xl font-semibold tracking-[-0.02em] transition ${
+                          isActive
+                            ? "text-[#1d4ed8]"
+                            : "text-[#0e1116] group-hover:text-[#1d4ed8]"
+                        }`}
                       >
-                        {product.status}
+                        {product.name}
+                      </span>
+                      <span className="text-xs text-[#6b7280]">
+                        {product.domain ?? product.category}
                       </span>
                     </div>
-
-                    <div className="mt-4 flex items-baseline justify-between gap-3">
-                      <h3 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-white">
-                        {product.name}
-                      </h3>
-                      {product.domain && (
-                        <span className="font-mono text-xs text-slate-400">
-                          {product.domain}
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#4b5563]">
                       {product.tagline}
                     </p>
+                  </button>
+                );
+              })}
+            </div>
 
-                    <div className="mt-5 grid gap-2 sm:grid-cols-3">
-                      {product.specs.map((spec) => (
-                        <div
-                          key={spec.label}
-                          className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2"
-                        >
-                          <div className="font-mono text-[10px] uppercase text-slate-500">
-                            {spec.label}
-                          </div>
-                          <div className="mt-0.5 truncate font-mono text-xs text-slate-200">
-                            {spec.value}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {product.techStack.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-slate-400"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      {product.liveUrl && (
-                        <a
-                          href={product.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs text-slate-400 transition hover:text-white"
-                        >
-                          <span>Live</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                      <Link
-                        href={`/ecosystem/${product.slug}`}
-                        className="inline-flex items-center gap-1 font-mono text-xs font-medium text-cyan-300 transition hover:text-white"
-                      >
-                        <span>Kiến trúc</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
-                  </div>
+            {/* Right Sticky Visual Stage */}
+            <div className="lg:sticky lg:top-24 lg:col-span-7">
+              <div className="overflow-hidden border border-[#e4e4df] bg-[#f4f3ee]">
+                <div className="aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    key={activeProduct.slug}
+                    src={activeProduct.image}
+                    alt={activeProduct.imageAlt}
+                    className="h-full w-full object-cover object-top"
+                  />
                 </div>
-              </SpotlightCard>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#6b7280]">
+                <span>{activeProduct.imageCaption}</span>
+                <span className="font-medium text-[#0e1116]">{activeProduct.status}</span>
+              </div>
+
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#374151]">
+                {activeProduct.summary}
+              </p>
+
+              {/* Plain 3-column hairline spec strip */}
+              <div className="mt-6 grid gap-4 border-y border-[#e4e4df] py-4 sm:grid-cols-3">
+                {activeProduct.specs.map((spec) => (
+                  <div key={spec.label}>
+                    <div className="text-xs text-[#6b7280]">{spec.label}</div>
+                    <div className="mt-1 text-sm font-semibold text-[#0e1116]">
+                      {spec.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-6 text-sm font-medium">
+                <Link
+                  href={`/ecosystem/${activeProduct.slug}`}
+                  className="rounded-md bg-[#0e1116] px-4 py-2.5 text-white transition hover:bg-[#1d4ed8]"
+                >
+                  Đọc hồ sơ kiến trúc
+                </Link>
+                {activeProduct.liveUrl && (
+                  <a
+                    href={activeProduct.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="border-b border-[#0e1116] pb-0.5 text-[#0e1116] transition hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
+                  >
+                    Mở {activeProduct.domain}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          4. SWISS INDUSTRIAL 4-LAYER SPEC SHEET (WARM STONE #F4F3EE)
+      ================================================================ */}
+      <section className="border-t border-[#e4e4df] bg-[#f4f3ee] py-20 lg:py-28">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col justify-between gap-4 pb-10 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0e1116] sm:text-4xl">
+                Làm chủ trọn vẹn từ tầng Silicon đến Giao diện
+              </h2>
+              <p className="mt-3 text-base text-[#4b5563]">
+                Bốn tầng kỹ thuật vận hành xuyên suốt trong các hệ thống của KIYO, không phụ thuộc
+                hộp đen.
+              </p>
+            </div>
+            <Link
+              href="/stack"
+              className="shrink-0 border-b border-[#0e1116] pb-1 text-sm font-medium text-[#0e1116] transition hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
+            >
+              Xem đặc tả chi tiết
+            </Link>
+          </div>
+
+          <div className="divide-y divide-[#d4d2ca] border-y border-[#d4d2ca]">
+            {STACK_LAYERS.map((layer) => (
+              <div key={layer.id} className="grid gap-6 py-9 lg:grid-cols-12 lg:gap-10">
+                <div className="lg:col-span-4">
+                  <div className="text-xs font-medium text-[#1d4ed8]">{layer.label}</div>
+                  <h3 className="mt-2 text-xl font-bold tracking-[-0.02em] text-[#0e1116]">
+                    {layer.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#4b5563]">
+                    {layer.description}
+                  </p>
+                </div>
+
+                <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
+                  {layer.technologies.map((tech) => (
+                    <div key={tech.name}>
+                      <div className="font-mono text-xs font-semibold text-[#0e1116]">
+                        {tech.name}
+                      </div>
+                      <div className="mt-0.5 text-xs text-[#6b7280]">{tech.role}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="lg:col-span-4">
+                  <div className="text-xs font-semibold text-[#0e1116]">
+                    Nguyên tắc bắt buộc
+                  </div>
+                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#4b5563]">
+                    {layer.invariants.map((inv) => (
+                      <li key={inv}>{inv}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ================================================================
-          SECTION 3: LIVE INTERACTIVE ENGINEERING WORKBENCH
+          5. SINGLE HIGH-CONTRAST CARBON BAND (#0E1116)
+          Live Engineering Workbench: proof by real browser execution.
       ================================================================ */}
-      <section className="hairline-top relative bg-[#050811] py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#0e1116] py-20 text-white lg:py-28">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-violet-400">
-              <FlaskConical className="h-3.5 w-3.5" />
-              <span>LIVE ENGINEERING SANDBOX</span>
-            </div>
-            <h2 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Đừng chỉ đọc lời giới thiệu. Hãy kiểm chứng trực tiếp.
+            <h2 className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+              Kiểm chứng kỹ thuật ngay trên trình duyệt
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-400">
-              Chạy thử mã hóa đầu cuối WebCrypto AES-256-GCM, sinh payload EMVCo VietQR kèm CRC-16,
-              giải bài toán SHA-256 ALTCHA PoW và xem đường ống dịch PTX → AMDGCN ngay trên trình
-              duyệt này.
+            <p className="mt-3 text-base leading-relaxed text-neutral-400">
+              Thay vì mô tả lý thuyết, bạn có thể trực tiếp chạy mã hóa WebCrypto AES-256-GCM, tạo
+              chuỗi VietQR EMVCo kèm CRC-16, giải bài toán SHA-256 ALTCHA PoW và xem đường ống
+              biên dịch PTX sang AMDGCN ngay tại đây.
             </p>
           </div>
 
@@ -311,156 +384,54 @@ export function HomeExperience() {
       </section>
 
       {/* ================================================================
-          SECTION 4: FULL-STACK DEPTH (SILICON TO PIXEL)
+          6. QUIET EDITORIAL CLOSING & STRATEGIC INVITATION (#FFFFFF)
       ================================================================ */}
-      <section className="hairline-top relative py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-blue-400">
-                <Layers className="h-3.5 w-3.5" />
-                <span>SILICON → PIXEL ARCHITECTURE</span>
-              </div>
-              <h2 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Làm chủ trọn vẹn 4 tầng công nghệ, không hộp đen.
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-400">
-                Sự khác biệt của một engineering house thực thụ nằm ở chiều sâu: khi xảy ra bài toán
-                hiệu năng, bảo mật hay phần cứng, chúng tôi có đủ năng lực đi xuống tận tầng thấp
-                nhất để giải quyết tận gốc.
-              </p>
-            </div>
-
-            <Link
-              href="/stack"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/12 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-cyan-400/40 hover:text-white"
-            >
-              <span>Xem đặc tả toàn tầng</span>
-              <ArrowRight className="h-4 w-4 text-cyan-400" />
-            </Link>
-          </div>
-
-          <div className="mt-12">
-            <StackExplorer />
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          SECTION 5: SOVEREIGN ENGINEERING VS OUTSOURCING + MANIFESTO
-      ================================================================ */}
-      <section className="hairline-top relative bg-[#050811] py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-fuchsia-400">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>ENGINEERING MANIFESTO</span>
-            </div>
-            <h2 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Vì sao KIYODEV khác hoàn toàn mô hình &ldquo;code thuê&rdquo;.
+      <section className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-[-0.03em] text-[#0e1116] sm:text-5xl">
+              Tận tâm trong từng dòng code.
             </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#4b5563] sm:text-lg">
+              Đẳng cấp của một đội ngũ kỹ thuật nằm ở độ tin cậy khi vận hành thực tế, sự minh bạch
+              của bằng chứng kiểm thử và chiều sâu kiến trúc phía sau mỗi sản phẩm.
+            </p>
           </div>
 
-          {/* Crisp Side-by-Side Comparison */}
-          <div className="mt-10 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080d18]">
-            <div className="grid border-b border-white/[0.08] bg-white/[0.02] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.14em] md:grid-cols-12">
-              <div className="text-slate-400 md:col-span-3">Tiêu chí</div>
-              <div className="hidden text-slate-500 md:col-span-4 md:block">
-                Mô hình gia công / Code thuê
-              </div>
-              <div className="hidden text-cyan-300 md:col-span-5 md:block">
-                Chuẩn mực KIYODEV Engineering
-              </div>
-            </div>
-            <div className="divide-y divide-white/[0.06]">
-              {CONTRAST_MATRIX.map((row) => (
-                <div
-                  key={row.dimension}
-                  className="grid gap-3 px-6 py-5 text-sm md:grid-cols-12 md:items-center md:gap-6"
-                >
-                  <div className="font-semibold text-white md:col-span-3">
-                    {row.dimension}
-                  </div>
-                  <div className="text-slate-500 md:col-span-4">
-                    <span className="mb-1 block font-mono text-[10px] uppercase text-slate-600 md:hidden">
-                      Code thuê
-                    </span>
-                    {row.outsourcing}
-                  </div>
-                  <div className="font-medium text-slate-200 md:col-span-5">
-                    <span className="mb-1 block font-mono text-[10px] uppercase text-cyan-400 md:hidden">
-                      KIYODEV
-                    </span>
-                    {row.kiyodev}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 6 Engineering Principles */}
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {ENGINEERING_PRINCIPLES.map((p) => (
-              <SpotlightCard key={p.number} accent="blue" className="p-6">
-                <div className="font-mono text-xs text-cyan-400">{p.number}</div>
-                <h3 className="mt-2.5 text-lg font-bold text-white">{p.title}</h3>
-                <div className="mt-0.5 font-mono text-[11px] text-slate-500">
-                  {p.english}
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                  {p.description}
+          <div className="mt-14 grid gap-10 border-t border-[#e4e4df] pt-10 md:grid-cols-3">
+            {ENGINEERING_PRINCIPLES.slice(0, 3).map((item) => (
+              <div key={item.title}>
+                <h3 className="text-base font-bold text-[#0e1116]">{item.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#4b5563]">
+                  {item.description}
                 </p>
-              </SpotlightCard>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* ================================================================
-          SECTION 6: STRATEGIC COLLABORATION CTA (NO CHEAP AGENCY FORM)
-      ================================================================ */}
-      <section className="hairline-top relative py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-white/[0.12] bg-gradient-to-br from-[#0b1326] via-[#080d18] to-[#120b24] p-8 text-center sm:p-14">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-cyan-500/20 blur-[100px]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-fuchsia-500/20 blur-[100px]"
-            />
-
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-200">
-                <span>STRATEGIC PARTNERSHIP · R&amp;D · TALENT</span>
-              </div>
-
-              <h2 className="mx-auto mt-5 max-w-2xl font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Đồng hành cùng KIYODEV trên những bài toán kỹ thuật xứng tầm.
-              </h2>
-
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Chúng tôi luôn rộng mở với hợp tác chiến lược về hạ tầng, tích hợp hệ sinh thái
-                KIYO, nghiên cứu R&amp;D chuyên sâu và những kỹ sư ám ảnh bởi chất lượng mã nguồn.
+          <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-[#e4e4df] pt-10 md:flex-row md:items-center">
+            <div className="max-w-xl">
+              <h3 className="text-xl font-bold text-[#0e1116]">
+                Hợp tác chiến lược, nghiên cứu R&amp;D hoặc gia nhập đội ngũ lõi
+              </h3>
+              <p className="mt-1.5 text-sm text-[#4b5563]">
+                Trao đổi trực tiếp với đội ngũ kỹ thuật KIYODEV về tích hợp hệ sinh thái KIYO, bài
+                toán hạ tầng chuyên sâu hoặc cơ hội đồng hành kỹ sư.
               </p>
-
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-                <Link
-                  href="/connect"
-                  className="btn-kd-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition"
-                >
-                  <span>Kết nối với đội ngũ lõi</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/lab"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-slate-200 transition hover:border-cyan-400/40 hover:text-white"
-                >
-                  <span>Đọc hồ sơ R&amp;D Lab</span>
-                  <ArrowUpRight className="h-4 w-4 text-cyan-400" />
-                </Link>
-              </div>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/connect"
+                className="rounded-md bg-[#0e1116] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1d4ed8]"
+              >
+                Kết nối với KIYODEV
+              </Link>
+              <Link
+                href="/lab"
+                className="rounded-md border border-[#d6d5ce] px-6 py-3 text-sm font-medium text-[#0e1116] transition hover:border-[#0e1116]"
+              >
+                Xem Phòng Lab
+              </Link>
             </div>
           </div>
         </div>

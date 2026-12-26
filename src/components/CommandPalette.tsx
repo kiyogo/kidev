@@ -2,18 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  Compass,
-  Cpu,
-  FlaskConical,
-  Layers,
-  Mail,
-  Search,
-  Sparkles,
-  Terminal,
-  X,
-} from "lucide-react";
+import { Search, X } from "lucide-react";
 import { ECOSYSTEM_PRODUCTS } from "@/data/ecosystem";
 import { LAB_TRACKS } from "@/data/lab";
 
@@ -21,25 +10,14 @@ interface CommandItem {
   id: string;
   label: string;
   meta: string;
-  group: "Điều hướng" | "Hệ sinh thái KIYO" | "R&D Lab";
+  group: "Trang chính" | "Hệ sinh thái KIYO" | "Phòng Lab";
   href: string;
-  icon: "nav" | "product" | "lab" | "stack" | "connect" | "manifesto" | "workbench";
 }
 
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
 }
-
-const ICON_MAP = {
-  nav: Compass,
-  product: Cpu,
-  lab: FlaskConical,
-  stack: Layers,
-  connect: Mail,
-  manifesto: Sparkles,
-  workbench: Terminal,
-};
 
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const router = useRouter();
@@ -49,80 +27,65 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   const items = useMemo<CommandItem[]>(() => {
     const base: CommandItem[] = [
-      {
-        id: "home",
-        label: "Trang chủ · Tổng quan KIYODEV",
-        meta: "/",
-        group: "Điều hướng",
-        href: "/",
-        icon: "nav",
-      },
+      { id: "home", label: "Trang chủ KIYODEV", meta: "/", group: "Trang chính", href: "/" },
       {
         id: "workbench",
-        label: "Interactive Engineering Workbench (Live Sandbox)",
+        label: "Phòng thử nghiệm công nghệ trực tiếp",
         meta: "/#workbench",
-        group: "Điều hướng",
+        group: "Trang chính",
         href: "/#workbench",
-        icon: "workbench",
       },
       {
         id: "ecosystem",
         label: "Hệ sinh thái sản phẩm KIYO",
         meta: "/ecosystem",
-        group: "Điều hướng",
+        group: "Trang chính",
         href: "/ecosystem",
-        icon: "product",
       },
       {
         id: "lab",
-        label: "KiyoDev R&D Lab — Nghiên cứu hệ thống lõi",
+        label: "Phòng Lab R&D hệ thống lõi",
         meta: "/lab",
-        group: "Điều hướng",
+        group: "Trang chính",
         href: "/lab",
-        icon: "lab",
       },
       {
         id: "stack",
-        label: "Kiến trúc công nghệ toàn tầng (Silicon → Pixel)",
+        label: "Kiến trúc công nghệ toàn tầng",
         meta: "/stack",
-        group: "Điều hướng",
+        group: "Trang chính",
         href: "/stack",
-        icon: "stack",
       },
       {
         id: "manifesto",
-        label: "Triết lý kỹ thuật & Chuẩn mực code",
+        label: "Tuyên ngôn kỹ thuật KIYODEV",
         meta: "/manifesto",
-        group: "Điều hướng",
+        group: "Trang chính",
         href: "/manifesto",
-        icon: "manifesto",
       },
       {
         id: "connect",
-        label: "Kết nối chiến lược · Hợp tác R&D & Hạ tầng",
+        label: "Kết nối chiến lược và hợp tác R&D",
         meta: "/connect",
-        group: "Điều hướng",
+        group: "Trang chính",
         href: "/connect",
-        icon: "connect",
       },
     ];
 
     const products: CommandItem[] = ECOSYSTEM_PRODUCTS.map((p) => ({
       id: `product-${p.slug}`,
-      label: `${p.name} — ${p.category}`,
+      label: `${p.name} (${p.category})`,
       meta: p.domain ?? p.status,
       group: "Hệ sinh thái KIYO",
       href: `/ecosystem/${p.slug}`,
-      icon: "product",
     }));
 
     const labs: CommandItem[] = LAB_TRACKS.map((l) => ({
       id: `lab-${l.id}`,
       label: l.title,
-      meta: l.code,
-      group: "R&D Lab",
+      meta: l.domain,
+      group: "Phòng Lab",
       href: `/lab#${l.id}`,
-      icon: "lab",
     }));
 
     return [...base, ...products, ...labs];
@@ -175,18 +138,18 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-[12vh] backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0e1116]/50 px-4 pt-[12vh] backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Bảng lệnh điều hướng nhanh KIYODEV"
+      aria-label="Tìm kiếm nhanh KIYODEV"
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#090f1d] shadow-[0_30px_90px_-15px_rgba(0,0,0,0.9)]"
+        className="w-full max-w-xl overflow-hidden rounded-lg border border-[#dcdad2] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-          <Search className="h-4 w-4 text-cyan-400" />
+        <div className="flex items-center gap-3 border-b border-[#e4e4df] px-4 py-3.5">
+          <Search className="h-4 w-4 text-[#6b7280]" />
           <input
             ref={inputRef}
             value={query}
@@ -194,27 +157,26 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               setQuery(e.target.value);
               setSelected(0);
             }}
-            placeholder="Tìm sản phẩm, kiến trúc, R&D Lab hoặc trang..."
-            className="w-full bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
+            placeholder="Tìm sản phẩm, hồ sơ kiến trúc, nghiên cứu..."
+            className="w-full bg-transparent text-sm text-[#0e1116] placeholder:text-[#9ca3af] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-white/10 p-1 text-slate-400 transition hover:border-white/20 hover:text-white"
-            aria-label="Đóng bảng lệnh"
+            className="rounded p-1 text-[#6b7280] transition hover:bg-[#f4f3ee] hover:text-[#0e1116]"
+            aria-label="Đóng"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="max-h-[54vh] overflow-y-auto p-2">
+        <div className="max-h-[54vh] overflow-y-auto py-1.5">
           {filtered.length === 0 ? (
-            <div className="py-10 text-center font-mono text-xs text-slate-500">
-              Không tìm thấy mục phù hợp cho &ldquo;{query}&rdquo;
+            <div className="py-10 text-center text-sm text-[#6b7280]">
+              Không tìm thấy nội dung phù hợp cho &ldquo;{query}&rdquo;.
             </div>
           ) : (
             filtered.map((item, idx) => {
-              const Icon = ICON_MAP[item.icon];
               const isSelected = idx === selected;
               return (
                 <button
@@ -225,52 +187,26 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                     router.push(item.href);
                     onClose();
                   }}
-                  className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition ${
-                    isSelected
-                      ? "bg-white/[0.08] text-white"
-                      : "text-slate-300 hover:bg-white/[0.04]"
+                  className={`flex w-full items-center justify-between gap-4 px-4 py-2.5 text-left transition ${
+                    isSelected ? "bg-[#f4f3ee] text-[#0e1116]" : "text-[#374151]"
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${
-                        isSelected
-                          ? "border-cyan-400/40 bg-cyan-400/15 text-cyan-300"
-                          : "border-white/10 bg-white/[0.03] text-slate-400"
-                      }`}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="truncate text-sm font-medium">
-                        {item.label}
-                      </div>
-                      <div className="font-mono text-[11px] text-slate-500">
-                        {item.group}
-                      </div>
-                    </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-medium">{item.label}</div>
+                    <div className="text-xs text-[#6b7280]">{item.group}</div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <span className="hidden font-mono text-[11px] text-slate-500 sm:inline">
-                      {item.meta}
-                    </span>
-                    <ArrowRight
-                      className={`h-3.5 w-3.5 transition ${
-                        isSelected
-                          ? "translate-x-0.5 text-cyan-300"
-                          : "text-slate-600"
-                      }`}
-                    />
-                  </div>
+                  <span className="shrink-0 font-mono text-xs text-[#6b7280]">
+                    {item.meta}
+                  </span>
                 </button>
               );
             })
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.02] px-4 py-2.5 font-mono text-[11px] text-slate-500">
-          <span>↑↓ di chuyển · Enter mở nhanh · Esc đóng</span>
-          <span className="text-cyan-400/80">KIYODEV // CMD</span>
+        <div className="flex items-center justify-between border-t border-[#e4e4df] bg-[#f8f8f6] px-4 py-2 text-xs text-[#6b7280]">
+          <span>Lên/Xuống để chọn, Enter để mở, Esc để đóng</span>
+          <span className="font-mono">KIYODEV</span>
         </div>
       </div>
     </div>

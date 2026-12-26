@@ -1,25 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --color-void: #04060c;
-  --color-obsidian: #080d18;
-  --color-surface: #0d1424;
-  --color-elevated: #121c31;
-  --color-kd-cyan: #22d3ee;
-  --color-kd-blue: #3b82f6;
-  --color-kd-violet: #8b5cf6;
-  --color-kd-magenta: #d946ef;
 }
 
 :root {
-  color-scheme: dark;
-  --kd-gradient: linear-gradient(120deg, #22d3ee 0%, #3b82f6 42%, #8b5cf6 74%, #d946ef 100%);
-  --kd-border: rgba(255, 255, 255, 0.08);
-  --kd-border-strong: rgba(255, 255, 255, 0.16);
+  color-scheme: light;
+  --bg-canvas: #ffffff;
+  --bg-stone: #f4f3ee;
+  --bg-ink: #0e1116;
+  --ink-primary: #0e1116;
+  --ink-secondary: #4b5563;
+  --ink-muted: #6b7280;
+  --line-light: #e4e4df;
+  --line-stone: #dcdad2;
+  --line-dark: #232833;
+  --accent-cobalt: #1d4ed8;
+  --accent-cobalt-hover: #1e3a8a;
 }
 
 * {
@@ -28,14 +26,14 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #04060c;
-  color: #f8fafc;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
 }
 
 body {
   min-height: 100vh;
-  background-color: #04060c;
-  color: #f8fafc;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
   font-family: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -43,115 +41,18 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.28);
+  background-color: #1d4ed8;
   color: #ffffff;
 }
 
-/* Signature KD Optical Text Gradient */
-.text-kd-gradient {
-  background: var(--kd-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Subtle Architectural Hairline Grid */
-.bg-arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.bg-arch-dots {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Luminous top hairline border */
-.hairline-top {
-  position: relative;
-}
-
-.hairline-top::before {
-  content: "";
-  position: absolute;
-  inset-x: 0;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(34, 211, 238, 0.35) 28%,
-    rgba(139, 92, 246, 0.45) 68%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* Optical surface glass */
-.surface-panel {
-  background: linear-gradient(
-    180deg,
-    rgba(15, 23, 42, 0.72) 0%,
-    rgba(8, 13, 24, 0.88) 100%
-  );
-  border: 1px solid var(--kd-border);
-  backdrop-filter: blur(16px);
-}
-
-/* Subtle animated beam on active CTA */
-@keyframes kd-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.btn-kd-primary {
-  background: linear-gradient(120deg, #06b6d4 0%, #2563eb 45%, #7c3aed 80%, #c026d3 100%);
-  background-size: 200% 200%;
-  animation: kd-shimmer 7s ease infinite;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.14) inset,
-    0 10px 30px -10px rgba(59, 130, 246, 0.55);
-}
-
-.btn-kd-primary:hover {
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.24) inset,
-    0 14px 36px -8px rgba(34, 211, 238, 0.55);
-}
-
-/* Custom slim scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #04060c;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.45);
+/* Focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .btn-kd-primary {
-    animation: none;
   }
 }

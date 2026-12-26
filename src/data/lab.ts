@@ -1,8 +1,7 @@
 export interface LabTrack {
   id: string;
-  code: string;
-  title: string;
   domain: string;
+  title: string;
   status: string;
   summary: string;
   highlights: string[];
@@ -13,81 +12,77 @@ export interface LabTrack {
 export const LAB_TRACKS: LabTrack[] = [
   {
     id: "amdrive-compiler",
-    code: "R&D // 01",
-    title: "amdrive: Native Rust GPU Driver & PTX → AMDGCN Compiler",
-    domain: "GPU Systems & Compilers",
-    status: "Active Hardware Validation",
+    domain: "Hệ thống GPU & Trình biên dịch",
+    title: "amdrive: Driver GPU viết bằng Rust và trình biên dịch PTX sang AMDGCN",
+    status: "Đang kiểm chứng trên phần cứng thật",
     summary:
-      "Nghiên cứu khả năng chạy khối lượng tính toán tương thích CUDA trực tiếp trên phần cứng AMD Polaris (RX 590 / gfx803) thông qua trình biên dịch PTX → LLVM IR → AMDGCN và lõi driver viết bằng #![no_std] Rust.",
+      "Nghiên cứu khả năng chạy khối lượng tính toán tương thích CUDA trực tiếp trên phần cứng AMD Polaris (RX 590, gfx803) thông qua đường ống PTX sang LLVM IR rồi xuất mã máy AMDGCN và lõi driver viết bằng #![no_std] Rust.",
     highlights: [
-      "Phân tách kiểu địa chỉ cứng bằng hệ thống kiểu Rust (HostAddr, GpuVa, PhysAddr) nhằm triệt tiêu lỗi nhầm con trỏ ở compile-time.",
+      "Phân tách cứng các kiểu địa chỉ bộ nhớ (HostAddr, GpuVa, PhysAddr) bằng hệ thống kiểu Rust để chặn lỗi nhầm con trỏ ngay khi biên dịch.",
       "Đường ống dịch trực tiếp PTX sang mã máy GCN 4.0 không phụ thuộc runtime độc quyền.",
-      "Hạ tầng bắt giữ golden reference trên GPU vật lý thực và đối chiếu vi sai SHA-256 + ULP tự động.",
+      "Hạ tầng bắt giữ mẫu tham chiếu chuẩn vàng trên GPU vật lý thực và đối chiếu sai lệch SHA-256 kèm sai số ULP.",
     ],
     artifacts: [
-      { label: "Hardware Target", value: "AMD RX 590 (1002:6fdf · 36 CUs)" },
-      { label: "ISA Pipeline", value: "PTX → LLVM IR → amdgcn-amd-amdhsa" },
-      { label: "ABI Surface", value: "libcuda.so.1 / libcudart.so" },
+      { label: "Phần cứng đích", value: "AMD RX 590 (1002:6fdf, 36 CUs)" },
+      { label: "Đường ống ISA", value: "PTX -> LLVM IR -> amdgcn-amd-amdhsa" },
+      { label: "Bề mặt ABI", value: "libcuda.so.1 / libcudart.so" },
     ],
     relatedProductSlug: "amdrive",
   },
   {
     id: "edgecloud-pow",
-    code: "R&D // 02",
-    title: "EdgeCloud: Sub-Millisecond Rust WAF & ALTCHA Proof-of-Work",
-    domain: "Edge Security & Networking",
-    status: "Running in Production",
+    domain: "Bảo mật biên & Mạng",
+    title: "EdgeCloud: WAF viết bằng Rust độ trễ dưới 1ms và thử thách ALTCHA PoW",
+    status: "Đang vận hành trên production",
     summary:
-      "Thiết kế lớp phòng vệ tầng biên kết hợp bộ lọc gói HTTP tốc độ cao bằng Rust với thử thách mật mã ALTCHA PoW nhằm triệt tiêu tấn công L7 flood mà không làm phiền người dùng bằng CAPTCHA chọn hình.",
+      "Thiết kế tuyến phòng vệ tầng biên kết hợp bộ lọc gói HTTP tốc độ cao bằng Rust với thử thách mật mã ALTCHA PoW nhằm triệt tiêu tấn công L7 flood mà không gây phiền toái bằng CAPTCHA chọn hình.",
     highlights: [
-      "Chi phí xác minh ở server cực thấp trong khi buộc botnet phải trả giá tính toán tuyến tính theo số lượng request.",
-      "Đồng bộ tín hiệu tấn công thời gian thực giữa KiyoShield Nginx Watcher và sidecar bảo vệ.",
-      "Kiến trúc không trạng thái giúp mở rộng tuyến tính mà không tạo nút thắt cơ sở dữ liệu.",
+      "Chi phí xác minh ở máy chủ rất thấp trong khi buộc botnet phải trả chi phí tính toán tuyến tính theo lượng request.",
+      "Đồng bộ tín hiệu bất thường theo thời gian thực giữa KiyoShield Nginx Watcher và tiến trình bảo vệ.",
+      "Kiến trúc không trạng thái giúp mở rộng ổn định mà không tạo điểm nghẽn cơ sở dữ liệu.",
     ],
     artifacts: [
-      { label: "Sidecar Runtime", value: "Rust Compiled Binary (127.0.0.1:8085)" },
-      { label: "Challenge Spec", value: "SHA-256 ALTCHA Proof-of-Work" },
-      { label: "Deployment", value: "Systemd + Nginx Reverse Proxy" },
+      { label: "Tiến trình biên", value: "Rust Binary (127.0.0.1:8085)" },
+      { label: "Cơ chế xác thực", value: "SHA-256 ALTCHA Proof-of-Work" },
+      { label: "Triển khai", value: "Systemd & Nginx Reverse Proxy" },
     ],
     relatedProductSlug: "edgecloud",
   },
   {
     id: "webcrypto-e2ee",
-    code: "R&D // 03",
-    title: "Zero-Plaintext E2EE & Dual-Layer Multi-Portal SSO",
-    domain: "Applied Cryptography & Identity",
-    status: "Running in Production",
+    domain: "Mật mã học ứng dụng & Định danh",
+    title: "Mã hóa đầu cuối không plaintext và cơ chế Dual-Layer SSO đa cổng",
+    status: "Đang vận hành trên production",
     summary:
-      "Kiến trúc bảo vệ dữ liệu trao đổi nhạy cảm bằng WebCrypto API bản địa của trình duyệt (ECDH P-256 + HKDF + AES-256-GCM) đi cùng cơ chế xác thực đồng bộ phiên trên nhiều subdomain độc lập.",
+      "Bảo vệ dữ liệu trao đổi nhạy cảm bằng WebCrypto API bản địa của trình duyệt (ECDH P-256, HKDF và AES-256-GCM) đi cùng cơ chế đồng bộ phiên đăng nhập trên nhiều phân hệ độc lập.",
     highlights: [
-      "Khóa phiên được dẫn xuất hoàn toàn ở thiết bị người dùng; máy chủ chỉ chuyển tiếp và lưu bản mã đã xác thực tag GCM.",
-      "Cơ chế Dual-Layer SSO duy trì tính nhất quán phiên đăng nhập xuyên suốt Storefront, Seller, Admin và Support.",
-      "Kết hợp Risk Engine đánh giá tín hiệu bất thường trước khi cho phép thao tác tài chính hoặc tài khoản.",
+      "Khóa phiên được dẫn xuất hoàn toàn ở thiết bị người dùng; máy chủ chỉ chuyển tiếp và lưu bản mã đã có thẻ xác thực GCM.",
+      "Dual-Layer SSO duy trì tính nhất quán phiên đăng nhập xuyên suốt Storefront, Seller, Admin và Support.",
+      "Kết hợp Risk Engine đánh giá tín hiệu bất thường trước mọi thao tác tài chính và tài khoản.",
     ],
     artifacts: [
-      { label: "Cipher Suite", value: "ECDH P-256 · HKDF-SHA256 · AES-256-GCM" },
-      { label: "Server Knowledge", value: "Zero Plaintext Guarantee" },
-      { label: "Identity Model", value: "Multi-Portal RBAC + SSO" },
+      { label: "Bộ thuật toán", value: "ECDH P-256, HKDF-SHA256, AES-256-GCM" },
+      { label: "Kiến thức máy chủ", value: "Không lưu văn bản gốc (Zero Plaintext)" },
+      { label: "Mô hình định danh", value: "Multi-Portal RBAC & SSO" },
     ],
     relatedProductSlug: "kishop",
   },
   {
     id: "wake-orchestrator",
-    code: "R&D // 04",
-    title: "Rust Void Lobby & On-Demand Compute Orchestration",
-    domain: "Cloud Infrastructure",
-    status: "Running in Production",
+    domain: "Hạ tầng đám mây",
+    title: "Rust Void Lobby và điều phối đánh thức máy chủ theo nhu cầu",
+    status: "Đang vận hành trên production",
     summary:
-      "Giải bài toán mật độ hạ tầng bằng kiến trúc đánh thức theo nhu cầu: giữ kết nối mạng TCP/UDP luôn sống qua proxy nhẹ viết bằng Rust và chỉ cấp phát toàn bộ tài nguyên compute khi có phiên thực tế.",
+      "Giải bài toán tối ưu mật độ tài nguyên vật lý bằng kiến trúc đánh thức theo tải thực: giữ kết nối mạng TCP/UDP sống qua proxy siêu nhẹ viết bằng Rust và chỉ khởi chạy đầy đủ tài nguyên compute khi có người dùng kết nối.",
     highlights: [
-      "Hợp nhất hai giao thức PC TCP và PE UDP về một lớp điều phối thống nhất.",
-      "Cắt giảm đáng kể tài nguyên nhàn rỗi trên cụm bare-metal NVMe Gen4 mà không gián đoạn trải nghiệm kết nối.",
-      "Định tuyến đa tenant ở cổng chuẩn qua hostname router độc lập.",
+      "Hợp nhất kết nối PC TCP và PE UDP về một tầng điều phối duy nhất.",
+      "Cắt giảm đáng kể tài nguyên nhàn rỗi trên cụm máy chủ NVMe Gen4 mà vẫn giữ kết nối liền mạch.",
+      "Phân tuyến đa khách hàng trên cổng biên chuẩn qua bộ định tuyến hostname độc lập.",
     ],
     artifacts: [
-      { label: "Ingress", value: "Standalone Edge Hostname Router" },
-      { label: "Lobby Core", value: "Rust Neth Void Backend" },
-      { label: "Storage Tier", value: "NVMe Gen4 Bare-Metal" },
+      { label: "Tầng tiếp nhận", value: "Standalone Edge Hostname Router" },
+      { label: "Lõi hàng chờ", value: "Rust Neth Void Backend" },
+      { label: "Lưu trữ vật lý", value: "NVMe Gen4 Bare-Metal" },
     ],
     relatedProductSlug: "kiyomc",
   },

@@ -2,50 +2,46 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 
 interface BrandMarkProps {
+  tone?: "light" | "dark";
   showTagline?: boolean;
-  size?: "sm" | "md";
   className?: string;
 }
 
 export function BrandMark({
+  tone = "light",
   showTagline = false,
-  size = "sm",
   className,
 }: BrandMarkProps) {
   return (
     <Link
       href="/"
-      className={cn("group inline-flex items-center gap-3 select-none", className)}
+      className={cn("inline-flex items-center gap-3 select-none", className)}
       aria-label="KIYODEV Trang chủ"
     >
-      <span className="relative flex items-center justify-center">
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 rounded-lg bg-gradient-to-tr from-cyan-400/40 via-blue-500/30 to-fuchsia-500/40 blur-md opacity-60 transition-opacity duration-300 group-hover:opacity-100"
-        />
-        <img
-          src="/brand/kiyodev-mark.png"
-          alt="KIYODEV Mark"
-          width={size === "md" ? 36 : 30}
-          height={size === "md" ? 36 : 30}
-          className={cn(
-            "relative object-contain drop-shadow-[0_0_12px_rgba(34,211,238,0.35)]",
-            size === "md" ? "h-9 w-9" : "h-7 w-7"
-          )}
-        />
-      </span>
+      <img
+        src="/brand/kiyodev-mark.png"
+        alt="KIYODEV"
+        width={30}
+        height={30}
+        className="h-7 w-7 object-contain"
+      />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-[family-name:var(--font-space-grotesk)] font-bold tracking-[0.14em] text-white",
-            size === "md" ? "text-lg" : "text-[15px]"
+            "text-[15px] font-bold tracking-[0.12em]",
+            tone === "dark" ? "text-white" : "text-[#0e1116]"
           )}
         >
-          KIYO<span className="text-kd-gradient">DEV</span>
+          KIYODEV
         </span>
         {showTagline && (
-          <span className="mt-1 font-mono text-[10px] tracking-[0.12em] text-slate-400">
-            TẬN TÂM TRONG TỪNG DÒNG CODE
+          <span
+            className={cn(
+              "mt-1 text-[11px] font-normal tracking-normal",
+              tone === "dark" ? "text-neutral-400" : "text-[#6b7280]"
+            )}
+          >
+            Tận tâm trong từng dòng code
           </span>
         )}
       </span>

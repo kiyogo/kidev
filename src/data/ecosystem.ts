@@ -1,10 +1,10 @@
 export type EcosystemCategory =
-  | "Systems & R&D"
-  | "Security & Edge"
-  | "Fintech"
-  | "Commerce"
-  | "Cloud & Gaming"
-  | "Enterprise Core";
+  | "Hệ thống & R&D"
+  | "Bảo mật biên"
+  | "Tài chính"
+  | "Thương mại số"
+  | "Hạ tầng Cloud"
+  | "Nền tảng doanh nghiệp";
 
 export interface SubsystemSpec {
   name: string;
@@ -19,16 +19,15 @@ export interface EngineeringChallenge {
 
 export interface EcosystemProduct {
   slug: string;
-  index: string;
   name: string;
-  codename: string;
   tagline: string;
   category: EcosystemCategory;
-  status: "Production" | "Active R&D" | "Core Infrastructure";
+  status: "Đang vận hành" | "Nghiên cứu R&D" | "Hạ tầng lõi";
   domain?: string;
   liveUrl?: string;
-  accent: "cyan" | "blue" | "violet" | "magenta" | "emerald" | "amber";
-  bentoSpan?: "wide" | "normal";
+  image: string;
+  imageAlt: string;
+  imageCaption: string;
   summary: string;
   architectureOverview: string;
   specs: { label: string; value: string }[];
@@ -39,73 +38,72 @@ export interface EcosystemProduct {
 
 export const ECOSYSTEM_CATEGORIES: ("Tất cả" | EcosystemCategory)[] = [
   "Tất cả",
-  "Systems & R&D",
-  "Security & Edge",
-  "Fintech",
-  "Commerce",
-  "Cloud & Gaming",
-  "Enterprise Core",
+  "Hệ thống & R&D",
+  "Bảo mật biên",
+  "Tài chính",
+  "Thương mại số",
+  "Hạ tầng Cloud",
+  "Nền tảng doanh nghiệp",
 ];
 
 export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
   {
     slug: "amdrive",
-    index: "01",
     name: "amdrive",
-    codename: "PROJECT // SILICON",
     tagline:
-      "Native #![no_std] Rust AMD GPU Driver & trình biên dịch PTX → AMDGCN tương thích CUDA ABI.",
-    category: "Systems & R&D",
-    status: "Active R&D",
-    accent: "cyan",
-    bentoSpan: "wide",
+      "Driver GPU AMD Polaris viết bằng #![no_std] Rust và trình biên dịch PTX sang AMDGCN tương thích CUDA ABI.",
+    category: "Hệ thống & R&D",
+    status: "Nghiên cứu R&D",
+    image: "/showcase/amdrive-silicon.jpg",
+    imageAlt: "Bảng mạch GPU AMD kiến trúc Polaris và tản nhiệt nhôm trong phòng lab phần cứng",
+    imageCaption: "Nghiên cứu phần cứng AMD Polaris (gfx803, GCN 4.0) trên Linux x86_64",
     summary:
-      "Dự án kỹ thuật hệ thống tầng thấp viết hoàn toàn bằng Rust hướng tới GPU AMD Polaris (gfx803 / GCN 4.0) trên Linux x86_64 — tự chủ từ lớp HAL phần cứng, quản lý bộ nhớ ảo GPU đến trình biên dịch PTX → LLVM IR → AMDGCN và kiểm chứng vi sai chuẩn vàng.",
+      "Dự án kỹ thuật hệ thống tầng thấp viết hoàn toàn bằng Rust hướng tới GPU AMD Radeon RX 590 / Polaris (gfx803, GCN 4.0) trên Linux x86_64: tự chủ từ lớp HAL phần cứng, quản lý bộ nhớ ảo GPU mạnh kiểu đến đường ống biên dịch PTX sang LLVM IR và AMDGCN.",
     architectureOverview:
-      "Thay vì phụ thuộc vào các stack đóng hoặc bản ROCm đã ngừng hỗ trợ kiến trúc Polaris, amdrive thiết kế kiến trúc phân lớp rõ ràng: lõi #![no_std] HAL quản lý bộ nhớ mạnh kiểu (HostAddr, GpuVa, PhysAddr, BufferHandle), trình biên dịch PTX trực tiếp sang mã máy amdgcn-amd-amdhsa, cùng lớp tương thích libcuda.so.1 và libcudart.so được đối chiếu byte-by-byte bằng SHA-256 trên phần cứng thật.",
+      "Thay vì phụ thuộc vào các stack đóng hoặc bản ROCm đã ngừng hỗ trợ kiến trúc Polaris, amdrive tách bạch lõi #![no_std] HAL quản lý bộ nhớ mạnh kiểu (HostAddr, GpuVa, PhysAddr, BufferHandle), trình biên dịch PTX trực tiếp sang mã máy amdgcn-amd-amdhsa, cùng lớp tương thích libcuda.so.1 và libcudart.so được đối chiếu từng byte bằng SHA-256 trên phần cứng thật.",
     specs: [
-      { label: "Target ISA", value: "gfx803 · GCN 4.0" },
-      { label: "Core Runtime", value: "#![no_std] Rust" },
-      { label: "Verification", value: "SHA-256 & ULP Diff" },
+      { label: "Kiến trúc đích", value: "gfx803 (GCN 4.0)" },
+      { label: "Lõi thực thi", value: "#![no_std] Rust" },
+      { label: "Kiểm chứng", value: "SHA-256 & ULP Diff" },
     ],
     subsystems: [
       {
         name: "Polaris10 HAL & Memory Manager",
-        layer: "Hardware Layer",
+        layer: "Tầng phần cứng",
         detail:
-          "Định kiểu nghiêm ngặt không gian địa chỉ HostAddr / GpuVa / PhysAddr và quản lý vòng đời BufferHandle an toàn bộ nhớ.",
+          "Định kiểu nghiêm ngặt không gian địa chỉ HostAddr, GpuVa, PhysAddr và quản lý vòng đời BufferHandle an toàn bộ nhớ ngay từ lúc biên dịch.",
       },
       {
-        name: "PTX → LLVM IR → AMDGCN Pipeline",
-        layer: "Compiler Layer",
+        name: "Đường ống PTX sang LLVM IR và AMDGCN",
+        layer: "Trình biên dịch",
         detail:
-          "Biên dịch trực tiếp kernel PTX sang tập lệnh GPU AMD bản địa không cần trung gian ZLUDA.",
+          "Biên dịch trực tiếp kernel PTX sang tập lệnh GPU AMD bản địa không cần tầng trung gian ZLUDA.",
       },
       {
-        name: "CUDA Driver & Runtime ABI",
-        layer: "Compatibility Layer",
+        name: "Lớp tương thích CUDA ABI",
+        layer: "Tương thích ứng dụng",
         detail:
-          "Cung cấp ma trận ABI minh bạch cho libcuda.so.1 và libcudart.so đi kèm hồ sơ kiểm thử đối chiếu tự động.",
+          "Cung cấp bề mặt ABI minh bạch cho libcuda.so.1 và libcudart.so đi kèm ma trận kiểm thử tự động.",
       },
       {
-        name: "Golden Differential Harness",
-        layer: "Verification Layer",
+        name: "Bộ đối chiếu vi sai chuẩn vàng",
+        layer: "Kiểm định thực nghiệm",
         detail:
-          "Bắt giữ kết quả tham chiếu bất biến trên RX 590 thực tế và đối chiếu sai lệch từng byte lẫn sai số dấu phẩy động (ULP / NaN / Inf).",
+          "Ghi lại kết quả tham chiếu bất biến trên RX 590 thực tế và đối chiếu sai lệch từng byte lẫn sai số dấu phẩy động (ULP, NaN, Inf).",
       },
     ],
     challenges: [
       {
         problem:
-          "Các dòng GPU AMD GCN 4.0 bị loại khỏi chuỗi hỗ trợ chính thức của các stack compute hiện đại nhưng vẫn sở hữu năng lực tính toán lớn.",
+          "Các dòng GPU AMD GCN 4.0 bị loại khỏi chuỗi hỗ trợ chính thức của những stack tính toán mới dù phần cứng vẫn còn giá trị tính toán thực tế.",
         solution:
-          "Xây dựng đường ống biên dịch độc lập từ PTX sang LLVM IR rồi xuất mã máy gfx803 trực tiếp, tách biệt hoàn toàn khỏi ràng buộc runtime độc quyền.",
+          "Xây dựng đường ống biên dịch độc lập từ PTX sang LLVM IR rồi xuất mã máy gfx803 trực tiếp, loại bỏ phụ thuộc vào runtime độc quyền.",
       },
       {
         problem:
-          "Lỗi ở tầng driver GPU rất khó truy vết và dễ gây sai lệch dữ liệu âm thầm trong tính toán song song.",
+          "Sai sót ở tầng driver GPU rất khó phát hiện và có thể gây sai lệch số liệu âm thầm trong tính toán song song.",
         solution:
-          "Áp dụng kỷ luật evidence-first: mọi subsystem chỉ được xác nhận khi vượt qua kiểm thử vi sai SHA-256 và dung sai số học ULP trên phần cứng thật.",
+          "Áp dụng kỷ luật kiểm chứng bằng chứng thực tế: mọi phân hệ chỉ được xác nhận khi vượt qua đối chiếu SHA-256 và dung sai ULP trên GPU thật.",
       },
     ],
     techStack: [
@@ -115,132 +113,112 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "PTX ISA",
       "Linux x86_64",
       "CUDA ABI",
-      "Differential Testing",
     ],
   },
   {
-    slug: "edgecloud",
-    index: "02",
-    name: "EdgeCloud & KiyoShield",
-    codename: "PROJECT // SENTINEL",
+    slug: "kipay",
+    name: "KiPay",
     tagline:
-      "Rust WAF tầng biên, bộ lọc L7 Flood Watcher, Rate-Limiter & thử thách ALTCHA Proof-of-Work.",
-    category: "Security & Edge",
-    status: "Core Infrastructure",
-    accent: "violet",
-    bentoSpan: "normal",
+      "Nền tảng thanh toán chuẩn VietQR và NAPAS 247 đưa tiền về thẳng tài khoản ngân hàng kèm đối soát webhook tự động.",
+    category: "Tài chính",
+    status: "Đang vận hành",
+    domain: "kipay.vn",
+    liveUrl: "https://kipay.vn",
+    image: "/showcase/kipay.png",
+    imageAlt: "Giao diện vận hành thực tế của nền tảng thanh toán KiPay tại kipay.vn",
+    imageCaption: "Ảnh chụp giao diện thực tế từ https://kipay.vn",
     summary:
-      "Tuyến phòng thủ tầng biên tự phát triển bằng Rust chạy dạng sidecar tốc độ cao bảo vệ toàn bộ cụm dịch vụ web của KIYO trước lưu lượng bot tự động, tấn công L7 flood và các truy vấn lạm dụng tài nguyên.",
+      "Hạ tầng thanh toán mã QR thế hệ mới cho cửa hàng, SaaS và doanh nghiệp Việt Nam: dòng tiền chuyển thẳng vào tài khoản ngân hàng không qua ví giữ hộ, danh bạ chuẩn hóa 78 ngân hàng cùng mã BIN/SWIFT và đối soát webhook có chữ ký số.",
     architectureOverview:
-      "EdgeCloud hoạt động như lớp khiên tốc độ thấp độ trễ đứng trước tầng ứng dụng. Kết hợp cùng KiyoShield L7 Flood Watcher giám sát luồng log Nginx theo thời gian thực, hệ thống phân loại hành vi truy cập, kích hoạt thử thách ALTCHA Proof-of-Work không xâm phạm quyền riêng tư và cô lập nguồn tấn công trước khi chạm vào backend.",
+      "KiPay chuẩn hóa toàn bộ vòng đời thanh toán QR: khởi tạo chuỗi TLV đúng đặc tả EMVCo kèm checksum CRC-16/CCITT-FALSE, cung cấp 78 trang tra cứu ngân hàng từ dữ liệu chuẩn hóa và xác thực chữ ký HMAC cho mọi sự kiện webhook gửi về hệ thống thương mại điện tử.",
     specs: [
-      { label: "Engine", value: "Rust Native Sidecar" },
-      { label: "Challenge", value: "ALTCHA PoW + Rate Limit" },
-      { label: "Defense Scope", value: "L7 WAF & Flood Shield" },
+      { label: "Chuẩn giao thức", value: "VietQR, NAPAS 247, EMVCo" },
+      { label: "Độ phủ", value: "78 ngân hàng Việt Nam" },
+      { label: "Đối soát", value: "Webhook ký số thời gian thực" },
     ],
     subsystems: [
       {
-        name: "EdgeCloud Rust Sidecar",
-        layer: "Edge Proxy",
+        name: "Động cơ EMVCo & VietQR",
+        layer: "Giao thức thanh toán",
         detail:
-          "Xử lý kiểm tra chữ ký, giới hạn tần suất theo IP/route và xác thực thông điệp Proof-of-Work với chi phí CPU tối thiểu.",
+          "Khởi tạo và kiểm định chuỗi dữ liệu TLV chuẩn EMVCo QR kèm checksum CRC-16/CCITT-FALSE tương thích mọi ứng dụng ngân hàng.",
       },
       {
-        name: "KiyoShield L7 Flood Watcher",
-        layer: "Realtime Detection",
+        name: "Danh bạ 78 ngân hàng Việt Nam",
+        layer: "Dữ liệu chuẩn hóa",
         detail:
-          "Theo dõi bất thường lưu lượng HTTP ở tầng Nginx và cập nhật quy tắc chặn tức thì không cần khởi động lại máy chủ.",
+          "Tra cứu mã BIN 6 số, mã SWIFT, logo chính thức và xem trước mã VietQR cho từng ngân hàng trong mạng lưới NAPAS.",
       },
       {
-        name: "ALTCHA Proof-of-Work Gate",
-        layer: "Bot Mitigation",
+        name: "Hệ thống Webhook đối soát",
+        layer: "Tích hợp lập trình viên",
         detail:
-          "Thay thế cơ chế CAPTCHA phiền toái bằng bài toán hàm băm mật mã nhẹ cho người dùng thật nhưng tốn kém cho botnet.",
+          "Gửi thông báo biến động giao dịch về backend đối tác kèm chữ ký mật mã chống giả mạo và xác nhận đơn hàng tức thời.",
       },
     ],
     challenges: [
       {
         problem:
-          "Lưu lượng bot L7 và tấn công vét cạn endpoint dễ làm nghẽn PHP-FPM/Node.js và tăng chi phí hạ tầng đột biến.",
+          "Doanh nghiệp vừa và nhỏ thường phải chọn giữa ví trung gian giữ tiền hoặc kiểm tra chuyển khoản thủ công dễ nhầm lẫn.",
         solution:
-          "Đưa toàn bộ logic kiểm soát tốc độ và xác thực PoW ra sidecar viết bằng Rust để loại bỏ lưu lượng rác ngay ở tầng biên.",
-      },
-      {
-        problem:
-          "Chặn nhầm người dùng thật sẽ làm giảm trải nghiệm trên các dịch vụ thương mại và game cloud.",
-        solution:
-          "Phân tầng chính sách theo ngữ cảnh route nhạy cảm kết hợp thử thách PoW tự động chạy ngầm ở trình duyệt.",
+          "Thiết kế luồng tiền đi thẳng về tài khoản ngân hàng của người bán kết hợp đối soát webhook có chữ ký số tự động hóa hoàn toàn khâu xác nhận đơn.",
       },
     ],
-    techStack: [
-      "Rust",
-      "Nginx",
-      "ALTCHA PoW",
-      "Linux systemd",
-      "L7 Telemetry",
-      "Zero-Downtime Rules",
-    ],
+    techStack: ["VietQR / EMVCo", "NAPAS 247", "TypeScript", "React", "HMAC Webhook"],
   },
   {
     slug: "kishop",
-    index: "03",
     name: "Kishop",
-    codename: "PROJECT // MARKETPLACE",
     tagline:
-      "Sàn giao dịch số Multi-Portal Monorepo: 5 cổng Next.js 16, NestJS 11, WebCrypto E2EE & Android Native.",
-    category: "Commerce",
-    status: "Production",
+      "Sàn giao dịch sản phẩm số kiến trúc đa cổng: 5 ứng dụng Next.js 16, NestJS 11, WebCrypto E2EE và ứng dụng Android Kotlin.",
+    category: "Thương mại số",
+    status: "Đang vận hành",
     domain: "shop.kiyo.vn",
     liveUrl: "https://shop.kiyo.vn",
-    accent: "magenta",
-    bentoSpan: "wide",
+    image: "/showcase/kishop.png",
+    imageAlt: "Giao diện sàn giao dịch sản phẩm số Kishop đang vận hành tại shop.kiyo.vn",
+    imageCaption: "Ảnh chụp giao diện thực tế từ https://shop.kiyo.vn",
     summary:
-      "Nền tảng thương mại điện tử và giao dịch sản phẩm số quy mô lớn với kiến trúc 5 phân hệ độc lập (Storefront, Seller, Admin, Support, API) đi kèm ứng dụng Android Kotlin Jetpack Compose, trò chuyện mã hóa đầu cuối WebCrypto E2EE và động cơ đánh giá rủi ro thời gian thực.",
+      "Hệ sinh thái thương mại sản phẩm số quy mô lớn chia tách 5 phân hệ độc lập (Storefront, Seller, Admin, Support, API) đi kèm ứng dụng Android Kotlin Jetpack Compose, trò chuyện mã hóa đầu cuối WebCrypto E2EE và động cơ đánh giá rủi ro thời gian thực.",
     architectureOverview:
-      "Kishop được kiến trúc như một hệ thống thương mại cấp doanh nghiệp: mọi cổng web chạy Next.js 16 App Router tách biệt theo vai trò RBAC, giao tiếp thống nhất với NestJS 11 API + Prisma + PostgreSQL/MySQL + Redis + Socket.IO. Nội dung trao đổi nhạy cảm được mã hóa E2EE ngay trên trình duyệt bằng WebCrypto để backend không lưu plaintext.",
+      "Kishop vận hành theo kiến trúc monorepo phân tách chặt theo vai trò RBAC: bốn cổng web Next.js 16 giao tiếp thống nhất với NestJS 11 API, Prisma, PostgreSQL/MySQL, Redis và Socket.IO. Tin nhắn nhạy cảm được mã hóa E2EE trực tiếp trên trình duyệt để cơ sở dữ liệu máy chủ không bao giờ nắm giữ văn bản gốc.",
     specs: [
-      { label: "Architecture", value: "5 Portals + API + Android" },
-      { label: "Privacy", value: "WebCrypto E2EE Zero-Plaintext" },
-      { label: "Security", value: "Risk Engine + Dual-Layer SSO" },
+      { label: "Kiến trúc", value: "5 cổng Web + API + Android" },
+      { label: "Mã hóa", value: "WebCrypto E2EE không plaintext" },
+      { label: "Phòng vệ", value: "Risk Engine & Dual-Layer SSO" },
     ],
     subsystems: [
       {
-        name: "Multi-Portal Web Suite",
-        layer: "Web Tier",
+        name: "Hệ 4 cổng Web chuyên biệt",
+        layer: "Tầng giao diện",
         detail:
-          "Tách biệt Storefront, Seller Portal, Admin Telemetry, và Support Help Center chạy độc lập với Dual-Layer SSO đồng bộ phiên.",
+          "Tách biệt Storefront, Seller Portal, Admin Telemetry và Support Center với Dual-Layer SSO đồng bộ phiên đăng nhập.",
       },
       {
         name: "NestJS Core & Risk Engine",
-        layer: "API & Anti-Fraud",
+        layer: "API & Chống gian lận",
         detail:
-          "Bảo vệ các endpoint trọng yếu (auth, checkout, chat, order) bằng RiskActionGuard, chữ ký WebCrypto và rate limiter đa lớp.",
+          "Bảo vệ các đường dẫn trọng yếu (đăng nhập, thanh toán, đơn hàng, tin nhắn) bằng RiskActionGuard, chữ ký WebCrypto và giới hạn tần suất.",
       },
       {
-        name: "WebCrypto E2EE Messaging",
-        layer: "Cryptography",
+        name: "Trò chuyện WebCrypto E2EE",
+        layer: "Mật mã học phía client",
         detail:
-          "Khóa phiên được trao đổi và giải mã hoàn toàn ở phía client; cơ sở dữ liệu máy chủ không bao giờ nắm giữ văn bản gốc.",
+          "Khóa phiên được dẫn xuất và giải mã hoàn toàn ở thiết bị người dùng; backend chỉ chuyển tiếp và lưu bản mã đã xác thực.",
       },
       {
-        name: "Android Native Companion",
-        layer: "Mobile Client",
+        name: "Ứng dụng Android Native",
+        layer: "Di động",
         detail:
-          "Ứng dụng viết bằng Kotlin & Jetpack Compose tối ưu luồng mua sắm, thông báo tức thì và quản lý đơn hàng di động.",
+          "Xây dựng bằng Kotlin và Jetpack Compose tối ưu luồng mua sắm, nhận thông báo đơn hàng và thao tác nhanh trên điện thoại.",
       },
     ],
     challenges: [
       {
         problem:
-          "Sàn sản phẩm số đối mặt rủi ro gian lận cao, tranh chấp đơn hàng và yêu cầu bảo mật dữ liệu trao đổi cực kỳ khắt khe.",
+          "Sàn sản phẩm số đối mặt rủi ro gian lận cao, tranh chấp đơn hàng và yêu cầu bảo vệ dữ liệu trao đổi cực kỳ khắt khe.",
         solution:
-          "Tích hợp Risk Engine đa tín hiệu ngay tại tầng guard, kết hợp mã hóa E2EE đầu cuối và phân tách hoàn toàn không gian vận hành của Buyer/Seller/Admin.",
-      },
-      {
-        problem:
-          "Đảm bảo trải nghiệm đồng nhất giữa 5 cổng web và ứng dụng di động mà không phá vỡ khả năng bảo trì.",
-        solution:
-          "Tổ chức monorepo chuẩn hóa design token, chia sẻ hợp đồng API rõ ràng và đồng bộ phiên đăng nhập qua Dual-Layer SSO.",
+          "Tích hợp Risk Engine đa tín hiệu ngay tại tầng guard, kết hợp mã hóa E2EE đầu cuối và cô lập hoàn toàn không gian vận hành giữa người mua, người bán và quản trị.",
       },
     ],
     techStack: [
@@ -248,120 +226,108 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "React 19",
       "NestJS 11",
       "Prisma ORM",
-      "PostgreSQL / MySQL",
       "Redis",
       "Socket.IO",
       "WebCrypto E2EE",
-      "Kotlin & Jetpack Compose",
+      "Kotlin Compose",
     ],
   },
   {
-    slug: "kipay",
-    index: "04",
-    name: "KiPay",
-    codename: "PROJECT // LEDGER",
+    slug: "edgecloud",
+    name: "EdgeCloud & KiyoShield",
     tagline:
-      "Hạ tầng thanh toán chuẩn VietQR & NAPAS 247 về thẳng ngân hàng, đối soát webhook tự động.",
-    category: "Fintech",
-    status: "Production",
-    domain: "kipay.vn",
-    liveUrl: "https://kipay.vn",
-    accent: "emerald",
-    bentoSpan: "normal",
+      "Tường lửa ứng dụng Rust chạy ở tầng biên, bộ giám sát L7 Flood và thử thách mật mã ALTCHA Proof-of-Work.",
+    category: "Bảo mật biên",
+    status: "Hạ tầng lõi",
+    image: "/showcase/edgecloud-hardware.jpg",
+    imageAlt: "Cụm máy chủ vật lý và dây cáp quang tầng biên của hạ tầng EdgeCloud",
+    imageCaption: "Hạ tầng phòng vệ tầng biên bảo vệ cụm dịch vụ web của hệ sinh thái KIYO",
     summary:
-      "Nền tảng hạ tầng thanh toán mã QR thế hệ mới cho doanh nghiệp và nhà phát triển tại Việt Nam: dòng tiền về trực tiếp tài khoản ngân hàng, danh bạ chuẩn hóa 78 ngân hàng cùng mã BIN/SWIFT và cơ chế đối soát webhook chữ ký số tức thời.",
+      "Tuyến phòng thủ tầng biên tự phát triển bằng Rust chạy dạng sidecar tốc độ cao bảo vệ toàn bộ cụm dịch vụ web của KIYO trước lưu lượng bot tự động, tấn công L7 flood và các truy vấn lạm dụng tài nguyên.",
     architectureOverview:
-      "KiPay thiết kế trải nghiệm thanh toán minh bạch không giam vốn trung gian: sinh payload VietQR chuẩn EMVCo chính xác tới từng checksum CRC-16, chuẩn hóa thông tin 78 ngân hàng Việt Nam và cung cấp bộ tài liệu tích hợp webhook có xác thực chữ ký cho thương mại điện tử, SaaS, F&B và bán lẻ.",
+      "EdgeCloud đứng trước tầng ứng dụng như bộ lọc độ trễ thấp. Khi phối hợp cùng KiyoShield L7 Flood Watcher giám sát luồng truy cập Nginx theo thời gian thực, hệ thống phân loại hành vi bất thường, kích hoạt thử thách ALTCHA Proof-of-Work không làm phiền người dùng và cô lập nguồn tấn công trước khi chạm vào backend.",
     specs: [
-      { label: "Standard", value: "VietQR · NAPAS 247 · EMVCo" },
-      { label: "Coverage", value: "78 Ngân hàng Việt Nam" },
-      { label: "Reconciliation", value: "Signed Webhook Realtime" },
+      { label: "Lõi xử lý", value: "Rust Sidecar bản địa" },
+      { label: "Cơ chế chống bot", value: "ALTCHA PoW & Rate Limit" },
+      { label: "Phạm vi bảo vệ", value: "L7 WAF & Flood Watcher" },
     ],
     subsystems: [
       {
-        name: "EMVCo & VietQR Engine",
-        layer: "Payment Protocol",
+        name: "EdgeCloud Rust Sidecar",
+        layer: "Proxy tầng biên",
         detail:
-          "Sinh và kiểm định chuỗi dữ liệu TLV chuẩn EMVCo QR kèm checksum CRC-16/CCITT-FALSE tương thích mọi ứng dụng ngân hàng.",
+          "Kiểm tra giới hạn tần suất theo IP/route và xác thực thông điệp Proof-of-Work với chi phí CPU tối thiểu.",
       },
       {
-        name: "78-Bank Directory & BIN Matrix",
-        layer: "Data Reference",
+        name: "KiyoShield L7 Flood Watcher",
+        layer: "Giám sát thời gian thực",
         detail:
-          "Hệ thống tra cứu chuẩn hóa mã BIN 6 số, mã SWIFT và xem trước mã QR trực quan cho toàn bộ ngân hàng trong mạng lưới NAPAS.",
+          "Phát hiện bất thường lưu lượng HTTP ngay tại tầng Nginx và kích hoạt quy tắc chặn tức thì không gây gián đoạn dịch vụ.",
       },
       {
-        name: "Webhook Verification Pipeline",
-        layer: "Developer API",
+        name: "Cổng ALTCHA Proof-of-Work",
+        layer: "Ngăn chặn botnet",
         detail:
-          "Đẩy sự kiện biến động giao dịch về hệ thống đối tác kèm chữ ký mật mã chống giả mạo và đối soát đơn hàng tự động.",
+          "Thay thế CAPTCHA chọn ảnh phiền toái bằng bài toán hàm băm mật mã nhẹ cho người dùng thật nhưng tốn kém chi phí với botnet.",
       },
     ],
     challenges: [
       {
         problem:
-          "Doanh nghiệp vừa và nhỏ thường phải chọn giữa ví trung gian phí cao/giam tiền hoặc tự kiểm tra chuyển khoản thủ công dễ nhầm lẫn.",
+          "Lưu lượng bot L7 và tấn công vét cạn endpoint dễ làm nghẽn tiến trình ứng dụng và đẩy tải CPU máy chủ tăng đột biến.",
         solution:
-          "Kiến trúc dòng tiền về thẳng tài khoản ngân hàng của merchant kết hợp đối soát webhook có chữ ký số tự động hóa 100% khâu xác nhận đơn.",
+          "Tách toàn bộ logic lọc tốc độ và xác thực PoW ra tiến trình Rust độc lập ở tầng biên để loại bỏ lưu lượng rác trước khi vào backend.",
       },
     ],
-    techStack: [
-      "VietQR / EMVCo",
-      "NAPAS 247",
-      "TypeScript",
-      "React / Vite",
-      "HMAC Webhook Auth",
-      "Structured Evidence Docs",
-    ],
+    techStack: ["Rust", "Nginx", "ALTCHA PoW", "Linux systemd", "L7 Telemetry"],
   },
   {
     slug: "kiyomc",
-    index: "05",
     name: "KiyoMC Cloud & MinePanel",
-    codename: "PROJECT // INFRASTRUCTURE",
     tagline:
-      "Hạ tầng Game Cloud NVMe Gen4, Edge Router :25565 độc lập, Rust Neth Wake Lobby & MinePanel API.",
-    category: "Cloud & Gaming",
-    status: "Production",
+      "Hạ tầng Game Cloud NVMe Gen4, Edge Router độc lập, Rust Neth Wake Lobby và hệ thống quản trị đa máy chủ MinePanel.",
+    category: "Hạ tầng Cloud",
+    status: "Đang vận hành",
     domain: "kiyomc.com",
     liveUrl: "https://kiyomc.com",
-    accent: "blue",
-    bentoSpan: "normal",
+    image: "/showcase/kiyomc.png",
+    imageAlt: "Giao diện nền tảng KiyoMC Cloud đang vận hành tại kiyomc.com",
+    imageCaption: "Ảnh chụp giao diện thực tế từ https://kiyomc.com",
     summary:
-      "Hệ sinh thái hạ tầng lưu trữ máy chủ Minecraft hiệu năng cao tích hợp trọn bộ phần mềm tự phát triển: Next.js 16 Portal, bộ định tuyến hostname tầng TCP/UDP độc lập, Rust Wake-on-Demand Void Lobby và bảng điều khiển đa máy chủ MinePanel.",
+      "Hệ sinh thái hạ tầng máy chủ trò chơi hiệu năng cao tích hợp trọn bộ phần mềm do KIYODEV tự phát triển: cổng web Next.js 16, bộ định tuyến hostname TCP/UDP độc lập, hệ thống Wake-on-Demand viết bằng Rust và bảng điều khiển đa node MinePanel.",
     architectureOverview:
-      "Thay vì dùng bảng điều khiển đại trà, KIYODEV xây dựng toàn bộ tầng điều phối mạng cho KiyoMC: mc-edge-router phân tuyến trực tiếp ở cổng 25565 theo hostname, hệ thống kmc-wake-lobby (TCP/UDP) kết hợp backend Rust Neth giúp đánh thức máy chủ theo nhu cầu và tiết kiệm tài nguyên vật lý tối đa, đồng thời MinePanel API điều khiển cụm đa node thống nhất.",
+      "Thay vì phụ thuộc phần mềm điều khiển có sẵn, KIYODEV xây dựng toàn bộ tầng điều phối mạng: mc-edge-router phân tuyến trực tiếp theo hostname trên cổng 25565, kmc-wake-lobby (TCP/UDP) kết hợp backend Rust Neth giúp đánh thức máy chủ theo nhu cầu sử dụng thực tế, và MinePanel API điều khiển cụm đa máy chủ thống nhất.",
     specs: [
-      { label: "Edge Routing", value: "Custom TCP/UDP Router" },
-      { label: "Wake Backend", value: "Rust Neth Void Lobby" },
-      { label: "Control Plane", value: "MinePanel + Next.js 16" },
+      { label: "Định tuyến biên", value: "TCP/UDP Hostname Router" },
+      { label: "Đánh thức theo tải", value: "Rust Neth Void Lobby" },
+      { label: "Điều khiển", value: "MinePanel & Next.js 16" },
     ],
     subsystems: [
       {
         name: "Standalone Hostname Edge Router",
-        layer: "Network Edge",
+        layer: "Tầng mạng biên",
         detail:
-          "Định tuyến lưu lượng đa tenant qua một cổng biên duy nhất với độ trễ cực thấp và hỗ trợ chuyển tiếp chuẩn Velocity.",
+          "Định tuyến lưu lượng đa khách hàng qua cổng biên chuẩn với độ trễ thấp và chuyển tiếp tương thích Velocity.",
       },
       {
         name: "Unified Free Wake Lobby (Rust)",
-        layer: "Resource Orchestration",
+        layer: "Điều phối tài nguyên",
         detail:
-          "Hợp nhất kết nối PC TCP và PE UDP vào hàng chờ nhẹ viết bằng Rust để tự động đánh thức container máy chủ khi có người chơi vào.",
+          "Hợp nhất kết nối PC TCP và PE UDP vào hàng chờ siêu nhẹ viết bằng Rust để đánh thức máy chủ ngay khi có người chơi kết nối.",
       },
       {
         name: "MinePanel Multi-Server API",
-        layer: "Control Plane",
+        layer: "Tầng quản trị",
         detail:
-          "Quản trị cụm máy chủ phân tán, cấp phát cổng proxy, giám sát tài nguyên và tự động sao lưu trên ổ cứng NVMe Gen4.",
+          "Quản trị cụm máy chủ phân tán, cấp phát cổng proxy và giám sát phần cứng NVMe Gen4 tập trung.",
       },
     ],
     challenges: [
       {
         problem:
-          "Vận hành hàng loạt máy chủ game luôn bật gây lãng phí RAM/CPU cực lớn trong khi người chơi đòi hỏi kết nối tức thì.",
+          "Duy trì hàng loạt máy chủ trò chơi chạy liên tục gây lãng phí RAM và CPU lớn trong khi người chơi cần kết nối ngay lập tức.",
         solution:
-          "Xây dựng bộ đôi Wake Lobby & Rust Void Backend siêu nhẹ: giữ kết nối người chơi mượt mà trong vài giây khởi động node thực tế.",
+          "Xây dựng bộ đôi Wake Lobby và Rust Void Backend siêu nhẹ, giữ phiên kết nối mượt mà trong vài giây khởi động máy chủ thực.",
       },
     ],
     techStack: [
@@ -370,109 +336,56 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "Velocity Proxy",
       "PostgreSQL 18",
       "MySQL",
-      "Linux Networking",
       "NVMe Gen4 Bare-Metal",
     ],
   },
   {
-    slug: "kiyo-identity",
-    index: "06",
-    name: "KIYO Identity (SSO) & Mail Suite",
-    codename: "PROJECT // CORE AUTH",
-    tagline:
-      "Định danh tập trung đa cổng (Auth, Account, Console, Admin) & hạ tầng Email doanh nghiệp tự chủ.",
-    category: "Enterprise Core",
-    status: "Core Infrastructure",
-    accent: "cyan",
-    bentoSpan: "normal",
-    summary:
-      "Lớp xương sống định danh và truyền thông nội bộ của toàn hệ sinh thái KIYO — thống nhất phiên đăng nhập, phân quyền tài khoản giữa nhiều dịch vụ web và tự vận hành máy chủ email doanh nghiệp chống spam độc lập.",
-    architectureOverview:
-      "KIYO Identity tách biệt rõ ràng bốn bề mặt nghiệp vụ (sso-auth, sso-account, sso-console, sso-admin) giao tiếp qua sso-backend tập trung. Song hành với đó, cụm KIYO Mail kết hợp MTA/IMAP, bộ lọc Rspamd cùng giao diện Webmail Next.js hiện đại giúp toàn tổ chức làm chủ hoàn toàn dữ liệu thư tín.",
-    specs: [
-      { label: "Identity Surfaces", value: "Auth · Account · Console · Admin" },
-      { label: "Mail Stack", value: "SMTP/IMAP + Rspamd + Next.js" },
-      { label: "Sovereignty", value: "100% Self-Hosted Data" },
-    ],
-    subsystems: [
-      {
-        name: "Centralized SSO Authority",
-        layer: "Identity Provider",
-        detail:
-          "Cấp phát, thu hồi phiên và đồng bộ trạng thái xác thực xuyên suốt các sản phẩm thuộc hệ sinh thái KIYO.",
-      },
-      {
-        name: "Enterprise Mail API & Webmail",
-        layer: "Communication",
-        detail:
-          "Giao diện webmail tốc độ cao viết trên Next.js kết nối trực tiếp Mail API và lớp lọc thư rác Rspamd chuyên sâu.",
-      },
-    ],
-    challenges: [
-      {
-        problem:
-          "Mỗi sản phẩm dùng hệ thống tài khoản riêng khiến trải nghiệm rời rạc và tăng diện tích tấn công bảo mật.",
-        solution:
-          "Hợp nhất toàn bộ xác thực và phân quyền về lõi KIYO Identity có kiểm soát phiên chặt chẽ và kiến trúc tách lớp rõ ràng.",
-      },
-    ],
-    techStack: [
-      "Next.js 16",
-      "Node.js",
-      "OAuth2 / OIDC Patterns",
-      "Rspamd",
-      "SMTP / IMAP",
-      "Zero-Trust Sessions",
-    ],
-  },
-  {
     slug: "kiyo-erp",
-    index: "07",
     name: "KIYO ERP Sandbox & Postline",
-    codename: "PROJECT // ENTERPRISE & MEDIA",
     tagline:
-      "Cổng Sandbox ERP cô lập theo từng trình duyệt, MediaMTX WebRTC Streaming & MinIO Object Storage.",
-    category: "Enterprise Core",
-    status: "Production",
+      "Cổng dùng thử ERP cô lập theo từng trình duyệt, cụm truyền phát WebRTC MediaMTX và lưu trữ đối tượng MinIO S3.",
+    category: "Nền tảng doanh nghiệp",
+    status: "Đang vận hành",
     domain: "demo.kiyo.vn",
     liveUrl: "https://demo.kiyo.vn",
-    accent: "amber",
-    bentoSpan: "normal",
+    image: "/showcase/demo-erp.png",
+    imageAlt: "Cổng dùng thử phần mềm ERP cô lập KIYO tại demo.kiyo.vn",
+    imageCaption: "Ảnh chụp cổng dùng thử thực tế từ https://demo.kiyo.vn",
     summary:
-      "Tổ hợp nền tảng doanh nghiệp và hạ tầng dữ liệu/media: từ trung tâm trải nghiệm ERP cấp phát môi trường cô lập tức thì cho từng người dùng đến cụm Postline xử lý luồng video WebRTC/RTSP và lưu trữ đối tượng chuẩn S3.",
+      "Tổ hợp nền tảng doanh nghiệp và hạ tầng dữ liệu media: từ trung tâm trải nghiệm ERP cấp phát không gian dữ liệu mẫu độc lập cho từng trình duyệt đến cụm Postline xử lý video WebRTC/RTSP và lưu trữ đối tượng tương thích S3.",
     architectureOverview:
-      "KIYO ERP Demo Gateway tự động khởi tạo không gian thử nghiệm sạch tách biệt theo phiên trình duyệt, đảm bảo dữ liệu dùng thử không bao giờ chồng chéo. Bên dưới là hạ tầng dữ liệu mạnh mẽ gồm ClickHouse cho phân tích thời gian thực, OpenSearch cho tìm kiếm toàn văn, MinIO cho lưu trữ đối tượng và MediaMTX cho streaming độ trễ thấp.",
+      "KIYO ERP Sandbox Gateway tự động tạo môi trường thử nghiệm cô lập theo phiên trình duyệt với bộ dữ liệu doanh nghiệp đầy đủ (Tài chính Kế toán chuẩn TT99/2025, Nhân sự, Kho, CRM, Văn bản). Nền tảng dữ liệu phía dưới gồm ClickHouse cho phân tích thời gian thực, OpenSearch cho tìm kiếm toàn văn, MinIO cho lưu trữ đối tượng và MediaMTX cho streaming độ trễ thấp.",
     specs: [
-      { label: "Isolation", value: "Per-Browser Sandbox Gateway" },
-      { label: "Media Engine", value: "MediaMTX WebRTC + MinIO S3" },
-      { label: "Analytics", value: "ClickHouse + OpenSearch" },
+      { label: "Cô lập phiên", value: "Per-Browser Sandbox Gateway" },
+      { label: "Media & Lưu trữ", value: "MediaMTX WebRTC & MinIO" },
+      { label: "Phân tích dữ liệu", value: "ClickHouse & OpenSearch" },
     ],
     subsystems: [
       {
         name: "Per-Browser ERP Sandbox Gateway",
-        layer: "Provisioning",
+        layer: "Cấp phát môi trường",
         detail:
-          "Cấp phát phiên bản ERP độc lập theo từng trình duyệt, tự động dọn dẹp tài nguyên khi hết phiên.",
+          "Cấp phát không gian ERP độc lập cho từng người dùng thử nghiệm, tự động dọn sạch dữ liệu khi kết thúc phiên.",
       },
       {
         name: "Postline Media & Object Cluster",
-        layer: "Realtime Media",
+        layer: "Media thời gian thực",
         detail:
-          "Truyền tải WebRTC/RTSP độ trễ cực thấp qua MediaMTX kết hợp lưu trữ phân tán tương thích S3 bằng MinIO.",
+          "Truyền tải WebRTC/RTSP độ trễ thấp qua MediaMTX kết hợp lưu trữ phân tán chuẩn S3 trên MinIO.",
       },
       {
-        name: "Search & Telemetry Core",
-        layer: "Data Infrastructure",
+        name: "Lõi tìm kiếm & phân tích",
+        layer: "Hạ tầng dữ liệu",
         detail:
-          "Chỉ mục tìm kiếm tức thì bằng OpenSearch và tổng hợp dữ liệu phân tích hàng triệu bản ghi trên ClickHouse.",
+          "Đánh chỉ mục tìm kiếm tức thì bằng OpenSearch và tổng hợp dữ liệu quy mô lớn trên ClickHouse.",
       },
     ],
     challenges: [
       {
         problem:
-          "Khách hàng doanh nghiệp muốn trải nghiệm ERP thực tế nhưng môi trường demo dùng chung thường bị phá hỏng dữ liệu nhanh chóng.",
+          "Môi trường demo ERP dùng chung thường nhanh chóng bị xáo trộn hoặc xóa hỏng dữ liệu khi nhiều doanh nghiệp cùng thử nghiệm.",
         solution:
-          "Thiết kế Sandbox Gateway cấp phát không gian riêng cho từng phiên trình duyệt với chu kỳ tự động làm mới hoàn toàn.",
+          "Xây dựng Sandbox Gateway tách riêng hoàn toàn dữ liệu theo từng phiên trình duyệt kèm khả năng khôi phục tức thì.",
       },
     ],
     techStack: [
@@ -482,8 +395,50 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
       "ClickHouse",
       "OpenSearch",
       "Docker",
-      "Nginx",
     ],
+  },
+  {
+    slug: "kiyo-identity",
+    name: "KIYO Identity (SSO) & Mail Suite",
+    tagline:
+      "Hệ thống định danh tập trung đa cổng (Auth, Account, Console, Admin) và hạ tầng Email doanh nghiệp tự chủ hoàn toàn.",
+    category: "Nền tảng doanh nghiệp",
+    status: "Hạ tầng lõi",
+    image: "/showcase/edgecloud-hardware.jpg",
+    imageAlt: "Hạ tầng máy chủ định danh tập trung và email tự chủ của KIYO",
+    imageCaption: "Xương sống định danh và truyền thông tự chủ của toàn hệ sinh thái KIYO",
+    summary:
+      "Lớp xương sống định danh và thư tín nội bộ của toàn hệ sinh thái KIYO: thống nhất phiên đăng nhập và phân quyền tài khoản giữa nhiều dịch vụ web, đồng thời tự vận hành máy chủ email doanh nghiệp kèm lớp lọc chống spam Rspamd.",
+    architectureOverview:
+      "KIYO Identity phân tách rõ bốn bề mặt nghiệp vụ (sso-auth, sso-account, sso-console, sso-admin) kết nối qua sso-backend tập trung. Cụm KIYO Mail kết hợp MTA/IMAP, bộ lọc Rspamd và giao diện Webmail Next.js tốc độ cao giúp tổ chức toàn quyền kiểm soát dữ liệu thư tín.",
+    specs: [
+      { label: "Bề mặt định danh", value: "Auth, Account, Console, Admin" },
+      { label: "Hệ thống thư", value: "SMTP/IMAP, Rspamd, Next.js" },
+      { label: "Chủ quyền dữ liệu", value: "100% tự vận hành" },
+    ],
+    subsystems: [
+      {
+        name: "Centralized SSO Authority",
+        layer: "Nhà cung cấp định danh",
+        detail:
+          "Cấp phát, kiểm soát và thu hồi phiên đăng nhập đồng bộ xuyên suốt các ứng dụng trong hệ sinh thái KIYO.",
+      },
+      {
+        name: "Enterprise Mail API & Webmail",
+        layer: "Truyền thông doanh nghiệp",
+        detail:
+          "Webmail viết trên Next.js kết nối trực tiếp Mail API và bộ lọc thư rác Rspamd chuyên sâu.",
+      },
+    ],
+    challenges: [
+      {
+        problem:
+          "Tài khoản phân mảnh theo từng sản phẩm làm giảm trải nghiệm và tăng bề mặt rủi ro khi quản trị phân quyền.",
+        solution:
+          "Hợp nhất toàn bộ xác thực và kiểm soát phiên về một lõi KIYO Identity có kiến trúc tách lớp chặt chẽ.",
+      },
+    ],
+    techStack: ["Next.js 16", "Node.js", "OAuth2 / OIDC", "Rspamd", "SMTP / IMAP"],
   },
 ];
 

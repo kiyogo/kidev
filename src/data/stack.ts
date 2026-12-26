@@ -1,9 +1,8 @@
 export interface StackLayer {
   id: string;
-  code: string;
+  label: string;
   title: string;
-  subtitle: string;
-  accent: string;
+  scope: string;
   description: string;
   capabilities: string[];
   technologies: { name: string; role: string }[];
@@ -13,106 +12,102 @@ export interface StackLayer {
 export const STACK_LAYERS: StackLayer[] = [
   {
     id: "silicon-edge",
-    code: "LAYER 01",
-    title: "Silicon, Systems & Network Edge",
-    subtitle: "Rust · LLVM · Linux Networking · WAF/PoW",
-    accent: "#22d3ee",
+    label: "Tầng phần cứng & Biên mạng",
+    title: "Silicon, Hệ thống lõi và Phòng vệ biên",
+    scope: "Rust, LLVM, AMDGCN, Linux Networking, Nginx",
     description:
-      "Làm chủ tầng thấp nơi phần lớn đội ngũ phần mềm không chạm tới: từ driver GPU #![no_std] Rust, biên dịch mã máy AMDGCN đến proxy lọc lưu lượng L7 và bộ định tuyến TCP/UDP chuyên dụng.",
+      "Làm chủ tầng thấp nơi phần lớn đội ngũ ứng dụng không chạm tới: từ driver GPU #![no_std] Rust, biên dịch mã máy AMDGCN đến proxy lọc lưu lượng L7 và bộ định tuyến TCP/UDP chuyên dụng.",
     capabilities: [
-      "Driver GPU & compiler toolchain (PTX → LLVM IR → AMDGCN)",
+      "Driver GPU và trình biên dịch PTX sang LLVM IR và AMDGCN (gfx803)",
       "Sidecar WAF viết bằng Rust, lọc L7 flood và xác thực ALTCHA PoW",
-      "Edge Router TCP/UDP đa tenant và Wake-on-Demand backend siêu nhẹ",
-      "Kiểm thử vi sai byte-by-byte (SHA-256 & ULP) trên phần cứng thật",
+      "Edge Router TCP/UDP đa khách hàng và hệ thống Wake-on-Demand siêu nhẹ",
+      "Kiểm thử vi sai từng byte (SHA-256 và ULP) trên phần cứng vật lý thực",
     ],
     technologies: [
-      { name: "Rust", role: "No-std core, WAF sidecar, network daemons" },
-      { name: "LLVM / AMDGCN", role: "Native GPU codegen & ISA targeting" },
-      { name: "Nginx + Linux", role: "Reverse proxy, TLS 1.3, kernel tuning" },
-      { name: "ALTCHA PoW", role: "Cryptographic anti-bot challenge" },
+      { name: "Rust", role: "Lõi no-std, WAF sidecar, daemon tầng mạng" },
+      { name: "LLVM / AMDGCN", role: "Biên dịch mã máy GPU bản địa" },
+      { name: "Nginx & Linux", role: "Reverse proxy, TLS 1.3, tối ưu nhân hệ điều hành" },
+      { name: "ALTCHA PoW", role: "Thử thách hàm băm chống bot không gây phiền toái" },
     ],
     invariants: [
-      "Zero memory-safety compromise ở tầng hệ thống",
+      "An toàn bộ nhớ nghiêm ngặt ở tầng hệ thống",
       "Loại bỏ lưu lượng độc hại trước khi chạm vào tầng ứng dụng",
-      "Mọi tuyên bố hiệu năng đều đo đạc có bằng chứng thực nghiệm",
+      "Mọi tuyên bố hiệu năng đều đo đạc bằng thực nghiệm",
     ],
   },
   {
     id: "core-data",
-    code: "LAYER 02",
-    title: "Distributed Backend & High-Throughput Data",
-    subtitle: "NestJS · Go · PostgreSQL · ClickHouse · OpenSearch · Redis",
-    accent: "#3b82f6",
+    label: "Tầng Backend & Dữ liệu",
+    title: "Backend phân tán và Lưu trữ chuyên biệt",
+    scope: "NestJS 11, PostgreSQL 18, MySQL, ClickHouse, OpenSearch, Redis",
     description:
-      "Thiết kế kiến trúc backend chịu tải cao, tách bạch miền nghiệp vụ và chọn đúng công cụ lưu trữ cho từng mẫu truy cập — từ giao dịch ACID chặt chẽ đến phân tích cột và tìm kiếm toàn văn.",
+      "Thiết kế kiến trúc backend chịu tải cao, tách bạch miền nghiệp vụ và lựa chọn đúng công cụ lưu trữ cho từng mẫu truy cập: từ giao dịch ACID chặt chẽ đến phân tích cột và tìm kiếm toàn văn.",
     capabilities: [
-      "API Monorepo đa phân hệ (NestJS 11, Prisma ORM, strict TypeScript)",
+      "API Monorepo đa phân hệ (NestJS 11, Prisma ORM, TypeScript nghiêm ngặt)",
       "Giao thức thanh toán VietQR / EMVCo, đối soát webhook chữ ký HMAC",
       "Cụm dữ liệu chuyên biệt: PostgreSQL 18, MySQL 8, ClickHouse, OpenSearch, Redis",
-      "Lưu trữ đối tượng chuẩn S3 (MinIO) & streaming độ trễ thấp (MediaMTX)",
+      "Lưu trữ đối tượng chuẩn S3 (MinIO) và truyền phát độ trễ thấp (MediaMTX)",
     ],
     technologies: [
-      { name: "NestJS 11 / Node", role: "Modular API, guards, WebSockets" },
-      { name: "PostgreSQL & MySQL", role: "ACID transactional core" },
-      { name: "ClickHouse & OpenSearch", role: "Realtime analytics & search" },
-      { name: "Redis & MinIO", role: "Sub-ms cache, queues, S3 storage" },
+      { name: "NestJS 11 & Node", role: "API phân mô-đun, guard bảo mật, WebSockets" },
+      { name: "PostgreSQL & MySQL", role: "Lưu trữ giao dịch ACID cốt lõi" },
+      { name: "ClickHouse & OpenSearch", role: "Phân tích dữ liệu lớn và tìm kiếm toàn văn" },
+      { name: "Redis & MinIO", role: "Bộ nhớ đệm dưới mili-giây, hàng đợi và kho S3" },
     ],
     invariants: [
-      "Strict schema validation tại mọi ranh giới đầu vào (Zod / DTO)",
-      "Tách biệt dữ liệu giao dịch nóng khỏi cụm phân tích & log",
-      "Idempotency cho toàn bộ webhook tài chính và nghiệp vụ đơn hàng",
+      "Kiểm tra lược đồ dữ liệu nghiêm ngặt tại mọi ranh giới đầu vào",
+      "Tách biệt dữ liệu giao dịch nóng khỏi cụm phân tích và nhật ký",
+      "Đảm bảo tính lũy đẳng (idempotency) cho mọi webhook tài chính",
     ],
   },
   {
     id: "security-identity",
-    code: "LAYER 03",
-    title: "Zero-Trust Identity, Cryptography & Defense",
-    subtitle: "Dual-Layer SSO · WebCrypto E2EE · Risk Engine · RBAC",
-    accent: "#8b5cf6",
+    label: "Tầng Bảo mật & Định danh",
+    title: "Định danh tập trung, Mật mã học và Kiểm soát rủi ro",
+    scope: "Dual-Layer SSO, WebCrypto E2EE, Risk Engine, RBAC, Rspamd",
     description:
-      "Bảo mật không phải là checklist dán thêm sau cùng. Tại KIYODEV, mã hóa đầu cuối, phân quyền chặt chẽ và động cơ kiểm soát rủi ro được đúc trực tiếp vào kiến trúc từ ngày đầu.",
+      "Bảo mật không phải bước kiểm tra gắn thêm ở phút cuối. Tại KIYODEV, mã hóa đầu cuối, phân quyền chặt chẽ và động cơ đánh giá rủi ro được đúc trực tiếp vào nền móng kiến trúc.",
     capabilities: [
       "Định danh tập trung Dual-Layer SSO xuyên suốt hệ sinh thái đa cổng",
-      "Mã hóa đầu cuối WebCrypto E2EE (ECDH + AES-256-GCM) không lưu plaintext",
-      "Risk Engine đa lớp đánh giá bất thường hành vi trên endpoint nhạy cảm",
-      "Hạ tầng Email độc lập có Rspamd, DKIM/SPF/DMARC và tự chủ hoàn toàn",
+      "Mã hóa đầu cuối WebCrypto E2EE (ECDH P-256 và AES-256-GCM) không lưu plaintext",
+      "Risk Engine đa lớp kiểm soát bất thường hành vi trên các đường dẫn nhạy cảm",
+      "Hạ tầng Email tự chủ kèm Rspamd, DKIM, SPF và DMARC",
     ],
     technologies: [
-      { name: "WebCrypto API", role: "Client-side E2EE key exchange & cipher" },
-      { name: "KIYO SSO", role: "Unified multi-portal authentication" },
-      { name: "RiskActionGuard", role: "Realtime fraud & anomaly defense" },
-      { name: "Rspamd / TLS 1.3", role: "Mail security & transport hardening" },
+      { name: "WebCrypto API", role: "Trao đổi khóa và mã hóa ngay trên trình duyệt" },
+      { name: "KIYO SSO", role: "Đồng bộ xác thực xuyên suốt đa cổng" },
+      { name: "RiskActionGuard", role: "Phát hiện gian lận và chặn lạm dụng theo ngữ cảnh" },
+      { name: "Rspamd & TLS 1.3", role: "Bảo vệ truyền tải và hệ thống thư tín" },
     ],
     invariants: [
-      "Zero client leakage — không trả về chi tiết nội bộ qua thông báo lỗi",
-      "Không bao giờ lưu mật khẩu, khóa bí mật hay plaintext nhạy cảm ngoài biên bảo vệ",
-      "RBAC bắt buộc ở cả tầng controller lẫn tầng giao diện",
+      "Không rò rỉ chi tiết nội bộ qua thông báo lỗi trả về client",
+      "Không lưu khóa bí mật hay văn bản gốc nhạy cảm ngoài vùng bảo vệ",
+      "Kiểm soát phân quyền RBAC đồng thời ở controller và giao diện",
     ],
   },
   {
     id: "product-craft",
-    code: "LAYER 04",
-    title: "Product Interfaces & Native Mobile Craft",
-    subtitle: "Next.js 16 · React 19 · Tailwind CSS v4 · Kotlin Jetpack Compose",
-    accent: "#d946ef",
+    label: "Tầng Giao diện & Di động",
+    title: "Sản phẩm Web hiệu năng cao và Ứng dụng Native",
+    scope: "Next.js 16, React 19, TypeScript, Tailwind CSS v4, Kotlin Compose",
     description:
-      "Kỹ thuật lõi mạnh đến đâu cũng cần bề mặt tương tác xứng tầm. Chúng tôi chế tác giao diện web và di động tốc độ tức thì, độ chính xác từng pixel và phản hồi mượt mà như công cụ chuyên nghiệp.",
+      "Kỹ thuật lõi mạnh đến đâu cũng cần bề mặt tương tác xứng tầm. Chúng tôi chế tác giao diện web và di động phản hồi tức thì, rõ ràng về phân cấp thông tin và chuẩn xác trên mọi kích thước màn hình.",
     capabilities: [
-      "Next.js 16 App Router, React 19 Server Components & Edge-ready SEO",
-      "Hệ thống thiết kế thống nhất, typography sắc nét và chuyển động có chủ đích",
-      "Command Palette, tương tác phím tắt và trải nghiệm độ trễ bằng không",
-      "Ứng dụng Android Native viết bằng Kotlin & Jetpack Compose",
+      "Next.js 16 App Router, React 19 Server Components và tối ưu SEO kỹ thuật",
+      "Hệ thống thiết kế mạch lạc, typography tiếng Việt chuẩn mực và dễ quét",
+      "Tương tác bàn phím (⌘K), phản hồi rõ trạng thái tải, lỗi và trống dữ liệu",
+      "Ứng dụng Android Native xây dựng bằng Kotlin và Jetpack Compose",
     ],
     technologies: [
-      { name: "Next.js 16 + React 19", role: "SSR/RSC web applications" },
-      { name: "TypeScript + Tailwind v4", role: "Type-safe design system" },
-      { name: "Framer Motion", role: "Physics-based micro-choreography" },
-      { name: "Kotlin + Compose", role: "Native Android engineering" },
+      { name: "Next.js 16 & React 19", role: "Ứng dụng web SSR và tối ưu tải tức thì" },
+      { name: "TypeScript & Tailwind v4", role: "Hệ thống thành phần chặt kiểu" },
+      { name: "Framer Motion", role: "Chuyển động có chủ đích phục vụ ngữ cảnh" },
+      { name: "Kotlin & Jetpack Compose", role: "Ứng dụng Android bản địa hiệu năng cao" },
     ],
     invariants: [
-      "Hiệu năng render 60fps & tôn trọng prefers-reduced-motion",
-      "Đa thiết bị hoàn hảo từ màn hình di động đến ultrawide workstation",
-      "Mỗi chi tiết UI đều phục vụ sự rõ ràng và tốc độ thao tác",
+      "Hiển thị trọn vẹn trên điện thoại lẫn màn hình lớn, không tràn ngang",
+      "Tôn trọng tùy chọn giảm chuyển động và hỗ trợ điều hướng bàn phím đầy đủ",
+      "Mỗi thành phần trên màn hình đều tồn tại vì một mục đích sử dụng rõ ràng",
     ],
   },
 ];

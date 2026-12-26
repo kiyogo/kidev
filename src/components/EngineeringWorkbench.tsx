@@ -1,17 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  CheckCircle2,
-  Cpu,
-  Lock,
-  QrCode,
-  RefreshCw,
-  ShieldAlert,
-  ShieldCheck,
-  Terminal,
-  Unlock,
-} from "lucide-react";
 
 type WorkbenchTab = "e2ee" | "vietqr" | "waf" | "amdrive";
 
@@ -25,10 +14,8 @@ const BANKS = [
 const AMDRIVE_STAGES = [
   {
     id: "ptx",
-    step: "01",
-    label: "PTX Input",
-    title: "CUDA PTX Kernel Source",
-    badge: "PTX 8.0 · sm_61",
+    label: "1. PTX Input",
+    title: "Mã nguồn CUDA PTX Kernel (sm_61)",
     code: `.visible .entry vec_add_f32(
   .param .u64 a_ptr,
   .param .u64 b_ptr,
@@ -50,16 +37,14 @@ const AMDRIVE_STAGES = [
 DONE: ret;
 }`,
     notes: [
-      "Parse & xác thực thanh ghi PTX và không gian địa chỉ (.global / .shared)",
-      "Không phụ thuộc CUDA driver độc quyền trên máy host",
+      "Phân tích cú pháp thanh ghi PTX và phân tách không gian địa chỉ (.global, .shared).",
+      "Không phụ thuộc driver CUDA độc quyền trên máy host.",
     ],
   },
   {
     id: "llvm",
-    step: "02",
-    label: "LLVM IR",
-    title: "Typed Lowering → amdgpu_kernel IR",
-    badge: "triple = amdgcn-amd-amdhsa",
+    label: "2. LLVM IR",
+    title: "Biến đổi sang amdgpu_kernel IR (triple: amdgcn-amd-amdhsa)",
     code: `define protected amdgpu_kernel void @vec_add_f32(
     ptr addrspace(1) readonly  %a,
     ptr addrspace(1) readonly  %b,
@@ -80,16 +65,14 @@ compute:
 exit: ret void
 }`,
     notes: [
-      "Ánh xạ trực tiếp thread/block CUDA sang workitem/workgroup của AMDGPU",
-      "Giữ chặt address space (addrspace 1 = global, 3 = LDS) tránh sai lệch bộ nhớ",
+      "Ánh xạ trực tiếp thread/block CUDA sang workitem/workgroup của AMDGPU.",
+      "Giữ chặt address space (addrspace 1 cho global, 3 cho LDS) để ngăn lỗi truy cập.",
     ],
   },
   {
     id: "gcn",
-    step: "03",
-    label: "AMDGCN ISA",
-    title: "Native Polaris10 (gfx803) Machine Code",
-    badge: "GCN 4.0 · 36 CUs · Wave64",
+    label: "3. AMDGCN ISA",
+    title: "Mã máy bản địa AMD Polaris10 (gfx803, GCN 4.0, Wave64)",
     code: `vec_add_f32:
   s_load_dwordx4 s[0:3], s[4:5], 0x0
   s_load_dwordx2 s[6:7], s[4:5], 0x10
@@ -107,26 +90,24 @@ exit: ret void
 .LBB0_2:
   s_endpgm`,
     notes: [
-      "Phát sinh trực tiếp mã máy Wave64 cho kiến trúc AMD Polaris (RX 590)",
-      "Thực thi thông qua Rust #![no_std] HAL quản lý GpuVa / PhysAddr an toàn kiểu",
+      "Phát sinh trực tiếp mã máy Wave64 cho GPU AMD Radeon RX 590 (36 CUs).",
+      "Thực thi qua lõi Rust #![no_std] HAL quản lý kiểu địa chỉ GpuVa và PhysAddr.",
     ],
   },
   {
     id: "diff",
-    step: "04",
-    label: "Golden Diff",
-    title: "Differential Verification trên phần cứng thật",
-    badge: "SHA-256 + 0 ULP Match",
+    label: "4. Golden Diff",
+    title: "Đối chiếu vi sai SHA-256 và ULP trên phần cứng RX 590 thực tế",
     code: `[amdrive::verify] target = AMD Radeon RX 590 GME (1002:6fdf rev 0xe7)
 [amdrive::memory] HostAddr(0x7f1a..00) -> GpuVa(0x0001_0000_0000) [MAPPED]
 [amdrive::dispatch] grid=(1024,1,1) block=(64,1,1) elements=65536
 [amdrive::golden] ref_sha256 = 9f4e2a8c1b70d3e4f912a60b...4c11
 [amdrive::actual] out_sha256 = 9f4e2a8c1b70d3e4f912a60b...4c11
 [amdrive::float ] max_ulp_err = 0 | max_abs_err = 0.0e+0 | nan = 0 | inf = 0
-[amdrive::result] PASS — byte-for-byte identical to golden reference`,
+[amdrive::result] PASS (khớp từng byte với mẫu tham chiếu chuẩn vàng)`,
     notes: [
-      "Bắt giữ golden reference bất biến và đối chiếu từng byte (SHA-256) + sai số ULP",
-      "Triết lý Evidence-First: không công bố tính năng khi chưa có kết quả thực nghiệm",
+      "Ghi nhận mẫu chuẩn vàng bất biến và đối chiếu toàn bộ đầu ra bằng SHA-256.",
+      "Áp dụng kỷ luật bằng chứng thực tế trước mọi tuyên bố tương thích.",
     ],
   },
 ];
@@ -155,9 +136,9 @@ function bytesToHex(bytes: Uint8Array): string {
 export function EngineeringWorkbench() {
   const [tab, setTab] = useState<WorkbenchTab>("e2ee");
 
-  // --- Tab 1: Real Live WebCrypto E2EE ---
+  // Live WebCrypto E2EE
   const [plainInput, setPlainInput] = useState(
-    "Đơn #KSHOP-2026-9842 · Trao đổi mã bảo mật không lưu plaintext trên server"
+    "Đơn #KSHOP-2026-9842: trao đổi thông tin bảo mật không lưu văn bản gốc trên máy chủ."
   );
   const [e2eeRunning, setE2eeRunning] = useState(false);
   const [e2eeState, setE2eeState] = useState<{
@@ -249,7 +230,7 @@ export function EngineeringWorkbench() {
     );
   };
 
-  // --- Tab 2: Real Live EMVCo VietQR TLV + CRC-16 ---
+  // Live EMVCo VietQR TLV + CRC-16
   const [bankBin, setBankBin] = useState(BANKS[0].bin);
   const [accountNo, setAccountNo] = useState("1029384756");
   const [amount, setAmount] = useState("1500000");
@@ -267,12 +248,12 @@ export function EngineeringWorkbench() {
 
     const segments = [
       { id: "00", label: "Payload Format", raw: tlv("00", "01") },
-      { id: "01", label: "Dynamic QR (12)", raw: tlv("01", cleanAmt ? "12" : "11") },
+      { id: "01", label: "Dynamic QR", raw: tlv("01", cleanAmt ? "12" : "11") },
       { id: "38", label: "NAPAS 247 (A000000727)", raw: tlv("38", merchantAccount) },
-      { id: "53", label: "Currency VND (704)", raw: tlv("53", "704") },
-      ...(cleanAmt ? [{ id: "54", label: "Amount", raw: tlv("54", cleanAmt) }] : []),
-      { id: "58", label: "Country VN", raw: tlv("58", "VN") },
-      { id: "62", label: "Reference Memo", raw: tlv("62", additionalData) },
+      { id: "53", label: "Tiền tệ VND (704)", raw: tlv("53", "704") },
+      ...(cleanAmt ? [{ id: "54", label: "Số tiền", raw: tlv("54", cleanAmt) }] : []),
+      { id: "58", label: "Quốc gia VN", raw: tlv("58", "VN") },
+      { id: "62", label: "Nội dung đối soát", raw: tlv("62", additionalData) },
     ];
 
     const bodyWithoutCrc = segments.map((s) => s.raw).join("") + "6304";
@@ -284,7 +265,7 @@ export function EngineeringWorkbench() {
     };
   }, [bankBin, accountNo, amount, memo]);
 
-  // --- Tab 3: EdgeCloud Rust WAF + Real Browser SHA-256 ALTCHA PoW ---
+  // Live EdgeCloud WAF & SHA-256 PoW
   const [trafficMode, setTrafficMode] = useState<"normal" | "bot" | "ddos">("ddos");
   const [powEnabled, setPowEnabled] = useState(true);
   const [powBusy, setPowBusy] = useState(false);
@@ -304,7 +285,6 @@ export function EngineeringWorkbench() {
       const enc = new TextEncoder();
       let nonce = 0;
       let hashHex = "";
-      // Target prefix "000" (~4096 avg hashes) so browser stays instant & snappy
       while (nonce < 25000) {
         const digest = await window.crypto.subtle.digest(
           "SHA-256",
@@ -354,7 +334,7 @@ export function EngineeringWorkbench() {
     return {
       rps: "38,400 req/s",
       blocked: powEnabled ? "98.7%" : "18.5%",
-      originLoad: powEnabled ? "14%" : "99% (Saturated)",
+      originLoad: powEnabled ? "14%" : "99% (Quá tải)",
       sidecarLatency: "0.41 ms",
       bars: [78, 92, 98, 95, 100, 96, 94, 99, 97, 95, 98, 93],
       dropBars: powEnabled
@@ -363,297 +343,253 @@ export function EngineeringWorkbench() {
     };
   }, [trafficMode, powEnabled]);
 
-  // --- Tab 4: amdrive stage ---
   const [stageIdx, setStageIdx] = useState(0);
   const currentStage = AMDRIVE_STAGES[stageIdx];
 
   return (
-    <div
-      id="workbench"
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#060a14]/95 shadow-[0_32px_100px_-24px_rgba(0,0,0,0.9)]"
-    >
-      {/* Workbench Window Chrome & Tab Bar */}
-      <div className="flex flex-col justify-between gap-3 border-b border-white/[0.08] bg-[#080e1c] px-4 py-3 sm:flex-row sm:items-center sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-500/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-          </div>
-          <span className="font-mono text-xs text-slate-400">
-            kiyodev://engineering-workbench
-          </span>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Phòng thử nghiệm kỹ thuật">
-          {[
-            { id: "e2ee" as const, label: "WebCrypto E2EE", icon: Lock },
-            { id: "vietqr" as const, label: "VietQR EMVCo", icon: QrCode },
-            { id: "waf" as const, label: "EdgeCloud WAF", icon: ShieldCheck },
-            { id: "amdrive" as const, label: "amdrive PTX→GCN", icon: Cpu },
-          ].map((item) => {
-            const Icon = item.icon;
-            const active = tab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setTab(item.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition ${
-                  active
-                    ? "border-cyan-400/50 bg-cyan-400/15 text-cyan-200 shadow-[0_0_20px_-6px_rgba(34,211,238,0.5)]"
-                    : "border-white/[0.08] bg-white/[0.02] text-slate-400 hover:border-white/20 hover:text-white"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
+    <div id="workbench" className="scroll-mt-24 border border-[#232833] bg-[#131720]">
+      {/* Clean Swiss Instrument Tab Strip (no fake macOS dots) */}
+      <div
+        className="flex flex-wrap border-b border-[#232833]"
+        role="tablist"
+        aria-label="Phòng thử nghiệm công nghệ KIYODEV"
+      >
+        {[
+          { id: "e2ee" as const, label: "WebCrypto E2EE" },
+          { id: "vietqr" as const, label: "VietQR EMVCo" },
+          { id: "waf" as const, label: "EdgeCloud WAF & PoW" },
+          { id: "amdrive" as const, label: "amdrive (PTX sang AMDGCN)" },
+        ].map((item) => {
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setTab(item.id)}
+              className={`relative border-r border-[#232833] px-5 py-3.5 text-sm transition ${
+                active
+                  ? "bg-[#1a202c] font-semibold text-white"
+                  : "text-neutral-400 hover:bg-[#171c26] hover:text-neutral-200"
+              }`}
+            >
+              {item.label}
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#3b82f6]"
+                />
+              )}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Workbench Content Body */}
-      <div className="p-5 sm:p-7">
-        {/* TAB 1: LIVE WEBCRYPTO E2EE */}
+      {/* Body */}
+      <div className="p-6 sm:p-8 lg:p-10">
         {tab === "e2ee" && (
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-5">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="space-y-5 lg:col-span-5">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-400">
-                  LIVE CRYPTOGRAPHIC EXECUTION · BROWSER SUBTLECRYPTO
-                </div>
-                <h3 className="mt-1.5 text-lg font-semibold text-white">
-                  Mã hóa đầu cuối WebCrypto E2EE (Zero-Plaintext)
+                <h3 className="text-xl font-semibold text-white">
+                  Mã hóa đầu cuối WebCrypto AES-256-GCM
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                  Chạy thật ngay trên trình duyệt của bạn bằng{" "}
-                  <code className="text-cyan-300">ECDH P-256 + HKDF-SHA256 + AES-256-GCM</code> —
-                  đúng kiến trúc bảo vệ dữ liệu trao đổi trên hệ sinh thái Kishop.
+                <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Thực thi trực tiếp bằng{" "}
+                  <code className="font-mono text-neutral-200">window.crypto.subtle</code> trên
+                  trình duyệt (ECDH P-256, HKDF-SHA256 và AES-256-GCM), đúng kiến trúc không lưu
+                  văn bản gốc của Kishop.
                 </p>
               </div>
 
               <div>
-                <label
-                  htmlFor="e2ee-input"
-                  className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
-                >
-                  Dữ liệu gốc tại Client (Plaintext)
+                <label htmlFor="e2ee-input" className="block text-xs font-medium text-neutral-400">
+                  Nội dung gốc tại máy khách (Plaintext)
                 </label>
                 <textarea
                   id="e2ee-input"
                   rows={3}
                   value={plainInput}
                   onChange={(e) => setPlainInput(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#04070f] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-400/60 focus:outline-none"
+                  className="mt-2 w-full border border-[#2a3140] bg-[#0e1116] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-600 focus:border-[#3b82f6] focus:outline-none"
                 />
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={runLiveE2EE}
                   disabled={e2eeRunning}
-                  className="btn-kd-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white transition disabled:opacity-60"
+                  className="bg-[#1d4ed8] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#1e40af] disabled:opacity-60"
                 >
-                  <Lock className="h-3.5 w-3.5" />
-                  <span>{e2eeRunning ? "Đang sinh khóa..." : "Sinh khóa ECDH & Mã hóa thật"}</span>
+                  {e2eeRunning ? "Đang tạo khóa..." : "Sinh khóa ECDH và mã hóa thật"}
                 </button>
 
                 {e2eeState && (
                   <button
                     type="button"
                     onClick={runLiveDecrypt}
-                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-400/10 px-4 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-400/20"
+                    className="border border-[#2f3747] bg-[#1a202c] px-4 py-2.5 text-sm font-medium text-neutral-200 transition hover:border-neutral-400 hover:text-white"
                   >
-                    <Unlock className="h-3.5 w-3.5" />
-                    <span>Giải mã xác thực tại Client</span>
+                    Giải mã kiểm chứng tại máy khách
                   </button>
                 )}
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <div className="h-full rounded-xl border border-white/[0.08] bg-[#04070f] p-4 font-mono text-xs">
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5 text-[11px] text-slate-400">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Terminal className="h-3.5 w-3.5 text-cyan-400" />
-                    <span>WIRE PAYLOAD (SERVER CHỈ THẤY BẢN MÃ)</span>
-                  </span>
-                  {e2eeState && (
-                    <span className="text-emerald-400">{e2eeState.elapsedMs} ms</span>
+            <div className="border border-[#232833] bg-[#0e1116] p-5 font-mono text-xs lg:col-span-7">
+              <div className="flex items-center justify-between border-b border-[#232833] pb-3 text-neutral-400">
+                <span>Dữ liệu truyền qua máy chủ (chỉ chứa bản mã)</span>
+                {e2eeState && <span className="text-emerald-400">{e2eeState.elapsedMs} ms</span>}
+              </div>
+
+              {!e2eeState ? (
+                <div className="flex h-48 items-center justify-center text-center text-neutral-500">
+                  Bấm &ldquo;Sinh khóa ECDH và mã hóa thật&rdquo; để chạy trực tiếp WebCrypto.
+                </div>
+              ) : (
+                <div className="mt-4 space-y-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <div className="text-[11px] text-neutral-500">ECDH P-256 Fingerprint</div>
+                      <div className="mt-1 truncate text-neutral-200">
+                        {e2eeState.pubFingerprint}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] text-neutral-500">IV 96-bit ngẫu nhiên</div>
+                      <div className="mt-1 truncate text-neutral-200">{e2eeState.ivHex}</div>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-[#232833] pt-3">
+                    <div className="text-[11px] text-neutral-500">
+                      Bản mã AES-256-GCM kèm thẻ xác thực 128-bit
+                    </div>
+                    <div className="mt-1.5 break-all leading-relaxed text-sky-300">
+                      {e2eeState.cipherHex}
+                    </div>
+                  </div>
+
+                  {e2eeState.decrypted !== null && (
+                    <div className="border-t border-[#232833] pt-3">
+                      <div className="text-[11px] text-emerald-400">
+                        Đã giải mã thành công và xác thực toàn vẹn thẻ GCM
+                      </div>
+                      <div className="mt-1.5 font-sans text-sm text-white">
+                        {e2eeState.decrypted}
+                      </div>
+                    </div>
                   )}
                 </div>
-
-                {!e2eeState ? (
-                  <div className="flex h-48 flex-col items-center justify-center text-center text-slate-500">
-                    <Lock className="mb-2.5 h-6 w-6 text-slate-600" />
-                    <p>Bấm &ldquo;Sinh khóa ECDH &amp; Mã hóa thật&rdquo; để thực thi WebCrypto trực tiếp.</p>
-                  </div>
-                ) : (
-                  <div className="mt-3 space-y-3">
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-                        <div className="text-[10px] text-slate-500">ECDH P-256 PUB FINGERPRINT</div>
-                        <div className="mt-1 truncate text-cyan-300">{e2eeState.pubFingerprint}</div>
-                      </div>
-                      <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-                        <div className="text-[10px] text-slate-500">96-BIT RANDOM IV (HEX)</div>
-                        <div className="mt-1 truncate text-violet-300">{e2eeState.ivHex}</div>
-                      </div>
-                    </div>
-
-                    <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-                      <div className="text-[10px] text-slate-500">
-                        AES-256-GCM CIPHERTEXT + 128-BIT AUTH TAG (STORED IN DB)
-                      </div>
-                      <div className="mt-1 break-all leading-relaxed text-fuchsia-300/90">
-                        {e2eeState.cipherHex}
-                      </div>
-                    </div>
-
-                    {e2eeState.decrypted !== null && (
-                      <div className="rounded-lg border border-emerald-400/30 bg-emerald-400/[0.07] p-2.5">
-                        <div className="flex items-center gap-1.5 text-[10px] text-emerald-300">
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                          <span>CLIENT DECRYPTED &amp; AUTH TAG VERIFIED</span>
-                        </div>
-                        <div className="mt-1 font-sans text-xs text-white">
-                          {e2eeState.decrypted}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+              )}
             </div>
           </div>
         )}
 
-        {/* TAB 2: LIVE EMVCO VIETQR TLV + CRC-16 */}
         {tab === "vietqr" && (
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-5">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="space-y-5 lg:col-span-5">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-emerald-400">
-                  REAL-TIME EMVCO TLV + CRC-16/CCITT-FALSE
-                </div>
-                <h3 className="mt-1.5 text-lg font-semibold text-white">
-                  KiPay VietQR &amp; NAPAS 247 Payload Engine
+                <h3 className="text-xl font-semibold text-white">
+                  Trình tạo chuỗi EMVCo VietQR và CRC-16
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                  Mọi thay đổi ngân hàng, số tài khoản, số tiền hay nội dung đều tái tạo tức thì
-                  cấu trúc TLV chuẩn NAPAS (<code className="text-emerald-300">A000000727</code>) và
-                  tính lại mã kiểm tra <code className="text-emerald-300">CRC-16</code> theo thời
-                  gian thực.
+                <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Mọi thay đổi ngân hàng, số tài khoản, số tiền hoặc mã đối soát đều tái lập cấu
+                  trúc TLV chuẩn NAPAS (<code className="font-mono text-neutral-200">A000000727</code>)
+                  và tính lại checksum <code className="font-mono text-neutral-200">CRC-16/CCITT-FALSE</code> ngay
+                  lập tức.
                 </p>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-slate-400">
-                    Ngân hàng (BIN 6 số)
-                  </label>
+                  <label className="block text-xs text-neutral-400">Ngân hàng (mã BIN)</label>
                   <select
                     value={bankBin}
                     onChange={(e) => setBankBin(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#04070f] px-3 py-2 text-xs text-white focus:border-emerald-400/60 focus:outline-none"
+                    className="mt-1.5 w-full border border-[#2a3140] bg-[#0e1116] px-3 py-2 text-sm text-white focus:border-[#3b82f6] focus:outline-none"
                   >
                     {BANKS.map((b) => (
                       <option key={b.bin} value={b.bin}>
-                        {b.code} · {b.name} ({b.bin})
+                        {b.code} ({b.name}, {b.bin})
                       </option>
                     ))}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-slate-400">
-                    Số tài khoản mẫu
-                  </label>
+                  <label className="block text-xs text-neutral-400">Số tài khoản mẫu</label>
                   <input
                     value={accountNo}
                     onChange={(e) => setAccountNo(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#04070f] px-3 py-2 font-mono text-xs text-white focus:border-emerald-400/60 focus:outline-none"
+                    className="mt-1.5 w-full border border-[#2a3140] bg-[#0e1116] px-3 py-2 font-mono text-sm text-white focus:border-[#3b82f6] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-slate-400">
-                    Số tiền (VND)
-                  </label>
+                  <label className="block text-xs text-neutral-400">Số tiền (VND)</label>
                   <input
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#04070f] px-3 py-2 font-mono text-xs text-white focus:border-emerald-400/60 focus:outline-none"
+                    className="mt-1.5 w-full border border-[#2a3140] bg-[#0e1116] px-3 py-2 font-mono text-sm text-white focus:border-[#3b82f6] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-slate-400">
-                    Mã đối soát (Memo)
-                  </label>
+                  <label className="block text-xs text-neutral-400">Nội dung đối soát</label>
                   <input
                     value={memo}
                     onChange={(e) => setMemo(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#04070f] px-3 py-2 font-mono text-xs text-white focus:border-emerald-400/60 focus:outline-none"
+                    className="mt-1.5 w-full border border-[#2a3140] bg-[#0e1116] px-3 py-2 font-mono text-sm text-white focus:border-[#3b82f6] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <div className="rounded-xl border border-white/[0.08] bg-[#04070f] p-4 font-mono text-xs">
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5 text-[11px] text-slate-400">
-                  <span>EMVCO TLV FRAMES</span>
-                  <span className="text-emerald-400">CRC-16: 0x{vietQrData.crc}</span>
-                </div>
+            <div className="border border-[#232833] bg-[#0e1116] p-5 font-mono text-xs lg:col-span-7">
+              <div className="flex items-center justify-between border-b border-[#232833] pb-3 text-neutral-400">
+                <span>Cấu trúc khung EMVCo TLV</span>
+                <span className="text-emerald-400">CRC-16: 0x{vietQrData.crc}</span>
+              </div>
 
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {vietQrData.segments.map((seg) => (
-                    <div
-                      key={seg.id}
-                      className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2"
-                    >
-                      <div className="flex items-center justify-between text-[10px] text-slate-500">
-                        <span>TAG {seg.id}</span>
-                        <span>{seg.label}</span>
-                      </div>
-                      <div className="mt-1 truncate text-emerald-300">{seg.raw}</div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {vietQrData.segments.map((seg) => (
+                  <div key={seg.id} className="border-b border-[#1c212b] pb-2">
+                    <div className="flex justify-between text-[11px] text-neutral-500">
+                      <span>Tag {seg.id}</span>
+                      <span>{seg.label}</span>
                     </div>
-                  ))}
-                </div>
+                    <div className="mt-1 truncate text-neutral-200">{seg.raw}</div>
+                  </div>
+                ))}
+              </div>
 
-                <div className="mt-3 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.05] p-3">
-                  <div className="text-[10px] text-emerald-300/80">
-                    FULL SIGNED EMVCO VIETQR STRING ({vietQrData.payload.length} BYTES)
-                  </div>
-                  <div className="mt-1 break-all text-[11px] leading-relaxed text-white">
-                    {vietQrData.payload}
-                  </div>
+              <div className="mt-4 border-t border-[#232833] pt-3">
+                <div className="text-[11px] text-neutral-500">
+                  Chuỗi VietQR hoàn chỉnh ({vietQrData.payload.length} bytes)
+                </div>
+                <div className="mt-1.5 break-all leading-relaxed text-sky-300">
+                  {vietQrData.payload}
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* TAB 3: EDGECLOUD RUST WAF & LIVE SHA-256 POW */}
         {tab === "waf" && (
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-5">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="space-y-5 lg:col-span-5">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-violet-400">
-                  RUST EDGE SIDECAR · ALTCHA PROOF-OF-WORK
-                </div>
-                <h3 className="mt-1.5 text-lg font-semibold text-white">
-                  Mô phỏng phòng thủ EdgeCloud &amp; giải PoW thật
+                <h3 className="text-xl font-semibold text-white">
+                  Mô phỏng lọc biên EdgeCloud và giải PoW thật
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                  Thử chuyển đổi mức tấn công L7 hoặc bấm giải thử thách{" "}
-                  <code className="text-violet-300">SHA-256 Proof-of-Work</code> trực tiếp trên
-                  CPU của bạn để thấy cách EdgeCloud chặn botnet mà vẫn giữ người dùng thật mượt mà.
+                <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Chọn mức lưu lượng L7 và thử bấm giải bài toán{" "}
+                  <code className="font-mono text-neutral-200">SHA-256 ALTCHA Proof-of-Work</code>{" "}
+                  trực tiếp trên CPU của bạn để thấy cách tiến trình Rust chặn botnet trước khi vào
+                  backend.
                 </p>
               </div>
 
@@ -661,18 +597,18 @@ export function EngineeringWorkbench() {
                 {(
                   [
                     { id: "normal", label: "Lưu lượng sạch" },
-                    { id: "bot", label: "Bot Scan" },
-                    { id: "ddos", label: "L7 Flood Surge" },
+                    { id: "bot", label: "Quét bot tự động" },
+                    { id: "ddos", label: "Tấn công L7 Flood" },
                   ] as const
                 ).map((m) => (
                   <button
                     key={m.id}
                     type="button"
                     onClick={() => setTrafficMode(m.id)}
-                    className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition ${
+                    className={`border px-3.5 py-2 text-xs font-medium transition ${
                       trafficMode === m.id
-                        ? "border-violet-400/60 bg-violet-400/20 text-white"
-                        : "border-white/10 bg-white/[0.02] text-slate-400 hover:text-white"
+                        ? "border-[#3b82f6] bg-[#1d4ed8]/20 text-white"
+                        : "border-[#2a3140] bg-[#0e1116] text-neutral-400 hover:text-white"
                     }`}
                   >
                     {m.label}
@@ -680,129 +616,116 @@ export function EngineeringWorkbench() {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={() => setPowEnabled((v) => !v)}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                  className={`border px-4 py-2 text-xs font-medium transition ${
                     powEnabled
-                      ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-200"
-                      : "border-rose-400/40 bg-rose-400/15 text-rose-200"
+                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
+                      : "border-rose-500/50 bg-rose-500/10 text-rose-300"
                   }`}
                 >
-                  {powEnabled ? (
-                    <ShieldCheck className="h-4 w-4" />
-                  ) : (
-                    <ShieldAlert className="h-4 w-4" />
-                  )}
-                  <span>ALTCHA PoW Gate: {powEnabled ? "ĐANG BẬT" : "ĐANG TẮT"}</span>
+                  Cổng ALTCHA PoW: {powEnabled ? "Đang bật" : "Đang tắt"}
                 </button>
 
                 <button
                   type="button"
                   onClick={runLivePow}
                   disabled={powBusy}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-2 font-mono text-xs text-cyan-200 transition hover:bg-cyan-400/20"
+                  className="bg-[#1d4ed8] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#1e40af] disabled:opacity-60"
                 >
-                  <RefreshCw className={`h-3.5 w-3.5 ${powBusy ? "animate-spin" : ""}`} />
-                  <span>{powBusy ? "Đang băm..." : "Giải thật SHA-256 PoW"}</span>
+                  {powBusy ? "Đang giải hàm băm..." : "Chạy thật SHA-256 PoW"}
                 </button>
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <div className="rounded-xl border border-white/[0.08] bg-[#04070f] p-4 font-mono text-xs">
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-                    <div className="text-[10px] text-slate-500">INGRESS</div>
-                    <div className="mt-1 text-sm font-semibold text-white">{wafMetrics.rps}</div>
-                  </div>
-                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-                    <div className="text-[10px] text-slate-500">EDGE DROPPED</div>
-                    <div className="mt-1 text-sm font-semibold text-cyan-300">
-                      {wafMetrics.blocked}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-                    <div className="text-[10px] text-slate-500">ORIGIN CPU</div>
-                    <div
-                      className={`mt-1 text-sm font-semibold ${
-                        !powEnabled && trafficMode === "ddos"
-                          ? "text-rose-400"
-                          : "text-emerald-400"
-                      }`}
-                    >
-                      {wafMetrics.originLoad}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-                    <div className="text-[10px] text-slate-500">SIDECAR P99</div>
-                    <div className="mt-1 text-sm font-semibold text-violet-300">
-                      {wafMetrics.sidecarLatency}
-                    </div>
+            <div className="border border-[#232833] bg-[#0e1116] p-5 font-mono text-xs lg:col-span-7">
+              <div className="grid grid-cols-2 gap-4 border-b border-[#232833] pb-4 sm:grid-cols-4">
+                <div>
+                  <div className="text-[11px] text-neutral-500">Lưu lượng vào</div>
+                  <div className="mt-1 text-sm font-semibold text-white">{wafMetrics.rps}</div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-neutral-500">Chặn tại biên</div>
+                  <div className="mt-1 text-sm font-semibold text-sky-300">{wafMetrics.blocked}</div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-neutral-500">Tải Origin</div>
+                  <div
+                    className={`mt-1 text-sm font-semibold ${
+                      !powEnabled && trafficMode === "ddos"
+                        ? "text-rose-400"
+                        : "text-emerald-400"
+                    }`}
+                  >
+                    {wafMetrics.originLoad}
                   </div>
                 </div>
+                <div>
+                  <div className="text-[11px] text-neutral-500">Độ trễ Sidecar</div>
+                  <div className="mt-1 text-sm font-semibold text-neutral-200">
+                    {wafMetrics.sidecarLatency}
+                  </div>
+                </div>
+              </div>
 
-                {/* Live comparative bar chart */}
-                <div className="mt-4 flex h-28 items-end gap-1.5 rounded-lg border border-white/[0.05] bg-white/[0.015] px-3 pb-2.5 pt-4">
-                  {wafMetrics.bars.map((val, i) => {
-                    const dropped = wafMetrics.dropBars[i];
-                    const passed = Math.max(4, val - dropped);
-                    return (
-                      <div key={i} className="flex h-full flex-1 flex-col justify-end gap-0.5">
-                        <div
-                          className="w-full rounded-t bg-violet-500/45 transition-all duration-300"
-                          style={{ height: `${dropped}%` }}
-                          title="Blocked at Rust Edge"
-                        />
-                        <div
-                          className={`w-full rounded-b transition-all duration-300 ${
-                            !powEnabled && trafficMode === "ddos"
-                              ? "bg-rose-500/80"
-                              : "bg-cyan-400/80"
-                          }`}
-                          style={{ height: `${passed}%` }}
-                          title="Passed to Origin"
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
+              <div className="mt-5 flex h-28 items-end gap-2">
+                {wafMetrics.bars.map((val, i) => {
+                  const dropped = wafMetrics.dropBars[i];
+                  const passed = Math.max(4, val - dropped);
+                  return (
+                    <div key={i} className="flex h-full flex-1 flex-col justify-end gap-0.5">
+                      <div
+                        className="w-full bg-[#3b82f6]/50 transition-all duration-300"
+                        style={{ height: `${dropped}%` }}
+                      />
+                      <div
+                        className={`w-full transition-all duration-300 ${
+                          !powEnabled && trafficMode === "ddos"
+                            ? "bg-rose-500/80"
+                            : "bg-emerald-400/80"
+                        }`}
+                        style={{ height: `${passed}%` }}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
-                  <div className="flex items-center gap-4">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-sm bg-violet-500/70" />
-                      Chặn tại EdgeCloud Rust
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-sm bg-cyan-400/80" />
-                      Lưu lượng hợp lệ vào Origin
-                    </span>
-                  </div>
-                  {powResult && (
-                    <span className="text-emerald-300">
-                      PoW Solved: nonce={powResult.nonce} · {powResult.elapsedMs}ms · 0x
-                      {powResult.hash.slice(0, 12)}…
-                    </span>
-                  )}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#232833] pt-3 text-[11px] text-neutral-400">
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 bg-[#3b82f6]/70" />
+                    Chặn ở tầng Rust
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 bg-emerald-400/80" />
+                    Hợp lệ vào Origin
+                  </span>
                 </div>
+                {powResult && (
+                  <span className="text-emerald-400">
+                    nonce={powResult.nonce}, {powResult.elapsedMs}ms, 0x
+                    {powResult.hash.slice(0, 12)}
+                  </span>
+                )}
               </div>
             </div>
           </div>
         )}
 
-        {/* TAB 4: AMDRIVE COMPILER PIPELINE */}
         {tab === "amdrive" && (
-          <div className="space-y-5">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="space-y-6">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-400">
-                  AMDRIVE // POLARIS10 (GFX803) COMPILER &amp; VERIFICATION PIPELINE
-                </div>
-                <h3 className="mt-1.5 text-lg font-semibold text-white">
-                  Đường ống dịch PTX → LLVM IR → AMDGCN và kiểm chứng chuẩn vàng
+                <h3 className="text-xl font-semibold text-white">
+                  Đường ống biên dịch PTX sang AMDGCN (gfx803)
                 </h3>
+                <p className="mt-1.5 text-sm text-neutral-400">
+                  Theo dõi từng bước hạ cấp mã nguồn kernel CUDA xuống mã máy AMD Polaris10 và đối
+                  chiếu chuẩn vàng trên phần cứng RX 590.
+                </p>
               </div>
 
               <div className="flex flex-wrap gap-1.5">
@@ -811,50 +734,42 @@ export function EngineeringWorkbench() {
                     key={stage.id}
                     type="button"
                     onClick={() => setStageIdx(idx)}
-                    className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition ${
+                    className={`border px-3 py-1.5 font-mono text-xs transition ${
                       idx === stageIdx
-                        ? "border-cyan-400/60 bg-cyan-400/15 text-cyan-200"
-                        : "border-white/10 bg-white/[0.02] text-slate-400 hover:text-white"
+                        ? "border-[#3b82f6] bg-[#1d4ed8]/20 text-white"
+                        : "border-[#2a3140] bg-[#0e1116] text-neutral-400 hover:text-white"
                     }`}
                   >
-                    {stage.step}. {stage.label}
+                    {stage.label}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="grid gap-5 lg:grid-cols-12">
-              <div className="rounded-xl border border-white/[0.08] bg-[#04070f] p-4 lg:col-span-8">
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5 font-mono text-[11px]">
-                  <span className="text-slate-300">{currentStage.title}</span>
-                  <span className="rounded bg-cyan-400/10 px-2 py-0.5 text-cyan-300">
-                    {currentStage.badge}
-                  </span>
+            <div className="grid gap-6 lg:grid-cols-12">
+              <div className="border border-[#232833] bg-[#0e1116] p-5 lg:col-span-8">
+                <div className="border-b border-[#232833] pb-2.5 font-mono text-xs text-neutral-400">
+                  {currentStage.title}
                 </div>
-                <pre className="mt-3 overflow-x-auto font-mono text-xs leading-relaxed text-slate-200">
+                <pre className="mt-4 overflow-x-auto font-mono text-xs leading-relaxed text-neutral-200">
                   <code>{currentStage.code}</code>
                 </pre>
               </div>
 
-              <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 lg:col-span-4">
+              <div className="flex flex-col justify-between border border-[#232833] bg-[#0e1116] p-5 lg:col-span-4">
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400">
-                    Ghi chú kiến trúc tầng {currentStage.step}
-                  </div>
-                  <ul className="mt-3 space-y-3 text-sm leading-relaxed text-slate-300">
+                  <div className="text-xs font-semibold text-white">Ghi chú kỹ thuật</div>
+                  <ul className="mt-3 space-y-3 text-sm leading-relaxed text-neutral-400">
                     {currentStage.notes.map((note) => (
-                      <li key={note} className="flex items-start gap-2.5">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-                        <span>{note}</span>
-                      </li>
+                      <li key={note}>{note}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-5 rounded-lg border border-white/[0.08] bg-[#04070f] p-3 font-mono text-[11px] text-slate-400">
-                  <div>ABI: libcuda.so.1 / libcudart.so</div>
-                  <div className="mt-1 text-cyan-300">
-                    Memory Types: HostAddr · GpuVa · PhysAddr
+                <div className="mt-6 border-t border-[#232833] pt-3 font-mono text-xs text-neutral-500">
+                  <div>ABI: libcuda.so.1, libcudart.so</div>
+                  <div className="mt-1 text-neutral-300">
+                    Types: HostAddr, GpuVa, PhysAddr
                   </div>
                 </div>
               </div>
