@@ -3,47 +3,30 @@ import { cn } from "@/lib/cn";
 
 interface BrandMarkProps {
   tone?: "light" | "dark";
-  showTagline?: boolean;
   className?: string;
 }
 
-export function BrandMark({
-  tone = "light",
-  showTagline = false,
-  className,
-}: BrandMarkProps) {
+export function BrandMark({ tone = "dark", className }: BrandMarkProps) {
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-3 select-none", className)}
+      className={cn("inline-flex items-center gap-2.5 select-none", className)}
       aria-label="KIYODEV Trang chủ"
     >
       <img
         src="/brand/kiyodev-mark.png"
         alt="KIYODEV"
-        width={30}
-        height={30}
-        className="h-7 w-7 object-contain"
+        width={24}
+        height={24}
+        className="h-6 w-6 object-contain"
       />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "text-[15px] font-bold tracking-[0.12em]",
-            tone === "dark" ? "text-white" : "text-[#0e1116]"
-          )}
-        >
-          KIYODEV
-        </span>
-        {showTagline && (
-          <span
-            className={cn(
-              "mt-1 text-[11px] font-normal tracking-normal",
-              tone === "dark" ? "text-neutral-400" : "text-[#6b7280]"
-            )}
-          >
-            Tận tâm trong từng dòng code
-          </span>
+      <span
+        className={cn(
+          "text-[14px] font-semibold tracking-[0.14em]",
+          tone === "dark" ? "text-[#f5f5f7]" : "text-[#1d1d1f]"
         )}
+      >
+        KIYODEV
       </span>
     </Link>
   );
