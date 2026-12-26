@@ -2,20 +2,12 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import {
   ECOSYSTEM_CATEGORIES,
   ECOSYSTEM_PRODUCTS,
   type EcosystemCategory,
-  type EcosystemProduct,
 } from "@/data/ecosystem";
-import { SpotlightCard } from "@/components/SpotlightCard";
-
-const STATUS_STYLE: Record<EcosystemProduct["status"], string> = {
-  Production: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
-  "Active R&D": "border-cyan-400/30 bg-cyan-400/10 text-cyan-300",
-  "Core Infrastructure": "border-violet-400/30 bg-violet-400/10 text-violet-300",
-};
 
 export function EcosystemExplorer() {
   const [category, setCategory] = useState<"Tất cả" | EcosystemCategory>("Tất cả");
@@ -37,9 +29,9 @@ export function EcosystemExplorer() {
 
   return (
     <div>
-      {/* Filter & Search Bar */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#080d18] p-4 lg:flex-row lg:items-center">
-        <div className="flex flex-wrap gap-1.5">
+      {/* Clean Filter Bar */}
+      <div className="flex flex-col justify-between gap-4 border-y border-[#e4e4df] py-4 lg:flex-row lg:items-center">
+        <div className="flex flex-wrap gap-2">
           {ECOSYSTEM_CATEGORIES.map((cat) => {
             const active = cat === category;
             return (
@@ -47,10 +39,10 @@ export function EcosystemExplorer() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition ${
+                className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
                   active
-                    ? "border-cyan-400/50 bg-cyan-400/15 text-cyan-200"
-                    : "border-white/[0.08] bg-white/[0.02] text-slate-400 hover:border-white/20 hover:text-white"
+                    ? "bg-[#0e1116] text-white"
+                    : "bg-[#f4f3ee] text-[#4b5563] hover:text-[#0e1116]"
                 }`}
               >
                 {cat}
@@ -60,109 +52,109 @@ export function EcosystemExplorer() {
         </div>
 
         <div className="relative w-full lg:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6b7280]" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Lọc theo tên, Rust, E2EE, VietQR..."
-            className="w-full rounded-xl border border-white/10 bg-[#04070f] py-2 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+            className="w-full rounded-md border border-[#dcdad2] bg-white py-2 pl-9 pr-3 text-xs text-[#0e1116] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Filtered Grid */}
+      {/* Asymmetric Editorial Portfolio Rows */}
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#080d18] py-16 text-center font-mono text-sm text-slate-400">
+        <div className="py-20 text-center text-sm text-[#6b7280]">
           Không có hệ thống nào khớp với bộ lọc hiện tại.
         </div>
       ) : (
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <div className="divide-y divide-[#e4e4df]">
           {filtered.map((product) => (
-            <SpotlightCard key={product.slug} accent={product.accent} crosshairs>
-              <div className="flex h-full flex-col justify-between p-6 sm:p-7">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-slate-400">
-                      <span className="text-cyan-400">{product.index}</span> ·{" "}
-                      {product.codename}
-                    </span>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] ${STATUS_STYLE[product.status]}`}
-                    >
-                      {product.status}
-                    </span>
-                  </div>
+            <article
+              key={product.slug}
+              className="grid gap-8 py-12 lg:grid-cols-12 lg:items-start lg:gap-12"
+            >
+              <Link
+                href={`/ecosystem/${product.slug}`}
+                className="group block overflow-hidden border border-[#e4e4df] bg-[#f4f3ee] lg:col-span-6"
+              >
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src={product.image}
+                    alt={product.imageAlt}
+                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]"
+                  />
+                </div>
+              </Link>
 
-                  <div className="mt-4 flex items-baseline justify-between gap-3">
-                    <h2 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-white">
-                      {product.name}
-                    </h2>
+              <div className="flex flex-col justify-between lg:col-span-6">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#6b7280]">
+                    <span className="font-medium text-[#1d4ed8]">{product.category}</span>
+                    <span>·</span>
+                    <span>{product.status}</span>
                     {product.domain && (
-                      <span className="font-mono text-xs text-cyan-300/80">
-                        {product.domain}
-                      </span>
+                      <>
+                        <span>·</span>
+                        <span className="font-mono text-[#0e1116]">{product.domain}</span>
+                      </>
                     )}
                   </div>
 
-                  <p className="mt-2 text-sm font-medium text-slate-200">
+                  <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] text-[#0e1116] sm:text-3xl">
+                    <Link
+                      href={`/ecosystem/${product.slug}`}
+                      className="transition hover:text-[#1d4ed8]"
+                    >
+                      {product.name}
+                    </Link>
+                  </h2>
+
+                  <p className="mt-3 text-base leading-relaxed text-[#374151]">
                     {product.tagline}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-3 text-sm leading-relaxed text-[#4b5563]">
                     {product.summary}
                   </p>
 
-                  <div className="mt-5 grid gap-2 sm:grid-cols-3">
-                    {product.specs.map((s) => (
-                      <div
-                        key={s.label}
-                        className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2"
-                      >
-                        <div className="font-mono text-[10px] uppercase text-slate-500">
-                          {s.label}
-                        </div>
-                        <div className="mt-0.5 truncate font-mono text-xs text-slate-200">
-                          {s.value}
+                  <div className="mt-6 grid gap-4 border-y border-[#e4e4df] py-4 sm:grid-cols-3">
+                    {product.specs.map((spec) => (
+                      <div key={spec.label}>
+                        <div className="text-xs text-[#6b7280]">{spec.label}</div>
+                        <div className="mt-0.5 text-xs font-semibold text-[#0e1116]">
+                          {spec.value}
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {product.techStack.slice(0, 4).map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-slate-400"
-                      >
-                        {t}
-                      </span>
-                    ))}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                  <div className="font-mono text-xs text-[#6b7280]">
+                    {product.techStack.slice(0, 4).join(" · ")}
                   </div>
 
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-5 text-sm font-medium">
+                    <Link
+                      href={`/ecosystem/${product.slug}`}
+                      className="border-b border-[#0e1116] pb-0.5 text-[#0e1116] transition hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
+                    >
+                      Hồ sơ kiến trúc
+                    </Link>
                     {product.liveUrl && (
                       <a
                         href={product.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-xs text-slate-400 transition hover:text-white"
+                        className="text-[#4b5563] transition hover:text-[#1d4ed8]"
                       >
-                        <span>Truy cập</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        Mở trang vận hành
                       </a>
                     )}
-                    <Link
-                      href={`/ecosystem/${product.slug}`}
-                      className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-cyan-300 transition hover:text-white"
-                    >
-                      <span>Hồ sơ kiến trúc</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
                   </div>
                 </div>
               </div>
-            </SpotlightCard>
+            </article>
           ))}
         </div>
       )}

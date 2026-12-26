@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "KIYODEV — Sovereign Software Engineering & Systems R&D";
+export const alt = "KIYODEV | Khối Kỹ thuật Phần mềm & R&D Hệ thống lõi";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,9 +15,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background:
-            "radial-gradient(circle at 80% 20%, rgba(139,92,246,0.28), transparent 45%), radial-gradient(circle at 20% 85%, rgba(34,211,238,0.22), transparent 45%), #04060c",
-          color: "#f8fafc",
+          background: "#f4f3ee",
+          color: "#0e1116",
           fontFamily: "sans-serif",
         }}
       >
@@ -26,49 +25,39 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            borderBottom: "2px solid #d6d5ce",
+            paddingBottom: 24,
           }}
         >
           <div
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "16px",
-              fontSize: 32,
+              fontSize: 30,
               fontWeight: 800,
               letterSpacing: "0.14em",
+              color: "#0e1116",
             }}
           >
-            <span style={{ color: "#ffffff" }}>KIYO</span>
-            <span style={{ color: "#22d3ee" }}>DEV</span>
+            KIYODEV
           </div>
-          <div
-            style={{
-              border: "1px solid rgba(34,211,238,0.4)",
-              background: "rgba(34,211,238,0.1)",
-              color: "#a5f3fc",
-              padding: "8px 18px",
-              borderRadius: 999,
-              fontSize: 18,
-              letterSpacing: "0.1em",
-            }}
-          >
-            SOVEREIGN ENGINEERING &amp; R&amp;D
+          <div style={{ fontSize: 20, color: "#1d4ed8", fontWeight: 600 }}>
+            kiyodev.com
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div
             style={{
-              fontSize: 58,
+              fontSize: 64,
               fontWeight: 800,
-              lineHeight: 1.12,
-              maxWidth: 980,
+              lineHeight: 1.06,
+              letterSpacing: "-0.03em",
+              maxWidth: 960,
             }}
           >
-            Kiến tạo hệ thống lõi từ tầng Silicon đến Giao diện.
+            Kiến tạo hệ thống lõi. Vận hành ở quy mô thật.
           </div>
-          <div style={{ fontSize: 26, color: "#94a3b8", maxWidth: 920 }}>
-            Rust GPU · EdgeCloud WAF · KiPay VietQR · Kishop E2EE · KiyoMC Cloud · KIYO SSO
+          <div style={{ fontSize: 26, color: "#4b5563", maxWidth: 920 }}>
+            amdrive · EdgeCloud · KiPay · Kishop · KiyoMC · KIYO SSO &amp; ERP
           </div>
         </div>
 
@@ -77,14 +66,14 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
-            paddingTop: 24,
+            borderTop: "1px solid #d6d5ce",
+            paddingTop: 22,
             fontSize: 20,
-            color: "#64748b",
+            color: "#6b7280",
           }}
         >
           <span>Tận tâm trong từng dòng code.</span>
-          <span style={{ color: "#38bdf8" }}>kiyodev.com</span>
+          <span>Engineering Division of KIYO</span>
         </div>
       </div>
     ),

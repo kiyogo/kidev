@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
 
 const TRACKS = [
-  "Hợp tác chiến lược & tích hợp Hệ sinh thái KIYO",
-  "Nghiên cứu R&D chung (Systems / Rust / AI / Security)",
-  "Đối tác hạ tầng Cloud, Fintech & Doanh nghiệp",
+  "Hợp tác chiến lược và tích hợp Hệ sinh thái KIYO",
+  "Nghiên cứu R&D chung (Systems, Rust, AI, Security)",
+  "Đối tác hạ tầng Cloud, Fintech và Doanh nghiệp",
   "Gia nhập đội ngũ kỹ sư lõi KIYODEV",
 ];
 
@@ -16,7 +15,7 @@ export function ConnectForm() {
   const [email, setEmail] = useState("");
   const [track, setTrack] = useState(TRACKS[0]);
   const [message, setMessage] = useState("");
-  const [website, setWebsite] = useState(""); // honeypot
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
@@ -41,7 +40,7 @@ export function ConnectForm() {
       const data = await res.json();
       if (!res.ok) {
         setStatus("error");
-        setFeedback(data?.message || "Không thể gửi thông điệp. Vui lòng thử lại.");
+        setFeedback(data?.message || "Không thể gửi thông điệp. Vui lòng kiểm tra lại thông tin.");
         return;
       }
 
@@ -55,28 +54,24 @@ export function ConnectForm() {
       setMessage("");
     } catch {
       setStatus("error");
-      setFeedback("Lỗi kết nối mạng. Vui lòng thử lại hoặc gửi email trực tiếp.");
+      setFeedback("Lỗi kết nối mạng. Vui lòng thử lại hoặc gửi email trực tiếp tới contact@kiyodev.com.");
     }
   };
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-white/[0.1] bg-[#080d18]/95 p-6 sm:p-8"
+      className="space-y-6 border border-[#e4e4df] bg-[#fafaf8] p-6 sm:p-9"
     >
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-400">
-          DIRECT DISPATCH · ENCRYPTED HTTPS
-        </div>
-        <h2 className="mt-1.5 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-white">
+        <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#0e1116]">
           Gửi đề xuất trao đổi kỹ thuật
         </h2>
-        <p className="mt-1.5 text-sm text-slate-400">
-          Mô tả ngắn gọn bài toán, định hướng hợp tác hoặc hồ sơ kỹ thuật của bạn.
+        <p className="mt-1.5 text-sm text-[#4b5563]">
+          Mô tả ngắn gọn bối cảnh bài toán, định hướng hợp tác hoặc liên kết dự án của bạn.
         </p>
       </div>
 
-      {/* Honeypot field hidden from human users */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input
@@ -89,13 +84,10 @@ export function ConnectForm() {
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="connect-name"
-            className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
-          >
-            Họ tên / Người đại diện *
+          <label htmlFor="connect-name" className="block text-xs font-semibold text-[#0e1116]">
+            Họ tên người đại diện *
           </label>
           <input
             id="connect-name"
@@ -104,34 +96,28 @@ export function ConnectForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Nguyễn Minh Tuấn"
-            className="mt-2 w-full rounded-xl border border-white/10 bg-[#04070f] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-400/60 focus:outline-none"
+            className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
           />
         </div>
 
         <div>
-          <label
-            htmlFor="connect-org"
-            className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
-          >
-            Tổ chức / Dự án
+          <label htmlFor="connect-org" className="block text-xs font-semibold text-[#0e1116]">
+            Tổ chức hoặc dự án
           </label>
           <input
             id="connect-org"
             maxLength={120}
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
-            placeholder="Tên công ty, phòng lab hoặc GitHub handle"
-            className="mt-2 w-full rounded-xl border border-white/10 bg-[#04070f] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-400/60 focus:outline-none"
+            placeholder="Tên doanh nghiệp, phòng lab hoặc tài khoản GitHub"
+            className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
           />
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="connect-email"
-            className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
-          >
+          <label htmlFor="connect-email" className="block text-xs font-semibold text-[#0e1116]">
             Email liên hệ *
           </label>
           <input
@@ -142,22 +128,19 @@ export function ConnectForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
-            className="mt-2 w-full rounded-xl border border-white/10 bg-[#04070f] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-400/60 focus:outline-none"
+            className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
           />
         </div>
 
         <div>
-          <label
-            htmlFor="connect-track"
-            className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
-          >
+          <label htmlFor="connect-track" className="block text-xs font-semibold text-[#0e1116]">
             Chủ đề trao đổi *
           </label>
           <select
             id="connect-track"
             value={track}
             onChange={(e) => setTrack(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-white/10 bg-[#04070f] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400/60 focus:outline-none"
+            className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] focus:border-[#1d4ed8] focus:outline-none"
           >
             {TRACKS.map((t) => (
               <option key={t} value={t}>
@@ -169,10 +152,7 @@ export function ConnectForm() {
       </div>
 
       <div>
-        <label
-          htmlFor="connect-message"
-          className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
-        >
+        <label htmlFor="connect-message" className="block text-xs font-semibold text-[#0e1116]">
           Nội dung chi tiết *
         </label>
         <textarea
@@ -183,20 +163,19 @@ export function ConnectForm() {
           maxLength={3000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Chia sẻ bối cảnh kỹ thuật, mục tiêu hợp tác hoặc đường dẫn dự án / GitHub của bạn..."
-          className="mt-2 w-full rounded-xl border border-white/10 bg-[#04070f] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-400/60 focus:outline-none"
+          placeholder="Chia sẻ bài toán kỹ thuật, kế hoạch hợp tác hoặc hồ sơ công việc của bạn..."
+          className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
         />
       </div>
 
       {status === "success" && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-3.5 text-sm text-emerald-200">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>{feedback}</span>
+        <div className="border-l-2 border-emerald-600 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          {feedback}
         </div>
       )}
 
       {status === "error" && (
-        <div className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-3.5 text-sm text-rose-200">
+        <div className="border-l-2 border-rose-600 bg-rose-50 px-4 py-3 text-sm text-rose-900">
           {feedback}
         </div>
       )}
@@ -204,19 +183,9 @@ export function ConnectForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="btn-kd-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition disabled:opacity-60 sm:w-auto"
+        className="rounded-md bg-[#0e1116] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1d4ed8] disabled:opacity-60"
       >
-        {status === "submitting" ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            <span>Đang truyền thông điệp...</span>
-          </>
-        ) : (
-          <>
-            <Send className="h-4 w-4" />
-            <span>Gửi đến KIYODEV Core</span>
-          </>
-        )}
+        {status === "submitting" ? "Đang gửi thông điệp..." : "Gửi đến đội ngũ KIYODEV"}
       </button>
     </form>
   );

@@ -8,7 +8,7 @@ import { STACK_LAYERS } from "@/data/stack";
 import { EngineeringWorkbench } from "@/components/EngineeringWorkbench";
 
 export function HomeExperience() {
-  const [activeSlug, setActiveSlug] = useState(ECOSYSTEM_PRODUCTS[0].slug);
+  const [activeSlug, setActiveSlug] = useState("kishop");
   const activeProduct =
     ECOSYSTEM_PRODUCTS.find((p) => p.slug === activeSlug) ?? ECOSYSTEM_PRODUCTS[0];
 
@@ -23,7 +23,7 @@ export function HomeExperience() {
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <h1 className="text-[40px] font-bold leading-[1.06] tracking-[-0.035em] text-[#0e1116] sm:text-[56px] lg:text-[68px]">
+              <h1 className="text-[34px] font-bold leading-[1.09] tracking-[-0.035em] text-[#0e1116] sm:text-[54px] lg:text-[68px] lg:leading-[1.05]">
                 Kiến tạo hệ thống lõi.
                 <br />
                 Vận hành ở quy mô thật.
@@ -55,12 +55,12 @@ export function HomeExperience() {
           </div>
 
           {/* Asymmetric Real Visual Triptych: Hardware Studio + Live Production Systems */}
-          <div className="mt-14 grid gap-5 lg:mt-16 lg:grid-cols-12">
+          <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:items-stretch">
             <Link
               href="/ecosystem/amdrive"
-              className="group block overflow-hidden lg:col-span-7"
+              className="group flex flex-col overflow-hidden lg:col-span-7"
             >
-              <div className="aspect-[16/10] overflow-hidden bg-[#f4f3ee]">
+              <div className="aspect-[16/10] w-full flex-1 overflow-hidden bg-[#f4f3ee] lg:aspect-auto lg:min-h-[420px]">
                 <img
                   src="/showcase/amdrive-silicon.jpg"
                   alt="Bảng mạch GPU AMD Polaris cho dự án driver Rust amdrive"
@@ -71,14 +71,14 @@ export function HomeExperience() {
                 <span className="font-semibold text-[#0e1116] group-hover:text-[#1d4ed8]">
                   amdrive
                 </span>
-                <span className="text-[#6b7280]">
+                <span className="text-right text-xs text-[#6b7280] sm:text-sm">
                   Driver GPU AMD Polaris (gfx803) viết bằng #![no_std] Rust
                 </span>
               </div>
             </Link>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              <Link href="/ecosystem/edgecloud" className="group block">
+            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+              <Link href="/ecosystem/edgecloud" className="group flex flex-col">
                 <div className="aspect-[16/9] overflow-hidden bg-[#f4f3ee] lg:aspect-[21/10]">
                   <img
                     src="/showcase/edgecloud-hardware.jpg"
@@ -86,7 +86,7 @@ export function HomeExperience() {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.015]"
                   />
                 </div>
-                <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2 text-sm">
+                <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2.5 text-sm">
                   <span className="font-semibold text-[#0e1116] group-hover:text-[#1d4ed8]">
                     EdgeCloud &amp; KiyoShield
                   </span>
@@ -94,7 +94,7 @@ export function HomeExperience() {
                 </div>
               </Link>
 
-              <Link href="/ecosystem/kipay" className="group block">
+              <Link href="/ecosystem/kipay" className="group flex flex-col">
                 <div className="aspect-[16/9] overflow-hidden border border-[#e4e4df] bg-white lg:aspect-[21/10]">
                   <img
                     src="/showcase/kipay.png"
@@ -102,7 +102,7 @@ export function HomeExperience() {
                     className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]"
                   />
                 </div>
-                <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2 text-sm">
+                <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2.5 text-sm">
                   <span className="font-semibold text-[#0e1116] group-hover:text-[#1d4ed8]">
                     KiPay
                   </span>
