@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const product = getProductBySlug(slug);
   if (!product) return { title: "Không tìm thấy hệ thống" };
   return {
-    title: `${product.name}: Hồ sơ Kiến trúc`,
-    description: product.summary,
+    title: product.name,
+    description: product.shortPitch,
   };
 }
 
@@ -27,170 +27,136 @@ export default async function EcosystemDetailPage({ params }: PageProps) {
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
-  const others = ECOSYSTEM_PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const others = ECOSYSTEM_PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 2);
 
   return (
     <SiteShell>
-      <article className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-12">
-          <Link
-            href="/ecosystem"
-            className="text-sm text-[#4b5563] transition hover:text-[#1d4ed8]"
-          >
-            Quay lại Hệ sinh thái KIYO
-          </Link>
+      <article className="bg-white">
+        {/* Centered Cinematic Product Header */}
+        <header className="mx-auto max-w-[1040px] px-5 pb-12 pt-16 text-center sm:px-8 sm:pt-24">
+          <p className="text-xs font-medium tracking-[0.14em] text-[#6e6e73]">
+            {product.category} · {product.status}
+          </p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-[#1d1d1f] sm:text-6xl">
+            {product.name}
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#6e6e73] sm:text-xl">
+            {product.shortPitch}
+          </p>
 
-          <header className="mt-8 border-b border-[#e4e4df] pb-10">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[#6b7280]">
-              <span className="font-medium text-[#1d4ed8]">{product.category}</span>
-              <span>·</span>
-              <span>{product.status}</span>
-              {product.domain && (
-                <>
-                  <span>·</span>
-                  <span className="font-mono text-[#0e1116]">{product.domain}</span>
-                </>
-              )}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+            {product.liveUrl && (
+              <a
+                href={product.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-[#1d1d1f] px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#0066cc]"
+              >
+                Mở {product.domain}
+              </a>
+            )}
+            <Link
+              href="/ecosystem"
+              className="rounded-full bg-[#f5f5f7] px-6 py-2.5 text-sm font-medium text-[#1d1d1f] transition hover:bg-[#e8e8ed]"
+            >
+              Tất cả hệ thống
+            </Link>
+          </div>
+        </header>
+
+        {/* Full-Width Studio Visual */}
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+          <div className="overflow-hidden rounded-[28px] bg-[#f5f5f7]">
+            <div className="aspect-[16/9] w-full">
+              <img
+                src={product.image}
+                alt={product.imageAlt}
+                className="h-full w-full object-cover"
+              />
             </div>
+          </div>
+        </div>
 
-            <div className="mt-4 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <div className="max-w-3xl">
-                <h1 className="text-4xl font-bold leading-tight tracking-[-0.035em] text-[#0e1116] sm:text-5xl">
-                  {product.name}
-                </h1>
-                <p className="mt-4 text-lg leading-relaxed text-[#4b5563]">{product.tagline}</p>
-              </div>
-
-              {product.liveUrl && (
-                <a
-                  href={product.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="shrink-0 rounded-md bg-[#0e1116] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#1d4ed8]"
-                >
-                  Mở {product.domain}
-                </a>
-              )}
-            </div>
-
-            <div className="mt-8 grid gap-6 border-t border-[#e4e4df] pt-6 sm:grid-cols-3">
-              {product.specs.map((spec) => (
-                <div key={spec.label}>
-                  <div className="text-xs text-[#6b7280]">{spec.label}</div>
-                  <div className="mt-1 text-sm font-semibold text-[#0e1116]">{spec.value}</div>
+        {/* Clean 3-Spec Strip */}
+        <section className="mx-auto max-w-[1040px] px-5 py-16 sm:px-8">
+          <div className="grid gap-8 border-b border-[#e5e5ea] pb-14 text-center sm:grid-cols-3">
+            {product.specs.map((spec) => (
+              <div key={spec.label}>
+                <div className="text-xs font-medium text-[#6e6e73]">{spec.label}</div>
+                <div className="mt-1.5 text-lg font-semibold tracking-[-0.02em] text-[#1d1d1f]">
+                  {spec.value}
                 </div>
-              ))}
-            </div>
-          </header>
-
-          {/* Real Full-Bleed Visual */}
-          <figure className="mt-10">
-            <div className="overflow-hidden border border-[#e4e4df] bg-[#f4f3ee]">
-              <div className="aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.imageAlt}
-                  className="h-full w-full object-cover object-top"
-                />
               </div>
-            </div>
-            <figcaption className="mt-2.5 text-xs text-[#6b7280]">
-              {product.imageCaption}
-            </figcaption>
-          </figure>
+            ))}
+          </div>
 
-          {/* Architectural Overview + Tech Stack */}
-          <section className="mt-14 grid gap-10 border-b border-[#e4e4df] pb-14 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#0e1116]">
-                Tổng quan kiến trúc
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#374151]">{product.summary}</p>
-              <p className="mt-4 text-base leading-relaxed text-[#4b5563]">
-                {product.architectureOverview}
-              </p>
-            </div>
+          <div className="mx-auto mt-14 max-w-3xl space-y-5 text-base leading-relaxed text-[#424245] sm:text-lg">
+            <p className="font-medium text-[#1d1d1f]">{product.summary}</p>
+            <p>{product.architectureOverview}</p>
+          </div>
+        </section>
 
-            <div className="lg:col-span-4">
-              <h3 className="text-sm font-semibold text-[#0e1116]">Công nghệ cốt lõi</h3>
-              <ul className="mt-4 divide-y divide-[#e4e4df] border-y border-[#e4e4df] font-mono text-xs text-[#374151]">
-                {product.techStack.map((tech) => (
-                  <li key={tech} className="py-2.5">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          {/* Subsystems */}
-          <section className="mt-14 border-b border-[#e4e4df] pb-14">
-            <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#0e1116]">
-              Cấu trúc phân hệ lõi
+        {/* Subsystems on Apple Pearl */}
+        <section className="bg-[#f5f5f7] py-20 sm:py-24">
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+            <h2 className="text-center text-3xl font-semibold tracking-[-0.03em] text-[#1d1d1f] sm:text-4xl">
+              Cấu trúc phân hệ.
             </h2>
-            <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
+
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
               {product.subsystems.map((sub) => (
-                <div key={sub.name} className="border-t border-[#e4e4df] pt-5">
-                  <div className="text-xs font-medium text-[#1d4ed8]">{sub.layer}</div>
-                  <h3 className="mt-1.5 text-lg font-bold text-[#0e1116]">{sub.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">{sub.detail}</p>
+                <div key={sub.name} className="rounded-[24px] bg-white p-8">
+                  <div className="text-xs font-medium text-[#0066cc]">{sub.layer}</div>
+                  <h3 className="mt-2 text-xl font-semibold text-[#1d1d1f]">{sub.name}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#6e6e73]">{sub.detail}</p>
                 </div>
               ))}
             </div>
-          </section>
 
-          {/* Engineering Challenges */}
-          <section className="mt-14">
-            <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#0e1116]">
-              Bài toán kỹ thuật và hướng giải quyết
+            <div className="mt-10 flex flex-wrap justify-center gap-2">
+              {product.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full bg-white px-4 py-1.5 font-mono text-xs text-[#1d1d1f]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Next Systems */}
+        <section className="bg-white py-20 sm:py-24">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#1d1d1f] sm:text-3xl">
+              Khám phá tiếp.
             </h2>
-            <div className="mt-6 divide-y divide-[#e4e4df] border-y border-[#e4e4df]">
-              {product.challenges.map((ch, idx) => (
-                <div key={idx} className="grid gap-6 py-7 md:grid-cols-2 md:gap-10">
-                  <div>
-                    <div className="text-xs font-semibold text-[#6b7280]">Bài toán thực tế</div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#374151]">{ch.problem}</p>
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-[#1d4ed8]">
-                      Giải pháp kiến trúc KIYODEV
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#0e1116]">{ch.solution}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Related Systems */}
-          <section className="mt-16 border-t border-[#e4e4df] pt-12">
-            <div className="flex items-baseline justify-between">
-              <h2 className="text-xl font-bold text-[#0e1116]">Các hệ thống khác trong KIYO</h2>
-              <Link href="/ecosystem" className="text-sm font-medium text-[#1d4ed8]">
-                Xem tất cả
-              </Link>
-            </div>
-            <div className="mt-6 grid gap-8 md:grid-cols-3">
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
               {others.map((item) => (
-                <Link key={item.slug} href={`/ecosystem/${item.slug}`} className="group block">
-                  <div className="aspect-[16/10] overflow-hidden border border-[#e4e4df] bg-[#f4f3ee]">
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt}
-                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
-                    />
+                <Link
+                  key={item.slug}
+                  href={`/ecosystem/${item.slug}`}
+                  className="group relative flex h-[360px] flex-col justify-end overflow-hidden rounded-[28px] bg-[#111216] p-8"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"
+                  />
+                  <div className="relative z-10">
+                    <h3 className="text-2xl font-semibold text-white">{item.name}</h3>
+                    <p className="mt-1.5 text-sm text-[#d2d2d7]">{item.shortPitch}</p>
                   </div>
-                  <div className="mt-3 text-base font-bold text-[#0e1116] group-hover:text-[#1d4ed8]">
-                    {item.name}
-                  </div>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#4b5563]">
-                    {item.tagline}
-                  </p>
                 </Link>
               ))}
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
       </article>
     </SiteShell>
   );

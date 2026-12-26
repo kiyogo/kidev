@@ -3,24 +3,22 @@ import { EcosystemExplorer } from "@/components/EcosystemExplorer";
 import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
-  title: "Hệ sinh thái sản phẩm KIYO",
+  title: "Hệ sinh thái KIYO",
   description:
-    "Toàn cảnh 7 nền tảng và hệ thống lõi do KIYODEV thiết kế kiến trúc, xây dựng và trực tiếp vận hành trong hệ sinh thái KIYO.",
+    "Bảy nền tảng và hệ thống lõi do KIYODEV kiến tạo và trực tiếp vận hành trong hệ sinh thái KIYO.",
 };
 
 export default function EcosystemPage() {
   return (
     <SiteShell>
-      <div className="bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.035em] text-[#0e1116] sm:text-5xl">
-              Hệ sinh thái sản phẩm do KIYODEV kiến tạo
+      <div className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#1d1d1f] sm:text-6xl">
+              Hệ sinh thái KIYO.
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#4b5563] sm:text-lg">
-              Bảy hệ thống phần mềm và hạ tầng đang vận hành hoặc nghiên cứu lõi: từ driver GPU
-              Rust và tường lửa tầng biên đến thanh toán VietQR, sàn thương mại số và nền tảng đám
-              mây.
+            <p className="mt-4 text-base leading-relaxed text-[#6e6e73] sm:text-xl">
+              Bảy hệ thống phần mềm và hạ tầng được xây dựng từ tầng lõi.
             </p>
           </div>
 

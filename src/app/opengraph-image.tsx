@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "KIYODEV | Khối Kỹ thuật Phần mềm & R&D Hệ thống lõi";
+export const alt = "KIYODEV | Kiến tạo hệ thống lõi";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,67 +14,43 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
-          background: "#f4f3ee",
-          color: "#0e1116",
+          padding: "72px 84px",
+          background: "#040507",
+          color: "#f5f5f7",
           fontFamily: "sans-serif",
         }}
       >
         <div
           style={{
             display: "flex",
-            alignItems: "center",
             justifyContent: "space-between",
-            borderBottom: "2px solid #d6d5ce",
-            paddingBottom: 24,
+            alignItems: "center",
+            fontSize: 24,
+            letterSpacing: "0.2em",
+            color: "#a1a1a6",
           }}
         >
+          <span>KIYODEV</span>
+          <span>kiyodev.com</span>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: 30,
-              fontWeight: 800,
-              letterSpacing: "0.14em",
-              color: "#0e1116",
+              fontSize: 72,
+              fontWeight: 700,
+              lineHeight: 1.05,
+              letterSpacing: "-0.04em",
             }}
           >
-            KIYODEV
+            Kiến tạo hệ thống lõi.
           </div>
-          <div style={{ fontSize: 20, color: "#1d4ed8", fontWeight: 600 }}>
-            kiyodev.com
+          <div style={{ fontSize: 28, color: "#86868b" }}>
+            Khối kỹ thuật phần mềm đứng sau toàn bộ hệ sinh thái KIYO.
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-          <div
-            style={{
-              fontSize: 64,
-              fontWeight: 800,
-              lineHeight: 1.06,
-              letterSpacing: "-0.03em",
-              maxWidth: 960,
-            }}
-          >
-            Kiến tạo hệ thống lõi. Vận hành ở quy mô thật.
-          </div>
-          <div style={{ fontSize: 26, color: "#4b5563", maxWidth: 920 }}>
-            amdrive · EdgeCloud · KiPay · Kishop · KiyoMC · KIYO SSO &amp; ERP
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: "1px solid #d6d5ce",
-            paddingTop: 22,
-            fontSize: 20,
-            color: "#6b7280",
-          }}
-        >
-          <span>Tận tâm trong từng dòng code.</span>
-          <span>Engineering Division of KIYO</span>
-        </div>
+        <div style={{ fontSize: 22, color: "#6e6e73" }}>Tận tâm trong từng dòng code.</div>
       </div>
     ),
     { ...size }

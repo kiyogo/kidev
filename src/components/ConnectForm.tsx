@@ -28,14 +28,7 @@ export function ConnectForm() {
       const res = await fetch("/api/connect", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          organization,
-          email,
-          track,
-          message,
-          website,
-        }),
+        body: JSON.stringify({ name, organization, email, track, message, website }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -54,24 +47,15 @@ export function ConnectForm() {
       setMessage("");
     } catch {
       setStatus("error");
-      setFeedback("Lỗi kết nối mạng. Vui lòng thử lại hoặc gửi email trực tiếp tới contact@kiyodev.com.");
+      setFeedback("Lỗi kết nối mạng. Vui lòng thử lại hoặc gửi email tới contact@kiyodev.com.");
     }
   };
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 border border-[#e4e4df] bg-[#fafaf8] p-6 sm:p-9"
+      className="space-y-5 rounded-[28px] bg-white p-7 shadow-[0_24px_70px_-30px_rgba(0,0,0,0.08)] sm:p-10"
     >
-      <div>
-        <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#0e1116]">
-          Gửi đề xuất trao đổi kỹ thuật
-        </h2>
-        <p className="mt-1.5 text-sm text-[#4b5563]">
-          Mô tả ngắn gọn bối cảnh bài toán, định hướng hợp tác hoặc liên kết dự án của bạn.
-        </p>
-      </div>
-
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input
@@ -84,10 +68,10 @@ export function ConnectForm() {
         />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="connect-name" className="block text-xs font-semibold text-[#0e1116]">
-            Họ tên người đại diện *
+          <label htmlFor="connect-name" className="block text-xs font-medium text-[#6e6e73]">
+            Họ tên *
           </label>
           <input
             id="connect-name"
@@ -96,29 +80,28 @@ export function ConnectForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Nguyễn Minh Tuấn"
-            className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-[#fbfbfd] px-4 py-3 text-sm text-[#1d1d1f] focus:border-[#0066cc] focus:bg-white focus:outline-none"
           />
         </div>
-
         <div>
-          <label htmlFor="connect-org" className="block text-xs font-semibold text-[#0e1116]">
-            Tổ chức hoặc dự án
+          <label htmlFor="connect-org" className="block text-xs font-medium text-[#6e6e73]">
+            Tổ chức / GitHub
           </label>
           <input
             id="connect-org"
             maxLength={120}
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
-            placeholder="Tên doanh nghiệp, phòng lab hoặc tài khoản GitHub"
-            className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
+            placeholder="Tên doanh nghiệp hoặc dự án"
+            className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-[#fbfbfd] px-4 py-3 text-sm text-[#1d1d1f] focus:border-[#0066cc] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="connect-email" className="block text-xs font-semibold text-[#0e1116]">
-            Email liên hệ *
+          <label htmlFor="connect-email" className="block text-xs font-medium text-[#6e6e73]">
+            Email *
           </label>
           <input
             id="connect-email"
@@ -128,19 +111,18 @@ export function ConnectForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
-            className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-[#fbfbfd] px-4 py-3 text-sm text-[#1d1d1f] focus:border-[#0066cc] focus:bg-white focus:outline-none"
           />
         </div>
-
         <div>
-          <label htmlFor="connect-track" className="block text-xs font-semibold text-[#0e1116]">
-            Chủ đề trao đổi *
+          <label htmlFor="connect-track" className="block text-xs font-medium text-[#6e6e73]">
+            Chủ đề *
           </label>
           <select
             id="connect-track"
             value={track}
             onChange={(e) => setTrack(e.target.value)}
-            className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] focus:border-[#1d4ed8] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-[#fbfbfd] px-4 py-3 text-sm text-[#1d1d1f] focus:border-[#0066cc] focus:bg-white focus:outline-none"
           >
             {TRACKS.map((t) => (
               <option key={t} value={t}>
@@ -152,8 +134,8 @@ export function ConnectForm() {
       </div>
 
       <div>
-        <label htmlFor="connect-message" className="block text-xs font-semibold text-[#0e1116]">
-          Nội dung chi tiết *
+        <label htmlFor="connect-message" className="block text-xs font-medium text-[#6e6e73]">
+          Nội dung *
         </label>
         <textarea
           id="connect-message"
@@ -163,29 +145,24 @@ export function ConnectForm() {
           maxLength={3000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Chia sẻ bài toán kỹ thuật, kế hoạch hợp tác hoặc hồ sơ công việc của bạn..."
-          className="mt-2 w-full rounded-md border border-[#d6d5ce] bg-white px-3.5 py-2.5 text-sm text-[#0e1116] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
+          placeholder="Chia sẻ ngắn gọn bài toán hoặc đề xuất hợp tác của bạn..."
+          className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-[#fbfbfd] px-4 py-3 text-sm text-[#1d1d1f] focus:border-[#0066cc] focus:bg-white focus:outline-none"
         />
       </div>
 
       {status === "success" && (
-        <div className="border-l-2 border-emerald-600 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-          {feedback}
-        </div>
+        <div className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{feedback}</div>
       )}
-
       {status === "error" && (
-        <div className="border-l-2 border-rose-600 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-          {feedback}
-        </div>
+        <div className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-800">{feedback}</div>
       )}
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="rounded-md bg-[#0e1116] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1d4ed8] disabled:opacity-60"
+        className="w-full rounded-full bg-[#1d1d1f] px-7 py-3.5 text-sm font-medium text-white transition hover:bg-[#0066cc] disabled:opacity-60 sm:w-auto"
       >
-        {status === "submitting" ? "Đang gửi thông điệp..." : "Gửi đến đội ngũ KIYODEV"}
+        {status === "submitting" ? "Đang gửi..." : "Gửi đến KIYODEV"}
       </button>
     </form>
   );
