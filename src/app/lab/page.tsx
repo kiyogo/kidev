@@ -14,7 +14,7 @@ export default function LabPage() {
   return (
     <SiteShell>
       {/* Dark Opening Stage */}
-      <section className="bg-black py-24 text-center text-white sm:py-32">
+      <section className="bg-black pb-24 pt-32 text-center text-white sm:pb-32 sm:pt-40">
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
           <p className="text-xs font-medium tracking-[0.22em] text-[#86868b]">KIYODEV LAB</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-[#f5f5f7] sm:text-6xl">

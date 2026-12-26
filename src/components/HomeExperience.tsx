@@ -52,7 +52,7 @@ export function HomeExperience() {
       ================================================================ */}
       <section
         ref={heroRef}
-        className="relative flex h-[calc(100svh-52px)] min-h-[680px] max-h-[960px] w-full flex-col items-center justify-start overflow-hidden bg-[#040507] px-5 pt-16 text-center sm:pt-20 lg:pt-24"
+        className="relative flex h-[100svh] min-h-[700px] max-h-[980px] w-full flex-col items-center justify-start overflow-hidden bg-[#040507] px-5 pt-28 text-center sm:pt-32 lg:pt-36"
       >
         <motion.div
           style={{ scale: heroScale, y: heroImageY }}

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ManifestoPage() {
   return (
     <SiteShell>
-      <section className="bg-black py-28 text-center text-white sm:py-36">
+      <section className="bg-black pb-28 pt-36 text-center text-white sm:pb-36 sm:pt-44">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <h1 className="text-4xl font-semibold leading-[1.06] tracking-[-0.04em] text-[#f5f5f7] sm:text-6xl lg:text-7xl">
             Tận tâm trong từng dòng code.

@@ -10,20 +10,23 @@ export function BrandMark({ tone = "dark", className }: BrandMarkProps) {
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-2.5 select-none", className)}
+      className={cn(
+        "group inline-flex items-center gap-2.5 rounded-lg py-1 select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30",
+        className
+      )}
       aria-label="KIYODEV Trang chủ"
     >
       <img
         src="/brand/kiyodev-mark.png"
         alt="KIYODEV"
-        width={24}
-        height={24}
-        className="h-6 w-6 object-contain"
+        width={28}
+        height={28}
+        className="h-7 w-7 object-contain transition-transform duration-300 group-hover:scale-[1.04]"
       />
       <span
         className={cn(
-          "text-[14px] font-semibold tracking-[0.14em]",
-          tone === "dark" ? "text-[#f5f5f7]" : "text-[#1d1d1f]"
+          "text-[15px] font-semibold tracking-[0.08em] transition-opacity group-hover:opacity-85",
+          tone === "dark" ? "text-white" : "text-[#1d1d1f]"
         )}
       >
         KIYODEV
