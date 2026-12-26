@@ -108,19 +108,13 @@ export function HomeExperience() {
       ================================================================ */}
       <section className="bg-[#f5f5f7] py-28 sm:py-36 lg:py-44">
         <div className="mx-auto max-w-[1040px] px-6 text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[28px] font-semibold leading-[1.18] tracking-[-0.03em] text-[#1d1d1f] sm:text-[42px] lg:text-[52px]"
-          >
+          <p className="text-[28px] font-semibold leading-[1.18] tracking-[-0.03em] text-[#1d1d1f] sm:text-[42px] lg:text-[52px]">
             Không làm web thuê.{" "}
             <span className="text-[#6e6e73]">
               Mọi nền tảng chúng tôi tạo ra đều được thiết kế từ tầng sâu nhất và vận hành ở quy
               mô thật.
             </span>
-          </motion.p>
+          </p>
 
           <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-y-10 sm:mt-20 sm:grid-cols-4">
             {STATS.map((item) => (
