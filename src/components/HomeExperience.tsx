@@ -52,7 +52,7 @@ export function HomeExperience() {
       ================================================================ */}
       <section
         ref={heroRef}
-        className="relative flex min-h-[calc(100svh-52px)] w-full flex-col items-center justify-start overflow-hidden bg-[#040507] px-5 pt-16 text-center sm:pt-20 lg:pt-24"
+        className="relative flex h-[calc(100svh-52px)] min-h-[680px] max-h-[960px] w-full flex-col items-center justify-start overflow-hidden bg-[#040507] px-5 pt-16 text-center sm:pt-20 lg:pt-24"
       >
         <motion.div
           style={{ scale: heroScale, y: heroImageY }}
@@ -78,11 +78,11 @@ export function HomeExperience() {
         >
           <p className="text-xs font-medium tracking-[0.26em] text-[#a1a1a6]">KIYODEV</p>
 
-          <h1 className="mt-4 text-[42px] font-semibold leading-[1.04] tracking-[-0.04em] text-[#f5f5f7] sm:text-[66px] lg:text-[84px]">
+          <h1 className="mt-4 text-[34px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#f5f5f7] sm:text-[64px] lg:text-[84px] lg:leading-[1.03]">
             Kiến tạo hệ thống lõi.
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-base font-normal leading-relaxed text-[#a1a1a6] sm:text-xl">
+          <p className="mx-auto mt-5 max-w-2xl text-base font-normal leading-relaxed text-[#a1a1a6] sm:text-xl">
             Khối kỹ thuật phần mềm đứng sau toàn bộ hệ sinh thái KIYO.
           </p>
 
@@ -138,7 +138,7 @@ export function HomeExperience() {
       </section>
 
       {/* ================================================================
-          CHAPTER 3: FULL-WIDTH HARDWARE SHOWCASE — AMDRIVE (#FFFFFF)
+          CHAPTER 3: FULL-WIDTH HARDWARE SHOWCASE: AMDRIVE (#FFFFFF)
       ================================================================ */}
       <section className="bg-white pt-24 pb-16 sm:pt-32 sm:pb-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
@@ -175,7 +175,7 @@ export function HomeExperience() {
       </section>
 
       {/* ================================================================
-          CHAPTER 4: TWIN CINEMATIC FEATURE TILES — EDGECLOUD & KIPAY
+          CHAPTER 4: TWIN CINEMATIC FEATURE TILES: EDGECLOUD & KIPAY
       ================================================================ */}
       <section className="bg-white pb-24 sm:pb-32">
         <div className="mx-auto grid max-w-[1360px] gap-5 px-4 sm:px-6 lg:grid-cols-2">
