@@ -1,358 +1,135 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import Link from "next/link";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ECOSYSTEM_PRODUCTS } from "@/data/ecosystem";
-import { CONTRAST_MATRIX, ENGINEERING_PRINCIPLES } from "@/data/manifesto";
-import { STACK_LAYERS } from "@/data/stack";
 import { EngineeringWorkbench } from "@/components/EngineeringWorkbench";
 
+const CAROUSEL_SLUGS = ["kishop", "kiyomc", "kiyo-erp", "kiyo-identity"];
+
+const STATS = [
+  { value: "7", label: "Hệ thống lõi" },
+  { value: "4", label: "Tầng làm chủ" },
+  { value: "78", label: "Ngân hàng kết nối" },
+  { value: "100%", label: "Tự vận hành" },
+];
+
 export function HomeExperience() {
-  const [activeSlug, setActiveSlug] = useState("kishop");
-  const activeProduct =
-    ECOSYSTEM_PRODUCTS.find((p) => p.slug === activeSlug) ?? ECOSYSTEM_PRODUCTS[0];
+  const heroRef = useRef<HTMLElement>(null);
+  const amdriveRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroScale = useTransform(heroProgress, [0, 1], [1, 1.09]);
+  const heroImageY = useTransform(heroProgress, [0, 1], ["0%", "8%"]);
+  const heroTextOpacity = useTransform(heroProgress, [0, 0.7], [1, 0.15]);
+
+  const { scrollYProgress: amdriveProgress } = useScroll({
+    target: amdriveRef,
+    offset: ["start end", "end start"],
+  });
+  const amdriveScale = useTransform(amdriveProgress, [0, 0.5, 1], [1.06, 1, 1.03]);
+
+  const carouselItems = CAROUSEL_SLUGS.map((slug) =>
+    ECOSYSTEM_PRODUCTS.find((p) => p.slug === slug)
+  ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const scrollCarousel = (dir: -1 | 1) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * 680, behavior: "smooth" });
+  };
 
   return (
-    <div>
+    <div className="bg-black">
       {/* ================================================================
-          1. OPENING EDITORIAL HERO (GALLERY WHITE #FFFFFF)
-          No eyebrow pill, no gradient headline, no blurred neon orbs.
-          Pure typographic scale + real studio hardware & live product stage.
+          CHAPTER 1: 100VH FULL-BLEED CINEMATIC HERO (APPLE / POLESTAR)
       ================================================================ */}
-      <section className="bg-white pb-20 pt-14 sm:pt-20 lg:pb-28 lg:pt-24">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <h1 className="text-[34px] font-bold leading-[1.09] tracking-[-0.035em] text-[#0e1116] sm:text-[54px] lg:text-[68px] lg:leading-[1.05]">
-                Kiến tạo hệ thống lõi.
-                <br />
-                Vận hành ở quy mô thật.
-              </h1>
-            </div>
+      <section
+        ref={heroRef}
+        className="relative flex min-h-[calc(100svh-52px)] w-full flex-col items-center justify-start overflow-hidden bg-[#040507] px-5 pt-16 text-center sm:pt-20 lg:pt-24"
+      >
+        <motion.div
+          style={{ scale: heroScale, y: heroImageY }}
+          className="pointer-events-none absolute inset-0"
+        >
+          <img
+            src="/showcase/hero-monolith.jpg"
+            alt="KIYODEV Sovereign Systems Computing Monolith"
+            className="h-full w-full object-cover object-bottom"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#040507]/70 via-[#040507]/20 to-black/50"
+          />
+        </motion.div>
 
-            <div className="lg:col-span-4 lg:pb-2">
-              <p className="text-base leading-relaxed text-[#4b5563]">
-                KIYODEV là khối kỹ thuật phần mềm và phòng R&amp;D đứng sau hệ sinh thái KIYO.
-                Chúng tôi tự thiết kế kiến trúc, tự viết mã nguồn và trực tiếp vận hành từ tầng
-                phần cứng Rust đến các nền tảng tài chính, thương mại và đám mây.
-              </p>
+        <motion.div
+          style={{ opacity: heroTextOpacity }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 mx-auto max-w-4xl"
+        >
+          <p className="text-xs font-medium tracking-[0.26em] text-[#a1a1a6]">KIYODEV</p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/ecosystem"
-                  className="rounded-md bg-[#0e1116] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#1d4ed8]"
-                >
-                  Xem hệ sinh thái
-                </Link>
-                <a
-                  href="#workbench"
-                  className="rounded-md border border-[#d6d5ce] px-5 py-2.5 text-sm font-medium text-[#0e1116] transition hover:border-[#0e1116]"
-                >
-                  Thử nghiệm trực tiếp
-                </a>
-              </div>
-            </div>
-          </div>
+          <h1 className="mt-4 text-[42px] font-semibold leading-[1.04] tracking-[-0.04em] text-[#f5f5f7] sm:text-[66px] lg:text-[84px]">
+            Kiến tạo hệ thống lõi.
+          </h1>
 
-          {/* Asymmetric Real Visual Triptych: Hardware Studio + Live Production Systems */}
-          <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:items-stretch">
-            <Link
-              href="/ecosystem/amdrive"
-              className="group flex flex-col overflow-hidden lg:col-span-7"
-            >
-              <div className="aspect-[16/10] w-full flex-1 overflow-hidden bg-[#f4f3ee] lg:aspect-auto lg:min-h-[420px]">
-                <img
-                  src="/showcase/amdrive-silicon.jpg"
-                  alt="Bảng mạch GPU AMD Polaris cho dự án driver Rust amdrive"
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.015]"
-                />
-              </div>
-              <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2.5 text-sm">
-                <span className="font-semibold text-[#0e1116] group-hover:text-[#1d4ed8]">
-                  amdrive
-                </span>
-                <span className="text-right text-xs text-[#6b7280] sm:text-sm">
-                  Driver GPU AMD Polaris (gfx803) viết bằng #![no_std] Rust
-                </span>
-              </div>
-            </Link>
+          <p className="mx-auto mt-5 max-w-xl text-base font-normal leading-relaxed text-[#a1a1a6] sm:text-xl">
+            Khối kỹ thuật phần mềm đứng sau toàn bộ hệ sinh thái KIYO.
+          </p>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              <Link href="/ecosystem/edgecloud" className="group flex flex-col">
-                <div className="aspect-[16/9] overflow-hidden bg-[#f4f3ee] lg:aspect-[21/10]">
-                  <img
-                    src="/showcase/edgecloud-hardware.jpg"
-                    alt="Cụm máy chủ tầng biên EdgeCloud của hệ sinh thái KIYO"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.015]"
-                  />
-                </div>
-                <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2.5 text-sm">
-                  <span className="font-semibold text-[#0e1116] group-hover:text-[#1d4ed8]">
-                    EdgeCloud &amp; KiyoShield
-                  </span>
-                  <span className="text-xs text-[#6b7280]">Rust WAF &amp; ALTCHA PoW</span>
-                </div>
-              </Link>
-
-              <Link href="/ecosystem/kipay" className="group flex flex-col">
-                <div className="aspect-[16/9] overflow-hidden border border-[#e4e4df] bg-white lg:aspect-[21/10]">
-                  <img
-                    src="/showcase/kipay.png"
-                    alt="Giao diện thực tế nền tảng thanh toán KiPay tại kipay.vn"
-                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]"
-                  />
-                </div>
-                <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-[#e4e4df] pt-2.5 text-sm">
-                  <span className="font-semibold text-[#0e1116] group-hover:text-[#1d4ed8]">
-                    KiPay
-                  </span>
-                  <span className="text-xs text-[#6b7280]">
-                    VietQR &amp; NAPAS 247 đang chạy tại kipay.vn
-                  </span>
-                </div>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          2. EDITORIAL THESIS & CONTRAST LEDGER (WARM STONE #F4F3EE)
-          Zero rounded cards: pure Swiss hairline broadsheet typography.
-      ================================================================ */}
-      <section className="border-y border-[#e4e4df] bg-[#f4f3ee] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <h2 className="text-3xl font-bold leading-tight tracking-[-0.03em] text-[#0e1116] sm:text-4xl">
-                KIYODEV không làm web thuê.
-              </h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-[#4b5563]">
-                Chúng tôi không bán gói website đại trà hay cắt ghép giao diện sẵn. Mỗi nền tảng
-                trong hệ sinh thái KIYO đều được kiến trúc để sở hữu trọn vẹn công nghệ lõi và chịu
-                trách nhiệm vận hành thực tế lâu dài.
-              </p>
-              <div className="mt-7">
-                <Link
-                  href="/manifesto"
-                  className="inline-block border-b border-[#0e1116] pb-1 text-sm font-medium text-[#0e1116] transition hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
-                >
-                  Đọc tuyên ngôn kỹ thuật
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="grid grid-cols-12 border-b border-[#cfcdc4] pb-3 text-xs font-semibold text-[#6b7280]">
-                <div className="col-span-12 sm:col-span-3">Khía cạnh</div>
-                <div className="hidden sm:col-span-4 sm:block">Mô hình gia công</div>
-                <div className="hidden text-[#0e1116] sm:col-span-5 sm:block">
-                  Chuẩn mực KIYODEV
-                </div>
-              </div>
-
-              <div className="divide-y divide-[#dcdad2]">
-                {CONTRAST_MATRIX.map((row) => (
-                  <div
-                    key={row.dimension}
-                    className="grid grid-cols-12 gap-y-2 py-5 text-sm sm:gap-x-6"
-                  >
-                    <div className="col-span-12 font-semibold text-[#0e1116] sm:col-span-3">
-                      {row.dimension}
-                    </div>
-                    <div className="col-span-12 text-[#6b7280] sm:col-span-4">
-                      {row.outsourcing}
-                    </div>
-                    <div className="col-span-12 font-medium text-[#0e1116] sm:col-span-5">
-                      {row.kiyodev}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          3. INTERACTIVE EDITORIAL INDEX + STICKY VISUAL STAGE (#FFFFFF)
-          Replaces repetitive AI Bento grid with an authentic studio index.
-      ================================================================ */}
-      <section className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#e4e4df] pb-8 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0e1116] sm:text-4xl">
-                Hệ sinh thái sản phẩm đang vận hành
-              </h2>
-              <p className="mt-3 text-base text-[#4b5563]">
-                Chọn từng hệ thống bên trái để xem hình ảnh vận hành thực tế và thông số kiến trúc.
-              </p>
-            </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/ecosystem"
-              className="shrink-0 border-b border-[#0e1116] pb-1 text-sm font-medium text-[#0e1116] transition hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
+              className="rounded-full bg-[#f5f5f7] px-7 py-3 text-sm font-medium text-[#1d1d1f] transition hover:bg-white"
             >
-              Xem toàn bộ 7 hệ thống
+              Khám phá hệ sinh thái
             </Link>
+            <a
+              href="#workbench"
+              className="rounded-full border border-white/25 bg-white/[0.06] px-7 py-3 text-sm font-medium text-[#f5f5f7] backdrop-blur-md transition hover:border-white/50 hover:bg-white/[0.12]"
+            >
+              Trải nghiệm Phòng Lab
+            </a>
           </div>
-
-          <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-start">
-            {/* Left Typographic Index */}
-            <div className="divide-y divide-[#e4e4df] border-b border-[#e4e4df] lg:col-span-5">
-              {ECOSYSTEM_PRODUCTS.map((product) => {
-                const isActive = product.slug === activeProduct.slug;
-                return (
-                  <button
-                    key={product.slug}
-                    type="button"
-                    onClick={() => setActiveSlug(product.slug)}
-                    onMouseEnter={() => setActiveSlug(product.slug)}
-                    className={`group relative block w-full py-5 text-left transition ${
-                      isActive ? "pl-4" : "pl-0 hover:pl-2"
-                    }`}
-                  >
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-y-4 left-0 w-[2px] bg-[#1d4ed8]"
-                      />
-                    )}
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span
-                        className={`text-xl font-semibold tracking-[-0.02em] transition ${
-                          isActive
-                            ? "text-[#1d4ed8]"
-                            : "text-[#0e1116] group-hover:text-[#1d4ed8]"
-                        }`}
-                      >
-                        {product.name}
-                      </span>
-                      <span className="text-xs text-[#6b7280]">
-                        {product.domain ?? product.category}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#4b5563]">
-                      {product.tagline}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Sticky Visual Stage */}
-            <div className="lg:sticky lg:top-24 lg:col-span-7">
-              <div className="overflow-hidden border border-[#e4e4df] bg-[#f4f3ee]">
-                <div className="aspect-[16/10] w-full overflow-hidden">
-                  <img
-                    key={activeProduct.slug}
-                    src={activeProduct.image}
-                    alt={activeProduct.imageAlt}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#6b7280]">
-                <span>{activeProduct.imageCaption}</span>
-                <span className="font-medium text-[#0e1116]">{activeProduct.status}</span>
-              </div>
-
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#374151]">
-                {activeProduct.summary}
-              </p>
-
-              {/* Plain 3-column hairline spec strip */}
-              <div className="mt-6 grid gap-4 border-y border-[#e4e4df] py-4 sm:grid-cols-3">
-                {activeProduct.specs.map((spec) => (
-                  <div key={spec.label}>
-                    <div className="text-xs text-[#6b7280]">{spec.label}</div>
-                    <div className="mt-1 text-sm font-semibold text-[#0e1116]">
-                      {spec.value}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-6 text-sm font-medium">
-                <Link
-                  href={`/ecosystem/${activeProduct.slug}`}
-                  className="rounded-md bg-[#0e1116] px-4 py-2.5 text-white transition hover:bg-[#1d4ed8]"
-                >
-                  Đọc hồ sơ kiến trúc
-                </Link>
-                {activeProduct.liveUrl && (
-                  <a
-                    href={activeProduct.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="border-b border-[#0e1116] pb-0.5 text-[#0e1116] transition hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
-                  >
-                    Mở {activeProduct.domain}
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* ================================================================
-          4. SWISS INDUSTRIAL 4-LAYER SPEC SHEET (WARM STONE #F4F3EE)
+          CHAPTER 2: MONUMENTAL QUIET STATEMENT (APPLE PEARL #F5F5F7)
       ================================================================ */}
-      <section className="border-t border-[#e4e4df] bg-[#f4f3ee] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-4 pb-10 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0e1116] sm:text-4xl">
-                Làm chủ trọn vẹn từ tầng Silicon đến Giao diện
-              </h2>
-              <p className="mt-3 text-base text-[#4b5563]">
-                Bốn tầng kỹ thuật vận hành xuyên suốt trong các hệ thống của KIYO, không phụ thuộc
-                hộp đen.
-              </p>
-            </div>
-            <Link
-              href="/stack"
-              className="shrink-0 border-b border-[#0e1116] pb-1 text-sm font-medium text-[#0e1116] transition hover:border-[#1d4ed8] hover:text-[#1d4ed8]"
-            >
-              Xem đặc tả chi tiết
-            </Link>
-          </div>
+      <section className="bg-[#f5f5f7] py-28 sm:py-36 lg:py-44">
+        <div className="mx-auto max-w-[1040px] px-6 text-center">
+          <motion.p
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[28px] font-semibold leading-[1.18] tracking-[-0.03em] text-[#1d1d1f] sm:text-[42px] lg:text-[52px]"
+          >
+            Không làm web thuê.{" "}
+            <span className="text-[#6e6e73]">
+              Mọi nền tảng chúng tôi tạo ra đều được thiết kế từ tầng sâu nhất và vận hành ở quy
+              mô thật.
+            </span>
+          </motion.p>
 
-          <div className="divide-y divide-[#d4d2ca] border-y border-[#d4d2ca]">
-            {STACK_LAYERS.map((layer) => (
-              <div key={layer.id} className="grid gap-6 py-9 lg:grid-cols-12 lg:gap-10">
-                <div className="lg:col-span-4">
-                  <div className="text-xs font-medium text-[#1d4ed8]">{layer.label}</div>
-                  <h3 className="mt-2 text-xl font-bold tracking-[-0.02em] text-[#0e1116]">
-                    {layer.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#4b5563]">
-                    {layer.description}
-                  </p>
+          <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-y-10 sm:mt-20 sm:grid-cols-4">
+            {STATS.map((item) => (
+              <div key={item.label}>
+                <div className="text-4xl font-semibold tracking-[-0.04em] text-[#1d1d1f] sm:text-5xl">
+                  {item.value}
                 </div>
-
-                <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
-                  {layer.technologies.map((tech) => (
-                    <div key={tech.name}>
-                      <div className="font-mono text-xs font-semibold text-[#0e1116]">
-                        {tech.name}
-                      </div>
-                      <div className="mt-0.5 text-xs text-[#6b7280]">{tech.role}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="lg:col-span-4">
-                  <div className="text-xs font-semibold text-[#0e1116]">
-                    Nguyên tắc bắt buộc
-                  </div>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#4b5563]">
-                    {layer.invariants.map((inv) => (
-                      <li key={inv}>{inv}</li>
-                    ))}
-                  </ul>
+                <div className="mt-2 text-xs font-medium text-[#6e6e73] sm:text-sm">
+                  {item.label}
                 </div>
               </div>
             ))}
@@ -361,78 +138,245 @@ export function HomeExperience() {
       </section>
 
       {/* ================================================================
-          5. SINGLE HIGH-CONTRAST CARBON BAND (#0E1116)
-          Live Engineering Workbench: proof by real browser execution.
+          CHAPTER 3: FULL-WIDTH HARDWARE SHOWCASE — AMDRIVE (#FFFFFF)
       ================================================================ */}
-      <section className="bg-[#0e1116] py-20 text-white lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
-              Kiểm chứng kỹ thuật ngay trên trình duyệt
+      <section className="bg-white pt-24 pb-16 sm:pt-32 sm:pb-24">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-4xl font-semibold tracking-[-0.035em] text-[#1d1d1f] sm:text-6xl">
+              amdrive.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-neutral-400">
-              Thay vì mô tả lý thuyết, bạn có thể trực tiếp chạy mã hóa WebCrypto AES-256-GCM, tạo
-              chuỗi VietQR EMVCo kèm CRC-16, giải bài toán SHA-256 ALTCHA PoW và xem đường ống
-              biên dịch PTX sang AMDGCN ngay tại đây.
+            <p className="mt-4 text-lg leading-relaxed text-[#6e6e73] sm:text-xl">
+              Driver GPU AMD Polaris viết bằng Rust thuần và trình biên dịch PTX bản địa.
+            </p>
+            <div className="mt-5 flex items-center justify-center gap-7 text-sm font-medium text-[#0066cc] sm:text-base">
+              <Link href="/ecosystem/amdrive" className="hover:underline">
+                Tìm hiểu thêm ›
+              </Link>
+              <Link href="/lab#amdrive-compiler" className="hover:underline">
+                Hồ sơ R&amp;D ›
+              </Link>
+            </div>
+          </div>
+
+          <div
+            ref={amdriveRef}
+            className="mt-12 overflow-hidden rounded-[28px] bg-[#f1f0eb] sm:mt-16"
+          >
+            <motion.div style={{ scale: amdriveScale }} className="aspect-[16/9] w-full">
+              <img
+                src="/showcase/amdrive-silicon.jpg"
+                alt="Bảng mạch GPU AMD Polaris cho dự án driver Rust amdrive"
+                className="h-full w-full object-cover"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          CHAPTER 4: TWIN CINEMATIC FEATURE TILES — EDGECLOUD & KIPAY
+      ================================================================ */}
+      <section className="bg-white pb-24 sm:pb-32">
+        <div className="mx-auto grid max-w-[1360px] gap-5 px-4 sm:px-6 lg:grid-cols-2">
+          {/* Tile 1: EdgeCloud */}
+          <Link
+            href="/ecosystem/edgecloud"
+            className="group relative flex h-[520px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#e9e8e3] p-8 sm:h-[620px] sm:p-11"
+          >
+            <img
+              src="/showcase/edgecloud-hardware.jpg"
+              alt="Cụm máy chủ bảo mật tầng biên EdgeCloud"
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/15 to-black/60"
+            />
+
+            <div className="relative z-10 max-w-md">
+              <h3 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
+                EdgeCloud.
+              </h3>
+              <p className="mt-2.5 text-base leading-relaxed text-white/85">
+                Tường lửa tầng biên viết bằng Rust, lọc L7 flood và xác thực ALTCHA PoW.
+              </p>
+            </div>
+
+            <div className="relative z-10 text-sm font-medium text-[#2997ff] group-hover:underline">
+              Xem kiến trúc ›
+            </div>
+          </Link>
+
+          {/* Tile 2: KiPay */}
+          <Link
+            href="/ecosystem/kipay"
+            className="group relative flex h-[520px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#efede7] p-8 sm:h-[620px] sm:p-11"
+          >
+            <img
+              src="/showcase/kipay-studio.jpg"
+              alt="Thiết bị thanh toán VietQR tối giản KiPay"
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-[#f5f3ee]/90 via-transparent to-black/55"
+            />
+
+            <div className="relative z-10 max-w-md">
+              <h3 className="text-3xl font-semibold tracking-[-0.03em] text-[#1d1d1f] sm:text-4xl">
+                KiPay.
+              </h3>
+              <p className="mt-2.5 text-base leading-relaxed text-[#1d1d1f]/80">
+                Thanh toán VietQR về thẳng tài khoản, kết nối 78 ngân hàng Việt Nam.
+              </p>
+            </div>
+
+            <div className="relative z-10 flex items-center gap-6 text-sm font-medium text-white">
+              <span className="group-hover:underline">Tìm hiểu thêm ›</span>
+              <span className="text-white/80">kipay.vn</span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* ================================================================
+          CHAPTER 5: DARK STUDIO HORIZONTAL PRODUCT CAROUSEL (#000000)
+      ================================================================ */}
+      <section className="bg-black py-28 text-white sm:py-36">
+        <div className="mx-auto flex max-w-[1280px] items-end justify-between gap-6 px-5 sm:px-8">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-[-0.035em] text-[#f5f5f7] sm:text-5xl">
+              Toàn cảnh hệ sinh thái.
+            </h2>
+            <p className="mt-3 text-base text-[#86868b] sm:text-lg">
+              Thương mại số, Game Cloud, ERP cô lập và hạ tầng định danh tự chủ.
             </p>
           </div>
 
-          <div className="mt-10">
+          <div className="hidden items-center gap-2.5 sm:flex">
+            <button
+              type="button"
+              onClick={() => scrollCarousel(-1)}
+              aria-label="Trượt sang trái"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollCarousel(1)}
+              aria-label="Trượt sang phải"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={carouselRef}
+          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:mt-14 sm:px-8 lg:px-[max(2rem,calc((100vw-1280px)/2+2rem))]"
+        >
+          {carouselItems.map((product) => (
+            <Link
+              key={product.slug}
+              href={`/ecosystem/${product.slug}`}
+              className="group relative flex h-[440px] w-[86vw] shrink-0 snap-center flex-col justify-end overflow-hidden rounded-[28px] bg-[#111216] p-8 sm:h-[520px] sm:w-[640px] sm:p-11 lg:w-[760px]"
+            >
+              <img
+                src={product.image}
+                alt={product.imageAlt}
+                className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"
+              />
+
+              <div className="relative z-10 max-w-lg">
+                {product.domain && (
+                  <div className="mb-2 text-xs font-medium tracking-wide text-[#a1a1a6]">
+                    {product.domain}
+                  </div>
+                )}
+                <h3 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
+                  {product.name}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#d2d2d7] sm:text-base">
+                  {product.shortPitch}
+                </p>
+                <div className="mt-5 text-sm font-medium text-[#2997ff] group-hover:underline">
+                  Khám phá kiến trúc ›
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mx-auto mt-10 max-w-[1280px] px-5 sm:px-8">
+          <Link
+            href="/ecosystem"
+            className="text-sm font-medium text-[#2997ff] hover:underline sm:text-base"
+          >
+            Xem toàn bộ 7 hệ thống của KIYO ›
+          </Link>
+        </div>
+      </section>
+
+      {/* ================================================================
+          CHAPTER 6: LIVE ENGINEERING CONSOLE (APPLE PEARL #F5F5F7)
+      ================================================================ */}
+      <section className="bg-[#f5f5f7] py-28 sm:py-36">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-semibold tracking-[-0.035em] text-[#1d1d1f] sm:text-5xl">
+              Kiểm chứng trực tiếp.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#6e6e73] sm:text-lg">
+              Chạy thật WebCrypto E2EE, tạo chuỗi VietQR EMVCo, giải SHA-256 PoW và xem đường ống
+              amdrive ngay trên trình duyệt.
+            </p>
+          </div>
+
+          <div className="mt-12">
             <EngineeringWorkbench />
           </div>
         </div>
       </section>
 
       {/* ================================================================
-          6. QUIET EDITORIAL CLOSING & STRATEGIC INVITATION (#FFFFFF)
+          CHAPTER 7: MONUMENTAL POLESTAR CLOSING HORIZON (#000000)
       ================================================================ */}
-      <section className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl font-bold leading-tight tracking-[-0.03em] text-[#0e1116] sm:text-5xl">
-              Tận tâm trong từng dòng code.
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#4b5563] sm:text-lg">
-              Đẳng cấp của một đội ngũ kỹ thuật nằm ở độ tin cậy khi vận hành thực tế, sự minh bạch
-              của bằng chứng kiểm thử và chiều sâu kiến trúc phía sau mỗi sản phẩm.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-10 border-t border-[#e4e4df] pt-10 md:grid-cols-3">
-            {ENGINEERING_PRINCIPLES.slice(0, 3).map((item) => (
-              <div key={item.title}>
-                <h3 className="text-base font-bold text-[#0e1116]">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4b5563]">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-[#e4e4df] pt-10 md:flex-row md:items-center">
-            <div className="max-w-xl">
-              <h3 className="text-xl font-bold text-[#0e1116]">
-                Hợp tác chiến lược, nghiên cứu R&amp;D hoặc gia nhập đội ngũ lõi
-              </h3>
-              <p className="mt-1.5 text-sm text-[#4b5563]">
-                Trao đổi trực tiếp với đội ngũ kỹ thuật KIYODEV về tích hợp hệ sinh thái KIYO, bài
-                toán hạ tầng chuyên sâu hoặc cơ hội đồng hành kỹ sư.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/connect"
-                className="rounded-md bg-[#0e1116] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1d4ed8]"
-              >
-                Kết nối với KIYODEV
-              </Link>
-              <Link
-                href="/lab"
-                className="rounded-md border border-[#d6d5ce] px-6 py-3 text-sm font-medium text-[#0e1116] transition hover:border-[#0e1116]"
-              >
-                Xem Phòng Lab
-              </Link>
-            </div>
+      <section className="bg-black py-32 text-center sm:py-40">
+        <div className="mx-auto max-w-3xl px-6">
+          <img
+            src="/brand/kiyodev-mark.png"
+            alt="KIYODEV"
+            width={44}
+            height={44}
+            className="mx-auto h-11 w-11 object-contain"
+          />
+          <h2 className="mt-7 text-4xl font-semibold leading-[1.06] tracking-[-0.04em] text-[#f5f5f7] sm:text-6xl">
+            Tận tâm trong từng dòng code.
+          </h2>
+          <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-[#86868b] sm:text-lg">
+            Đồng hành cùng KIYODEV trong hợp tác công nghệ chiến lược, nghiên cứu R&amp;D hoặc gia
+            nhập đội ngũ lõi.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              href="/connect"
+              className="rounded-full bg-[#f5f5f7] px-7 py-3 text-sm font-medium text-[#1d1d1f] transition hover:bg-white"
+            >
+              Kết nối với KIYODEV
+            </Link>
+            <Link
+              href="/manifesto"
+              className="rounded-full border border-white/20 px-7 py-3 text-sm font-medium text-[#f5f5f7] transition hover:border-white/45"
+            >
+              Đọc tuyên ngôn
+            </Link>
           </div>
         </div>
       </section>
