@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ECOSYSTEM_PRODUCTS } from "@/data/ecosystem";
 import { EngineeringWorkbench } from "@/components/EngineeringWorkbench";
+import { ProductCatalogGrid } from "@/components/ProductCatalogGrid";
 
 const CAROUSEL_SLUGS = ["kishop", "kiyomc", "kiyo-erp", "kiyo-identity"];
 
@@ -88,6 +89,12 @@ export function HomeExperience() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Link
+              href="/services"
+              className="rounded-full bg-[#0066cc] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#0077ed]"
+            >
+              Sản phẩm &amp; Đặt hàng trực tuyến
+            </Link>
+            <Link
               href="/ecosystem"
               className="rounded-full bg-[#f5f5f7] px-7 py-3 text-sm font-medium text-[#1d1d1f] transition hover:bg-white"
             >
@@ -104,19 +111,34 @@ export function HomeExperience() {
       </section>
 
       {/* ================================================================
-          CHAPTER 2: MONUMENTAL QUIET STATEMENT (APPLE PEARL #F5F5F7)
+          CHAPTER 2: DIRECT E-COMMERCE PRODUCTS & SERVICES CATALOG (#F5F5F7)
       ================================================================ */}
-      <section className="bg-[#f5f5f7] py-28 sm:py-36 lg:py-44">
-        <div className="mx-auto max-w-[1040px] px-6 text-center">
-          <p className="text-[28px] font-semibold leading-[1.18] tracking-[-0.03em] text-[#1d1d1f] sm:text-[42px] lg:text-[52px]">
-            Không làm web thuê.{" "}
-            <span className="text-[#6e6e73]">
-              Mọi nền tảng chúng tôi tạo ra đều được thiết kế từ tầng sâu nhất và vận hành ở quy
-              mô thật.
-            </span>
-          </p>
+      <section id="san-pham" className="bg-[#f5f5f7] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#0066cc]">
+                CÔNG TY CỔ PHẦN KIYOVN · ĐẶT HÀNG TRỰC TUYẾN
+              </p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#1d1d1f] sm:text-5xl">
+                Sản phẩm &amp; Dịch vụ phần mềm
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#515154] sm:text-base">
+                Mọi sản phẩm website, phần mềm quản trị, tích hợp VietQR và gói vận hành SLA đều
+                niêm yết giá minh bạch bằng VND, đặt mua trực tuyến và xuất hóa đơn điện tử đầy đủ.
+              </p>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex shrink-0 items-center text-sm font-semibold text-[#0066cc] hover:underline"
+            >
+              Xem toàn bộ bảng giá ›
+            </Link>
+          </div>
 
-          <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-y-10 sm:mt-20 sm:grid-cols-4">
+          <ProductCatalogGrid compact showFilters />
+
+          <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-y-10 border-t border-black/[0.08] pt-14 text-center sm:grid-cols-4">
             {STATS.map((item) => (
               <div key={item.label}>
                 <div className="text-4xl font-semibold tracking-[-0.04em] text-[#1d1d1f] sm:text-5xl">

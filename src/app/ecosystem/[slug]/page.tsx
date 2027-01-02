@@ -45,6 +45,12 @@ export default async function EcosystemDetailPage({ params }: PageProps) {
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/services"
+              className="rounded-full bg-[#0066cc] px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#004c99]"
+            >
+              Đặt triển khai / Mua gói giải pháp
+            </Link>
             {product.liveUrl && (
               <a
                 href={product.liveUrl}

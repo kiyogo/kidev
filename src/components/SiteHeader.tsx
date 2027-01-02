@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, Search, ShoppingCart, X } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
+import { useCart } from "@/components/CartProvider";
 import { cn } from "@/lib/cn";
 
 const NAV_LINKS = [
+  { href: "/services", label: "Sản phẩm & Dịch vụ" },
   { href: "/ecosystem", label: "Hệ sinh thái" },
   { href: "/lab", label: "Phòng Lab" },
   { href: "/stack", label: "Kiến trúc" },
@@ -22,6 +24,7 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ onOpenCommand }: SiteHeaderProps) {
   const pathname = usePathname();
+  const { totalItems } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -103,9 +106,27 @@ export function SiteHeader({ onOpenCommand }: SiteHeaderProps) {
           </button>
 
           <Link
+            href="/order"
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium transition",
+              darkMode
+                ? "bg-[#0066cc] text-white hover:bg-[#0077ed]"
+                : "bg-[#0066cc] text-white hover:bg-[#004c99]"
+            )}
+          >
+            <ShoppingCart className="h-3.5 w-3.5" />
+            <span>Đặt hàng</span>
+            {totalItems > 0 && (
+              <span className="ml-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 font-mono text-[10px] font-bold text-[#0066cc]">
+                {totalItems}
+              </span>
+            )}
+          </Link>
+
+          <Link
             href="/connect"
             className={cn(
-              "hidden rounded-full px-4 py-2 text-[13px] font-medium transition md:inline-flex",
+              "hidden rounded-full px-4 py-2 text-[13px] font-medium transition lg:inline-flex",
               darkMode
                 ? "bg-white text-[#0e1116] hover:bg-white/90"
                 : "bg-[#1d1d1f] text-white hover:bg-[#0066cc]"
@@ -141,7 +162,7 @@ export function SiteHeader({ onOpenCommand }: SiteHeaderProps) {
           )}
         >
           <div className="flex flex-col space-y-1">
-            {[...NAV_LINKS, { href: "/connect", label: "Kết nối" }].map((item) => {
+            {[...NAV_LINKS, { href: "/order", label: `Giỏ hàng & Đặt hàng (${totalItems})` }, { href: "/connect", label: "Kết nối" }].map((item) => {
               const active =
                 pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (

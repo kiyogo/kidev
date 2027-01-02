@@ -82,6 +82,16 @@ export function SiteFooter() {
               <div className="font-medium text-[#f5f5f7]">Khám phá &amp; Dịch vụ</div>
               <ul className="mt-3.5 space-y-2.5">
                 <li>
+                  <Link href="/services" className="font-medium text-white transition hover:text-[#409cff]">
+                    Sản phẩm &amp; Dịch vụ
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/order" className="font-medium text-white transition hover:text-[#409cff]">
+                    Giỏ hàng &amp; Đặt hàng
+                  </Link>
+                </li>
+                <li>
                   <Link href="/ecosystem" className="transition hover:text-white">
                     Hệ sinh thái
                   </Link>

@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const staticRoutes = [
     "",
+    "/services",
+    "/order",
     "/ecosystem",
     "/lab",
     "/stack",
