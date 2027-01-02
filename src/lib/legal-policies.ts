@@ -117,9 +117,10 @@ export const KIYODEV_POLICIES: PolicyDocument[] = [
       "Quy định mục đích, phạm vi thu thập, sử dụng, thời gian lưu trữ, biện pháp bảo mật và quyền của chủ thể dữ liệu tại kiyodev.com.",
     sections: [
       {
-        heading: "1. Mục đích và phạm vi thu thập thông tin",
+        heading: "1. Mục đích, căn cứ pháp lý và phạm vi thu thập thông tin",
         paragraphs: [
-          "CÔNG TY CỔ PHẦN KIYOVN (chủ quản nền tảng kiyodev.com) chỉ thu thập những thông tin cần thiết do khách hàng chủ động cung cấp khi gửi yêu cầu đặt dịch vụ phần mềm, thiết kế website, hợp tác R&D hoặc liên hệ hỗ trợ tại https://kiyodev.com/connect.",
+          "CÔNG TY CỔ PHẦN KIYOVN (chủ quản nền tảng KiyoDev – kiyodev.com) chỉ thu thập và xử lý những thông tin cần thiết do khách hàng chủ động cung cấp khi gửi yêu cầu đặt dịch vụ phần mềm, thiết kế website, hợp tác R&D hoặc liên hệ hỗ trợ tại https://kiyodev.com/order và https://kiyodev.com/connect.",
+          "Căn cứ pháp lý xử lý dữ liệu cá nhân (theo Nghị định số 13/2023/NĐ-CP và Điều 5 Nghị định số 248/2026/NĐ-CP): (a) Sự đồng ý rõ ràng, tự nguyện của chủ thể dữ liệu khi gửi đơn đặt hàng/liên hệ; (b) Thực hiện nghĩa vụ theo hợp đồng, báo giá, bàn giao sản phẩm và bảo hành giữa khách hàng với CÔNG TY CỔ PHẦN KIYOVN; (c) Tuân thủ nghĩa vụ pháp lý bắt buộc theo Luật Kế toán, Luật Quản lý thuế, Nghị định 123/2020/NĐ-CP, Nghị định 70/2025/NĐ-CP và yêu cầu hợp pháp của cơ quan nhà nước có thẩm quyền.",
         ],
         bullets: [
           "Thông tin định danh và liên hệ: Họ tên, tên tổ chức/doanh nghiệp, mã số thuế (khi xuất hóa đơn điện tử), địa chỉ email, số điện thoại liên hệ.",
@@ -137,20 +138,27 @@ export const KIYODEV_POLICIES: PolicyDocument[] = [
         ],
       },
       {
-        heading: "3. Thời gian lưu trữ thông tin",
+        heading: "3. Thời gian lưu trữ dữ liệu cụ thể",
         paragraphs: [
-          "Thông tin đơn đặt dịch vụ, hợp đồng điện tử và chứng từ kế toán được lưu trữ theo thời hạn tối thiểu do pháp luật về kế toán, thuế và giao dịch điện tử quy định (tối thiểu 05–10 năm đối với chứng từ kế toán/hóa đơn). Dữ liệu yêu cầu tư vấn hoặc hỗ trợ kỹ thuật được lưu trữ trong thời gian còn cần thiết để thực hiện dịch vụ, bảo hành và giải quyết tranh chấp. Khi hết mục đích hoặc theo yêu cầu xóa hợp lệ của chủ thể dữ liệu và không còn nghĩa vụ lưu trữ bắt buộc theo luật, KIYOVN sẽ xóa hoặc ẩn danh dữ liệu khỏi hệ thống và bản sao lưu.",
+          "CÔNG TY CỔ PHẦN KIYOVN áp dụng thời hạn lưu trữ cụ thể cho từng nhóm dữ liệu nhằm tuân thủ đúng quy định pháp luật và tối thiểu hóa dữ liệu:",
+        ],
+        bullets: [
+          "Chứng từ kế toán, hợp đồng dịch vụ, đơn đặt hàng đã thanh toán và hóa đơn điện tử GTGT: Lưu trữ đúng 10 năm theo quy định của Luật Kế toán số 88/2015/QH13 và pháp luật về quản lý thuế.",
+          "Hồ sơ kỹ thuật dự án, biên bản nghiệm thu và thông tin bảo hành/bảo trì SLA: Lưu trữ trong suốt thời hạn thực hiện hợp đồng và thời hạn bảo hành (12–24 tháng tùy gói); xóa hoặc ẩn danh trong vòng 30 ngày sau khi kết thúc nghĩa vụ bảo hành hoặc theo yêu cầu xóa hợp lệ bằng văn bản của khách hàng.",
+          "Dữ liệu phiếu tư vấn, yêu cầu báo giá chưa phát sinh giao dịch và lịch sử chat hỗ trợ: Lưu trữ tối đa 12 tháng kể từ lần tương tác cuối cùng (hoặc xóa sớm hơn trong vòng 72 giờ theo yêu cầu của khách hàng).",
+          "Nhật ký truy cập kỹ thuật, địa chỉ IP và nhật ký an toàn thông tin hệ thống: Lưu trữ tối đa 12 tháng, sau đó tự động ghi đè/xóa định kỳ.",
         ],
       },
       {
-        heading: "4. Tổ chức, cá nhân có thể được tiếp cận thông tin cá nhân",
+        heading: "4. Danh sách tổ chức, cá nhân có thể được tiếp cận thông tin cá nhân",
         paragraphs: [
-          "CÔNG TY CỔ PHẦN KIYOVN không mua bán, trao đổi hoặc tiết lộ dữ liệu cá nhân của khách hàng vì mục đích thương mại. Chỉ các đối tượng sau được tiếp cận thông tin trong phạm vi cần thiết:",
+          "CÔNG TY CỔ PHẦN KIYOVN cam kết không bán, không cho thuê và không chia sẻ dữ liệu cá nhân của khách hàng cho bên thứ ba phục vụ mục đích quảng cáo hay môi giới dữ liệu. Chỉ các tổ chức, cá nhân cụ thể sau được tiếp cận dữ liệu trong phạm vi tối thiểu cần thiết:",
         ],
         bullets: [
-          "Nhân sự kỹ thuật, kinh doanh, kế toán và bộ phận chăm sóc khách hàng được phân quyền của CÔNG TY CỔ PHẦN KIYOVN.",
-          "Ngân hàng nhận thanh toán và đơn vị cung cấp dịch vụ hóa đơn điện tử nhằm phục vụ đối soát và xuất hóa đơn theo yêu cầu của khách hàng.",
-          "Cơ quan quản lý nhà nước có thẩm quyền khi có yêu cầu hợp pháp bằng văn bản theo quy định pháp luật Việt Nam.",
+          "Nhân sự kỹ thuật, kinh doanh, kế toán và bộ phận chăm sóc khách hàng được phân quyền theo vai trò (RBAC) của CÔNG TY CỔ PHẦN KIYOVN.",
+          "Ngân hàng thương mại nơi CÔNG TY CỔ PHẦN KIYOVN mở tài khoản thụ hưởng (chỉ tiếp cận thông tin giao dịch chuyển khoản để đối soát thanh toán đơn hàng).",
+          "Đơn vị cung cấp giải pháp hóa đơn điện tử được Tổng cục Thuế chấp thuận (chỉ tiếp cận thông tin pháp nhân, mã số thuế, email nhận hóa đơn để phát hành hóa đơn điện tử GTGT).",
+          "Cơ quan quản lý nhà nước, cơ quan điều tra hoặc tòa án có thẩm quyền khi có yêu cầu hợp pháp bằng văn bản theo quy định pháp luật Việt Nam.",
         ],
       },
       {
@@ -162,10 +170,11 @@ export const KIYODEV_POLICIES: PolicyDocument[] = [
         ],
       },
       {
-        heading: "6. Phương thức xem, chỉnh sửa, xóa, hủy hoặc hạn chế xử lý dữ liệu",
+        heading: "6. Cơ chế rút lại sự đồng ý và quyền xem, chỉnh sửa, xóa, hủy, hạn chế xử lý dữ liệu",
         paragraphs: [
-          "Chủ thể dữ liệu có quyền yêu cầu xem, cập nhật, chỉnh sửa, xóa, hủy, hạn chế xử lý hoặc rút lại sự đồng ý đối với dữ liệu cá nhân đã cung cấp tại kiyodev.com bằng cách liên hệ trực tuyến qua https://chat.kiyo.vn, gửi email về contact@kiyovn.com hoặc gọi 0369575506 kèm thông tin xác minh đơn hàng/email đã gửi.",
-          "KIYOVN phản hồi xác nhận tiếp nhận trong tối đa 01 giờ qua chat (hoặc tối đa 24 giờ qua email) và hoàn tất xử lý yêu cầu hợp lệ trong vòng 01–03 ngày làm việc. Trường hợp pháp luật buộc phải lưu trữ chứng từ giao dịch/hóa đơn, công ty sẽ thông báo rõ phạm vi và căn cứ pháp lý cho khách hàng.",
+          "Chủ thể dữ liệu có quyền xem, cập nhật, chỉnh sửa, yêu cầu xóa, hủy, hạn chế xử lý hoặc rút lại sự đồng ý đối với dữ liệu cá nhân bất kỳ lúc nào hoàn toàn miễn phí thông qua 03 kênh chính thức: (i) Chat trực tuyến 24/7 tại https://chat.kiyo.vn; (ii) Gửi email về contact@kiyovn.com với tiêu đề 'Yêu cầu rút lại sự đồng ý / Xóa dữ liệu cá nhân'; hoặc (iii) Gọi hotline 0369575506 kèm mã đơn hàng/email để xác minh chủ thể.",
+          "Quy trình và thời hạn thực hiện: KIYOVN xác nhận tiếp nhận trong tối đa 01 giờ qua chat (hoặc tối đa 04 giờ làm việc qua email) và hoàn tất ngừng xử lý, xóa hoặc ẩn danh dữ liệu trong vòng 72 giờ (tối đa 03 ngày làm việc) kể từ khi xác minh hợp lệ.",
+          "Hệ quả pháp lý khi rút lại sự đồng ý: Việc rút lại sự đồng ý không ảnh hưởng đến tính hợp pháp của việc xử lý dữ liệu đã thực hiện trước thời điểm rút và không áp dụng xóa đối với hóa đơn điện tử, chứng từ kế toán đang thuộc thời hạn lưu trữ bắt buộc 10 năm theo Luật Kế toán; trường hợp dữ liệu bị rút đồng ý là điều kiện bắt buộc để tiếp tục triển khai dự án hoặc bảo hành đang hiệu lực, KIYOVN sẽ thông báo rõ ảnh hưởng để khách hàng xác nhận trước khi thực hiện.",
         ],
       },
       {
